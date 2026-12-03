@@ -1,9 +1,8 @@
 [build]
-builder = "nixpacks"
-buildCommand = "pip install -r requirements.txt"
+builder = "dockerfile"
 
 [deploy]
-startCommand = "gunicorn app:app --timeout 600 --workers 1 --threads 2 --worker-class gthread"
+startCommand = "gunicorn --config gunicorn.conf.py app:app"
 healthcheckPath = "/health"
 healthcheckTimeout = 600
 restartPolicy = "always"

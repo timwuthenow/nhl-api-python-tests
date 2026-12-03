@@ -245,7 +245,16 @@ function refreshRankings() {
     }
   })
   .then(response => response.json())
-  .then(data => {
+  .then(async data => {
+    if (!data.success) throw new Error(data.error || 'Could not start refresh');
+    while (true) {
+      const response = await fetch('/api/rankings-refresh-status');
+      if (!response.ok) throw new Error('Could not check refresh status');
+      const status = await response.json();
+      if (status.state === 'complete') break;
+      if (status.state !== 'running') throw new Error(status.error || 'Refresh interrupted; please retry');
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
     if (data.success) {
       // Refresh the page to show new data
       window.location.reload();

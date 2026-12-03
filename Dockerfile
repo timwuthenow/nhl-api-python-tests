@@ -54,4 +54,4 @@ COPY . .
 EXPOSE $PORT
 
 # Start the application
-CMD gunicorn app:app --bind 0.0.0.0:$PORT --timeout 600 --workers 1 --threads 2 --worker-class gthread
+CMD ["gunicorn", "--config", "gunicorn.conf.py", "app:app"]

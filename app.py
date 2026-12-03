@@ -27,6 +27,7 @@ from nhl_rankings_calculator import RankingsCalculator
 from nhl_game_processor import GameProcessor
 from nhl_stats_fetcher import NHLStatsFetcher
 from elite_rankings_calculator import get_ultimate_rankings
+from rankings_jobs import rankings_job
 from database_manager import DatabaseManager
 from reddit_parser import RedditPowerRankingsParser
 from nhl_fine_tracker import NHLFineTracker
@@ -223,19 +224,6 @@ def parse_penalty_from_search(text, url):
     except:
         return None
 
-
-def initialize_rankings(flask_app):
-    """Initialize rankings in a separate thread"""
-    try:
-        logger.info("Starting initial rankings generation in background thread...")
-        clean_rankings_files()
-        initial_rankings = update_rankings()
-        if initial_rankings is not None:
-            logger.info("Initial rankings generated successfully")
-        else:
-            logger.warning("Initial rankings generation failed")
-    except Exception as e:
-        logger.error(f"Error in rankings initialization thread: {str(e)}")
 
 
 def test_nhl_api_connection():
@@ -718,14 +706,6 @@ def create_app():
         flask_app.config.from_object(Config)
         logger.info("Flask app created and configured")
 
-        # Test NHL API connectivity on startup
-        if test_nhl_api_connection():
-            logger.info("NHL API connection test successful")
-        else:
-            logger.warning(
-                "NHL API connection test failed - application may have limited functionality"
-            )
-
         @flask_app.context_processor
         def season_context():
             return dict(season_label=SEASON_LABEL, preseason_context=preseason_context,
@@ -1051,15 +1031,9 @@ def create_app():
                 elite_df = db_manager.get_latest_rankings("ultimate")
                 
                 if elite_df.empty or "model_version" not in elite_df or not elite_df["model_version"].eq("v7").all():
-                    logger.info("Rankings missing or outdated, generating new ones...")
-                    # Generate new rankings
-                    elite_df = get_ultimate_rankings()
-                    
-                    if elite_df.empty:
-                        logger.error("Failed to generate new rankings")
-                        return render_template(
-                            "error.html", error="Failed to generate rankings"
-                        )
+                    if rankings_job.status()['state'] == 'idle':
+                        rankings_job.start(get_ultimate_rankings)
+                    return render_template('rankings_loading.html')
                 else:
                     logger.info("Retrieved rankings from database")
 
@@ -1090,40 +1064,13 @@ def create_app():
 
         @flask_app.route("/refresh_ultimate_rankings", methods=["POST"])
         def refresh_ultimate_rankings():
-            """Refresh ultimate rankings by regenerating from latest data."""
-            logger.info("Manual ultimate rankings refresh requested")
-            try:
-                # Generate fresh rankings
-                elite_df = get_ultimate_rankings()
-                
-                if elite_df.empty:
-                    logger.error("Failed to generate ultimate rankings")
-                    return {"success": False, "error": "Failed to generate ultimate rankings"}, 500
-                
-                logger.info(f"Successfully refreshed ultimate rankings for {len(elite_df)} teams")
-                
-                # Add logos
-                elite_df["logo"] = elite_df["team"].map(TEAM_LOGOS)
-                
-                # Format for response
-                rankings_data = elite_df.to_dict("records")
-                
-                # Get database metadata
-                db_manager = DatabaseManager()
-                metadata = db_manager.get_rankings_metadata("ultimate")
-                last_update = metadata["last_updated"] if metadata else datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                
-                logger.info("Ultimate rankings refresh completed successfully")
-                return {
-                    "success": True,
-                    "rankings": rankings_data,
-                    "last_update": last_update,
-                    "total_teams": len(rankings_data)
-                }
-                
-            except Exception as e:
-                logger.error(f"Error refreshing ultimate rankings: {str(e)}", exc_info=True)
-                return {"success": False, "error": str(e)}, 500
+            """Queue work without holding an HTTP request open."""
+            started = rankings_job.start(get_ultimate_rankings)
+            return jsonify(success=True, started=started, **rankings_job.status()), 202
+
+        @flask_app.route('/api/rankings-refresh-status')
+        def rankings_refresh_status():
+            return jsonify(rankings_job.status())
 
         @flask_app.route("/reddit-rankings", methods=["GET", "POST"])
         def reddit_rankings():
@@ -1446,6 +1393,7 @@ def create_app():
             try:
                 status_checks = {
                     "status": "available",
+                    "rankings_refresh": rankings_job.status(),
                     "timestamp": datetime.now().isoformat(),
                     "process_id": os.getpid(),
                     "memory_usage": f"{psutil.Process(os.getpid()).memory_info().rss / 1024 / 1024:.1f}MB",
@@ -1467,17 +1415,11 @@ def create_app():
                     }
                 ), 500
 
-        # Generate initial rankings if needed
-        logger.info("Checking for existing rankings...")
-        files = [f for f in os.listdir(".") if f.startswith("nhl_power_rankings_")]
-        if not files:
-            logger.info("No rankings found - generating initial rankings...")
-            clean_rankings_files()
-            initial_rankings = update_rankings()
-            if initial_rankings is not None:
-                logger.info("Initial rankings generated successfully")
-            else:
-                logger.warning("Initial rankings generation failed")
+        # Local database inspection only; never block worker boot on NHL requests.
+        existing = DatabaseManager().get_latest_rankings('ultimate')
+        if existing.empty or 'model_version' not in existing or not existing['model_version'].eq('v7').all():
+            if rankings_job.status()['state'] == 'idle':
+                rankings_job.start(get_ultimate_rankings)
 
         return flask_app
     except Exception as e:
@@ -1492,7 +1434,6 @@ logger.info("Flask app created and configured")
 if __name__ == "__main__":
     try:
         # Create the Flask application
-        app = create_app()
         if app is None:
             raise RuntimeError("Application factory returned None")
 

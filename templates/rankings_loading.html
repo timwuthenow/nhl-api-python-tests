@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparing NHL Rankings</title></head>
+<body style="font-family:system-ui;max-width:640px;margin:10vh auto;padding:24px;background:#f3f6fa;color:#172238"><h1>Preparing your rankings</h1><p id="status" role="status">The service is online. Fetching game data in the background—this usually takes a few minutes.</p><button id="retry" hidden>Retry update</button>
+<script>
+const statusText=document.getElementById('status'), retry=document.getElementById('retry');
+async function poll(){
+ try {
+  const response=await fetch('/api/rankings-refresh-status');
+  if(!response.ok) throw new Error('Unable to check update status.');
+  const job=await response.json();
+  if(job.state==='complete'){location.reload();return;}
+  if(job.state!=='running') throw new Error(job.error || 'Update was interrupted. Please retry.');
+  setTimeout(poll,2000);
+ }catch(error){statusText.textContent=error.message;retry.hidden=false;}
+}
+retry.onclick=async()=>{
+ retry.hidden=true;statusText.textContent='Starting update…';
+ try{const response=await fetch('/refresh_ultimate_rankings',{method:'POST'});if(!response.ok)throw new Error('Unable to start update.');poll();}
+ catch(error){statusText.textContent=error.message;retry.hidden=false;}
+};poll();
+</script></body></html>

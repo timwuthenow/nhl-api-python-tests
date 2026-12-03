@@ -1,13 +1,22 @@
 """
-NHL Season Configuration for 2025-26
+NHL Season Configuration for 2026-27
 """
 from datetime import datetime, timedelta
 
-# 2025-26 NHL Regular Season
-# Note: Some teams started playing regular season games as early as Oct 2
-SEASON_START_DATE = datetime(2025, 10, 1)  # October 1, 2025 (to catch all October games)
-CURRENT_SEASON = "20252026"
-SEASON_YEAR = 2025
+# Broad season boundary; game type filtering excludes preseason games.
+SEASON_YEAR = 2026
+CURRENT_SEASON = f"{SEASON_YEAR}{SEASON_YEAR + 1}"
+SEASON_LABEL = f"{SEASON_YEAR}-{str(SEASON_YEAR + 1)[-2:]}"
+SEASON_START_DATE = datetime(SEASON_YEAR, 9, 1)
+# Season context supplied by the rankings author; does not affect team scores.
+DEFENDING_CHAMPION = "Carolina Hurricanes"
+EARLY_SEASON_GAMES = 10
+
+
+def stabilize_early_score(score, games_played, neutral_score=50.0):
+    """Fade in the existing formula over a team's first ten games."""
+    confidence = min(1.0, max(0, games_played) / EARLY_SEASON_GAMES)
+    return neutral_score + confidence * (score - neutral_score)
 
 # Game Type codes in NHL API
 GAME_TYPE_PRESEASON = 1

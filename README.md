@@ -2,6 +2,36 @@
 
 A Flask-based web application that calculates and displays NHL team power rankings based on recent performance, statistical analysis, and season standings. The rankings update automatically every 30 minutes using the official NHL Stats API. I built this as a learn Python and the NHL APIs project since I partake in Reddit's NHL Powerrankings. I figured being someone who works in Open Source Software, this is a great way for transparency for how my methods work this year. 
 
+## 2026–27 season
+
+Season settings live in `season_config.py`; the last-10 schedule fetcher uses that
+season ID.
+The defending-champion label is Carolina, as supplied by the rankings author.
+
+Elite scores start from the user-supplied preseason Stanley Cup odds in
+`preseason_ratings.py`. Odds are ordered from shortest to longest; average tied
+ranks map linearly from 65 to 35. This deliberately uses market order rather than
+claiming Cup probabilities are regular-season win probabilities. The scale is a
+simple modeling choice, not a fitted or backtested estimate.
+
+`score = preseason_score * (1 - weight) + performance_score * weight`, where
+`weight = min(games_played / 10, 1)`. At one game the preseason share is 90%, at
+five it is 50%, and at ten it is zero. Opponent strength uses the same blend based
+on each opponent's games played. A team at ten games has no direct preseason
+weight, though opponents with fewer games may still influence its schedule score.
+Teams with zero games in current standings receive their preseason seed.
+
+Optional `PRESEASON_SCORE_ADJUSTMENTS` apply only to the starting score and fade
+out with it. Use them only for news not already priced into the supplied odds.
+For example, `{"FLA": -3.0}` is a subjective three-point starting-score downgrade,
+not an estimated injury effect or three rank positions. The default is empty
+because the supplied odds' timing relative to Barkov's injury is unknown.
+
+The page shows the preseason weight and provides odds, starting score, and manual
+adjustment in each team's expanded details. Actual records and goal totals stay
+unchanged. The original calculator and manually pasted Reddit rankings retain
+their scoring. This reduces score extremes, not necessarily rank movement.
+
 ## Features
 
 - Real-time power rankings calculation
@@ -61,7 +91,11 @@ source .venv/bin/activate
 3. Install dependencies:
 ```bash
 pip install -r requirements.txt
+python -m playwright install chromium
 ```
+
+The rankings PNG exporter needs Chromium. On Linux, use
+`python -m playwright install --with-deps chromium` to install its system libraries too.
 
 4. Generate a secret key:
 ```bash
@@ -235,3 +269,62 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 This project is not affiliated with or endorsed by the National Hockey League (NHL).
 Team logos and statistics are property of the NHL and their respective teams.
+## ai-slop-poster player portraits
+
+All 32 teams use official NHL headshots, with wider crops for selected hockey smiles. Player choices, original
+source URLs, and per-player crop positions are in
+`static/player-portraits/sources.json`; the unmodified PNGs are stored beside it.
+`player_portraits.py` embeds these files for reliable page and export rendering.
+The crops and monochrome effect are CSS only. Unknown teams retain their logo
+layout. Florida uses Brady and Matthew Tkachuk; Vegas uses Marner and Carolina Martinook.
+The named preview is `output/ai-slop-poster.png`; image downloads use the
+`ai-slop-poster` prefix.
+Restart the server after changing the portrait selections or files.
+
+### Funny Version
+
+The Reddit poster’s version picker defaults to **Funny Version**, with a gag for all 32 teams. Choose **AI Slop Poster — players** for the original player-photo edition. PNG downloads use `funny-version-…png` or `ai-slop-poster-…png` accordingly.
+
+Funny Version uses downloaded raster photos and meme/product images for all 32 teams. Images and captions live in `static/funny-version/`; `sources.json` records the original image URLs and source pages. Carolina uses “Tropical Depressions.” Framing is CSS only and the player edition is unchanged. The older SVG doodles are kept but are not selected. Restart the app after changing cached images.
+
+### Ranking model v2
+
+The performance score uses 45% points percentage, 35% capped goal margin per game, and 20% observed five-on-five shot share over the last 10 completed regular-season games. Each game’s margin is capped at ±3; shootout bonus goals are excluded. Average opponent strength adds at most ±5 performance points. The existing preseason seed fades out by season game 10. Weights are heuristic, not backtested or calibrated.
+
+`ranking_metrics.py` fetches official NHL play-by-play once per game per refresh, paces requests and retries transient/rate-limit errors. Five-on-five shots include goals; special teams, empty nets, and shootouts are excluded. Event shot totals must match the official totals before a game is accepted. The page displays coverage and uses a neutral shot score if the complete window is unavailable. PDO is calculated from pooled shooting and save percentages and shown for context only. Simulated xG, Corsi, Fenwick, and duplicate goal/result bonuses have been removed from scoring. The elite page withholds old PP/PK percentages because their underlying opportunity counts were incorrect.
+
+### Ranking model v3 (current)
+
+Schedule adjustment is disabled for every team; schedule grades remain informational. Scoring is exactly 45% record, 35% capped goal margin, and 20% five-on-five shot share, followed by the existing preseason blend. This supersedes v2’s schedule bonus/penalty. Official NHL `powerplay` and `penaltykill` reports supply season-to-date PP, PK, net PP and net PK using actual opportunities. Net PP subtracts shorthanded goals allowed; net PK credits shorthanded goals scored. These are displayed as context only to avoid scoring the same goals again. Missing or mismatched reports show unavailable.
+
+### Ranking model v4 (current)
+
+Preseason weighting is disabled for all teams, including opponent-strength context. Saved Cup odds remain reference-only. Final score equals the rounded performance score: 45% record, 35% capped goal margin and 20% observed five-on-five shot share. Schedule and special teams remain informational. Unplayed teams receive a neutral 50. This supersedes the preseason blending described above.
+
+### Ranking model v5 (current)
+
+Weights are now 45% record, 20% capped goal margin, 20% five-on-five shot share, and 15% combined net special teams. Preseason and schedule still have zero influence. The official season-to-date net PP and net PK rates are smoothed separately with 20 neutral opportunities at fixed 20%/80% reference rates, then summed. The score is `clip(50 + 2*(smoothed_combined - 100), 0, 100)`. Missing units contribute their neutral reference. Raw combined rates and the actual score contribution are displayed. Goal-margin weight was reduced from 35% to 20% to limit overlapping goal credit; this remains a heuristic, not a calibrated model.
+
+### Ranking model v6 (current)
+
+Weights: 45% record, 25% capped goal margin, 20% five-on-five shot share, 10% combined net special teams. Preseason and schedule remain disabled. Verified partial shot logs are retained: scoring shot share = `50 + (observed_share - 50) * verified_games / total_games`. Full coverage is unchanged; no usable shots stays neutral. PDO and shooting/save percentages describe only the verified sample and are labeled partial when appropriate. The bad event feed remains excluded. This coverage adjustment is a simple heuristic, not a statistical confidence interval.
+
+The same-game 10%/15% comparison is saved in `output/special-teams-weight-comparison.json`; the 15% case assigns 20% to margin, while the 10% case assigns 25%. Both use the corrected partial-data treatment and identical game inputs.
+
+### Experimental matchup model v1
+
+Open `/matchups` for scheduled or hypothetical matchups, full-game win probabilities and zero-margin American moneylines. This is independent of ranking v6. Official 32-team schedules are cached for 15 minutes in `output/matchup_schedule.json`; failed refreshes visibly fall back to the previous complete snapshot. Current official goalie summary statistics are descriptive only; starters are not inferred.
+
+The model uses independent Poisson regulation goal counts, removes OT/SO deciding goals from training, and splits regulation ties 50/50. Team attack/defense rates shrink with 12 league-average games; the league mean shrinks toward 3.0 with 100 team-games. Opposing attack and defense multiply relative to that mean. Home/away multipliers are 1.05/0.95, and back-to-back offense is multiplied by 0.96. All constants are heuristics. Empty-net effects, starter/injury adjustments, xG, travel and opponent strength are not yet modeled. Future dates are disabled because future rest/results are unknown.
+
+Historical checks predict each game using strictly earlier dates and require three prior games for both teams. The page reports Brier score, log loss and accuracy against fixed baselines. These short current-season checks are not evidence of calibration or betting profitability. Optional manually entered two-sided odds are converted to implied probabilities and proportionally normalized to remove overround; displayed differences are not validated edges. No paid odds provider or credentials are required.
+
+### Refresh performance
+
+Elite refreshes collect team schedules once, deduplicate their game IDs and prefetch play-by-play with four reusable worker threads. Initial request starts are paced at two per second across the pool, with existing retry/backoff behavior. Each worker owns its HTTP session. Both teams reuse the same parsed game. Validated completed-game payloads are cached in `output/observed-games/` for six hours, then refetched for stat corrections; invalid or failed responses are never persisted. Scoring and database writes remain sequential, with unchanged v6 weights. The previous implementation already deduplicated games within a refresh; disk caching now also avoids repeated downloads across refreshes.
+
+### Ranking model v7 (current)
+
+The 45% record component now blends 60% official full-season points percentage and 40% last-ten points percentage: 27% season record + 18% recent record in the overall score. Last-ten capped margin (25%), observed shot share (20%), and season net special teams (10%) are unchanged. Unplayed teams use neutral 50% record. Team details expose both percentages and their separate contributions. Season record includes the recent games; this intentionally emphasizes recent performance, rather than treating the windows as independent samples.
+
+Schedule requests now run in a bounded four-worker pool, each with its own session, before the existing deduplicated, rate-paced game-log pool. Score calculation and database writes remain sequential. The six-hour validated game cache remains in effect.

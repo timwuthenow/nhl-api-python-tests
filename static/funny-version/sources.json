@@ -1,0 +1,287 @@
+{
+  "COL": {
+    "name": "MacKinnon\u2019s cheat meal",
+    "file": "COL-photo.webp",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "CHICKPEA MODE",
+    "source": "https://content.cuerpomente.com/medio/2024/12/20/garbanzos_f2bd06cd_241220094108_900x900.webp",
+    "source_page": "https://www.cuerpomente.com/guia-alimentos/garbanzo"
+  },
+  "ANA": {
+    "name": "Salary cap? Never met her",
+    "file": "ANA-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "CASH QUACK",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/47/Money_-_Flickr_-_AMagill.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File%3AMoney_-_Flickr_-_AMagill.jpg"
+  },
+  "CGY": {
+    "name": "Rebuilding safety equipment",
+    "file": "CGY-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "PUT IT OUT",
+    "source": "https://cdn.plastortrading.ro/media/produse/stingator-pulbere-2-kg1.jpg",
+    "source_page": "https://www.plastortrading.ro/4772-stingator-pulbere-2-kg.html"
+  },
+  "EDM": {
+    "name": "Dawn soap cleaning a duck",
+    "file": "EDM-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "OIL REMOVAL",
+    "source": "https://images-cdn.ispot.tv/ad/2Tb1/default-large.jpg",
+    "source_page": "https://www.ispot.tv/ad/2Tb1/dawn-rescue-workers-ez-squeeze-song-by-marina-sneider"
+  },
+  "FLA": {
+    "name": "Rat poison",
+    "file": "FLA-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "DO NOT INGEST",
+    "source": "https://regowholesale.com/cdn/shop/files/119538.jpg?v=1778821916&width=2200",
+    "source_page": "https://regowholesale.com/products/d-con-baits-d-con-loose-bait-pellet-trays-2ct-10pk"
+  },
+  "MIN": {
+    "name": "Minnesota Mild",
+    "file": "MIN-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "ZERO HEAT",
+    "source": "https://www.mashed.com/img/gallery/all-of-taco-bells-sauces-ranked-worst-to-best/mild-1678389932.jpg",
+    "source_page": "https://www.mashed.com/1223363/all-of-taco-bells-sauces-ranked-worst-to-best/"
+  },
+  "MTL": {
+    "name": "Poutine power",
+    "file": "MTL-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "GRAVY METRICS",
+    "source": "https://www.foodrepublic.com/img/gallery/add-a-canadian-twist-to-your-burger-for-the-ultimate-comfort-meal/cheese-curds-and-their-role-in-poutine-and-canadian-fast-food-1774562926.jpg",
+    "source_page": "https://www.foodrepublic.com/2133318/burger-canadian-twist-poutine/"
+  },
+  "PHI": {
+    "name": "Philadelphia batteries",
+    "file": "PHI-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "FAN AMMUNITION",
+    "source": "https://media.home.bargains/product-images/8/a/c/e/8aced4e826dda7623bb95105bff719fec28319e0.png?fit=cover&x=1500&y=1500",
+    "source_page": "https://home.bargains/product/08534c5f-824e-43fd-b655-5da502bf9575/duracell-original-aa-batteries-12-pack"
+  },
+  "VAN": {
+    "name": "A Costco hot dog",
+    "file": "VAN-photo.webp",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "COSTCO CANUCKS",
+    "source": "https://townsquare.media/site/1137/files/2026/04/attachment-hotdogcostco.webp?q=75&w=980",
+    "source_page": "https://kw3.com/costco-spirits-2026-release/"
+  },
+  "LAK": {
+    "name": "Last-place trophy",
+    "file": "LAK-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "OTL LOYALTY PROGRAM",
+    "source": "https://builder.crownawards.com/StoreFront/ImageCompositionServlet?files=jsp%2Fbuilderimages%2FBaseFiles%2FTRDMRSHD.png%2Cjsp%2Fbuilderimages%2FColorInsert%2FMYLOSER.png%2Cjsp%2Fbuilderimages%2FFigurine%2FFILAST.png%2Cjsp%2Fbuilderimages%2FEngraving%2FENGRNDWHG.png%2C%2C&height=800&width=800",
+    "source_page": "https://www.crownawards.com/StoreFront/R41.Funny_Trophies_And_Awards.cat"
+  },
+  "WPG": {
+    "name": "Winnipeg departures",
+    "file": "WPG-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "ONE WAY PLEASE",
+    "source": "https://www.ywg.ca/assets/news/Departures_Hall_High_Res.jpg",
+    "source_page": "https://www.ywg.ca/en/newsroom/view/145/a-new-terminal-building-for-a-new-era/"
+  },
+  "DAL": {
+    "name": "Gold star for trying",
+    "file": "DAL-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "YOU TRIED",
+    "source": "https://firestorm.coop/images/products/17821YouTriedGoldStarEnamelPin.jpeg?h=800&s=c2003054ee32d0cf1013796aa3c5d6bd&w=800",
+    "source_page": "https://firestorm.coop/products/17821-you-tried-gold-star-enamel-pin.html"
+  },
+  "TBL": {
+    "name": "Tampa power outage",
+    "file": "TBL-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "POWER OUTAGE",
+    "source": "https://patch.com/img/cdn20/users/54855/20260420/041713/styles/patch_image/public/202109-electric-outlet-unplug-ludwig___20161309015.jpg",
+    "source_page": "https://patch.com/california/san-diego/sdg-e-expands-lower-cost-daytime-electricity-pricing"
+  },
+  "WSH": {
+    "name": "Alex Ovechkin\u2019s missing-tooth grin",
+    "file": "WSH-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "DENTAL OPTIONAL",
+    "source": "https://a2.espncdn.com/combiner/i?img=%2Fphoto%2F2018%2F0914%2Fr431048_1296x729_16-9.jpg",
+    "source_page": "https://www.espn.com/nhl/story/_/id/24677686/washington-capitals-open-training-camp"
+  },
+  "OTT": {
+    "name": "Ottawa trucks",
+    "file": "OTT-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "HONK IF YOU RANK",
+    "source": "https://cf-img.autorevo.com/2004-peterbilt-379-salt-lake-city-ut-7131429/640x640/2731879-12-revo.jpg?_=1663780739",
+    "source_page": "https://bigcityrigs.com/2004-peterbilt-379-salt-lake-city-ut-84104/7131429"
+  },
+  "CBJ": {
+    "name": "Columbus cannon",
+    "file": "CBJ-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "BOOM DEPARTMENT",
+    "source": "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill%2Ch_1106%2Cq_75%2Cw_1200/v1/clients/columbus/190502_CBJ0452_c809ba8f-35e4-4637-a320-f63f44cf0b44.jpg",
+    "source_page": "https://www.experiencecolumbus.com/blog/post/what-to-expect-when-attending-a-columbus-blue-jackets-game-at-nationwide-arena/"
+  },
+  "NJD": {
+    "name": "Bubble wrap for Hughes",
+    "file": "NJD-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "HANDLE WITH CARE",
+    "source": "https://www.uboxes.com/media/catalog/product/r/o/rolled_side2-min.jpg",
+    "source_page": "https://www.ebay.com/itm/122871496878"
+  },
+  "CHI": {
+    "name": "Hockey mom fan sign",
+    "file": "CHI-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "MOM\u2019S WATCHING",
+    "source": "https://i5.walmartimages.com/asr/af0964c2-7cb6-420c-b7c6-632458b1761e.8a4d54328078e1a3036ab05b25d10a92.jpeg",
+    "source_page": "https://www.walmart.com/ip/810197343"
+  },
+  "NYI": {
+    "name": "Fishstick fisherman",
+    "file": "NYI-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "GORTON\u2019S LINE 1",
+    "source": "https://i5.walmartimages.com/seo/Gorton-s-Crunchy-Breaded-Fish-Sticks-from-Real-Fish-Wild-Caught-Alaskan-Pollock-Frozen-18-Count-per-pack-11-4-Oz_cd4c0e94-b22d-41b0-8a02-6a43193208c9.46c35a6001649b6d44f7cd80c10e9f3b.jpeg",
+    "source_page": "https://www.walmart.com/ip/12166675"
+  },
+  "BOS": {
+    "name": "Meth bear parody",
+    "file": "BOS-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "METH BEAR HOURS",
+    "source": "https://rp.attrnum.com/resize/1600/900/75/aHR0cHM6Ly9ob2NrZXlmZWVkLmZ3LmNkbnB1bGwuY29tL21haW5fb3JpZ2luYWxfNWZhOWQ5Mjc3YjM2OV8zNDc5NjMuanBn/c968fe23f0ab2c761d8d3c02bbd4201569df5a13463875821ee521bf8a4ee61f/image.jpg",
+    "source_page": "https://www.hockeyfeed.com/nhl-news/bruins-bring-back-the-meth-bear-logo-for-2020-21"
+  },
+  "UTA": {
+    "name": "YETI Coolers logo",
+    "file": "UTA-photo.png",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "YETI SIGHTING",
+    "source": "https://images.seeklogo.com/logo-png/25/1/yeti-logo-png_seeklogo-258926.png",
+    "source_page": "https://seeklogo.com/vector-logo/258926/yeti"
+  },
+  "NYR": {
+    "name": "Defecating bison",
+    "file": "NYR-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "EXPERT ANALYSIS",
+    "source": "https://www.thenakedscientists.com/sites/default/files/styles/social-media-large/public/media/media/images/2696270895_289bae127e_b.jpg?itok=psJgmiRR",
+    "source_page": "https://www.thenakedscientists.com/articles/questions/why-there-so-much-variation-poo-herbivores"
+  },
+  "NSH": {
+    "name": "Gnash out in the community",
+    "file": "NSH-photo.webp",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "PREDS IN THE COMMUNITY",
+    "source": "https://images.squarespace-cdn.com/content/v1/6176c1dd1728de115a5407f9/c9ec5639-6ac6-4709-8b94-f9799cc13fcc/DSC05119.JPG",
+    "source_page": "https://nashvillageholidaymarket.com/treelighting"
+  },
+  "VGK": {
+    "name": "Referee VIP treatment",
+    "file": "VGK-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "WHISTLE BENEFITS",
+    "source": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_720%2Car_16%3A9%2Cf_auto%2Cq_auto%2Cg_auto/shape/cover/sport/68838572465a06dacd74f94e6059a5893560e378878872cf09e44a902049421e.jpg",
+    "source_page": "https://vegashockeyknight.com/2017/11/16/vegas-golden-knights-goalie-injuries-hurting-golden-knights/"
+  },
+  "SJS": {
+    "name": "Plush shark",
+    "file": "SJS-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "EMOTIONAL SUPPORT",
+    "source": "https://static.boredpanda.com/blog/wp-content/uploads/2018/10/BkhlphoA_LL-png__700.jpg",
+    "source_page": "https://www.boredpanda.com/shark-plush-blahaj-blaha-ikea/"
+  },
+  "STL": {
+    "name": "Blue screen of hockey",
+    "file": "STL-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "PLEASE RESTART",
+    "source": "https://static.tweaktown.com/news/9/9/99426_615165_global-microsoft-outage-causes-blue-screen-of-death-on-millions-windows-pcs_full.jpg",
+    "source_page": "https://www.tweaktown.com/news/99426/breaking-global-microsoft-outage-causes-blue-screen-of-death-on-millions-windows-pcs/index.html"
+  },
+  "PIT": {
+    "name": "Jean-Claude Van Damme splits",
+    "file": "PIT-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "JEAN-CLAUDE VAN DAMME",
+    "source": "https://cdn2.highdefdigest.com/uploads/2023/04/25/bloodsport-jean-claude-van-damme-capelight-cannon-4kultrahd-mediabook-review-highdef-digest-3.jpg",
+    "source_page": "https://ultrahd.highdefdigest.com/117051/bloodsport4kultrahdlimitededitionmediabookgermanimport.html"
+  },
+  "SEA": {
+    "name": "Ron Francis",
+    "file": "SEA-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "TRUST THE PROCESS?",
+    "source": "https://www.bostonglobe.com/resizer/v2/THJJY3GVZAO57UZ3VPOIOUO7NY.jpg?auth=bd9bbcbd4cb50589756056d146580ca1ad99053d80ee2e7a3be185f0827f8df5",
+    "source_page": "https://www.bostonglobe.com/2025/04/22/sports/nhl-seattle-kraken-ron-francis-jason-botterill/"
+  },
+  "BUF": {
+    "name": "Jack Eichel",
+    "file": "8478403.png",
+    "crop_mode": "smile",
+    "eye_y": 48.5,
+    "caption": "MISS ME?",
+    "source": "https://assets.nhle.com/mugs/nhl/latest/8478403.png"
+  },
+  "DET": {
+    "name": "Dylan Larkin",
+    "file": "8477946.png",
+    "crop_mode": "smile",
+    "eye_y": 48.5,
+    "caption": "LARKIN",
+    "source": "https://assets.nhle.com/mugs/nhl/latest/8477946.png"
+  },
+  "TOR": {
+    "name": "Auston Matthews",
+    "file": "8479318.png",
+    "crop_mode": "forehead",
+    "eye_y": 30,
+    "caption": "FIVEHEAD",
+    "source": "https://assets.nhle.com/mugs/nhl/latest/8479318.png"
+  },
+  "CAR": {
+    "name": "Tropical depression satellite image",
+    "file": "CAR-photo.jpg",
+    "crop_mode": "photo",
+    "eye_y": 50,
+    "caption": "TROPICAL DEPRESSIONS",
+    "source": "https://s.hdnux.com/photos/01/66/70/25/31163766/3/rawImage.jpg",
+    "source_page": "https://www.greenwichtime.com/news/article/ct-weather-tropical-storm-threat-gulf-22352172.php"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "COL": [
+    {
+      "name": "Nathan MacKinnon",
+      "id": 8477492,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/COL/8477492.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "EDM": [
+    {
+      "name": "Connor McDavid",
+      "id": 8478402,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8478402.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "FLA": [
+    {
+      "name": "Brady Tkachuk",
+      "id": 8480801,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/FLA/8480801.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    },
+    {
+      "name": "Matthew Tkachuk",
+      "id": 8479314,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/FLA/8479314.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "MIN": [
+    {
+      "name": "Kirill Kaprizov",
+      "id": 8478864,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/MIN/8478864.png",
+      "eye_y": 43,
+      "crop_mode": "eyes"
+    }
+  ],
+  "VGK": [
+    {
+      "name": "Mitch Marner",
+      "id": 8478483,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8478483.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "CAR": [
+    {
+      "name": "Jordan Martinook",
+      "id": 8476921,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8476921.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "TBL": [
+    {
+      "name": "Nikita Kucherov",
+      "id": 8476453,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476453.png",
+      "eye_y": 37.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "WSH": [
+    {
+      "name": "Alex Ovechkin",
+      "id": 8471214,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8471214.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "PIT": [
+    {
+      "name": "Sidney Crosby",
+      "id": 8471675,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/PIT/8471675.png",
+      "eye_y": 43,
+      "crop_mode": "eyes"
+    }
+  ],
+  "ANA": [
+    {
+      "name": "Leo Carlsson",
+      "id": 8484153,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/ANA/8484153.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "BOS": [
+    {
+      "name": "David Pastrnak",
+      "id": 8477956,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/BOS/8477956.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "BUF": [
+    {
+      "name": "Rasmus Dahlin",
+      "id": 8480839,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/BUF/8480839.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "CBJ": [
+    {
+      "name": "Mathieu Olivier",
+      "id": 8479671,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8479671.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "CGY": [
+    {
+      "name": "Jake Middleton",
+      "id": 8478136,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/CGY/8478136.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "CHI": [
+    {
+      "name": "Connor Bedard",
+      "id": 8484144,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/CHI/8484144.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "DAL": [
+    {
+      "name": "Jamie Benn",
+      "id": 8473994,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/DAL/8473994.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "DET": [
+    {
+      "name": "Moritz Seider",
+      "id": 8481542,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/DET/8481542.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "LAK": [
+    {
+      "name": "Drew Doughty",
+      "id": 8474563,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/LAK/8474563.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "MTL": [
+    {
+      "name": "Cole Caufield",
+      "id": 8481540,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8481540.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "NJD": [
+    {
+      "name": "Jack Hughes",
+      "id": 8481559,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/NJD/8481559.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "NSH": [
+    {
+      "name": "Filip Forsberg",
+      "id": 8476887,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/NSH/8476887.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "NYI": [
+    {
+      "name": "Casey Cizikas",
+      "id": 8475231,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/NYI/8475231.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "NYR": [
+    {
+      "name": "Matt Rempe",
+      "id": 8482460,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/NYR/8482460.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "OTT": [
+    {
+      "name": "Claude Giroux",
+      "id": 8473512,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8473512.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "PHI": [
+    {
+      "name": "Travis Konecny",
+      "id": 8478439,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/PHI/8478439.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "SEA": [
+    {
+      "name": "Brandon Montour",
+      "id": 8477986,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/SEA/8477986.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "SJS": [
+    {
+      "name": "Macklin Celebrini",
+      "id": 8484801,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "STL": [
+    {
+      "name": "Robert Thomas",
+      "id": 8480023,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/STL/8480023.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "TOR": [
+    {
+      "name": "Chris Tanev",
+      "id": 8475690,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/TOR/8475690.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "UTA": [
+    {
+      "name": "Liam O'Brien",
+      "id": 8477070,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8477070.png",
+      "eye_y": 48.5,
+      "crop_mode": "smile"
+    }
+  ],
+  "VAN": [
+    {
+      "name": "Brendan Gallagher",
+      "id": 8475848,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/VAN/8475848.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ],
+  "WPG": [
+    {
+      "name": "Adam Lowry",
+      "id": 8476392,
+      "url": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8476392.png",
+      "eye_y": 42.5,
+      "crop_mode": "eyes"
+    }
+  ]
+}

@@ -48,6 +48,13 @@ class DatabaseManager:
                 )
             """)
             
+            existing = {row[1] for row in conn.execute('PRAGMA table_info(rankings)')}
+            for column in ['season_points_percentage', 'recent_points_percentage', 'season_record_component', 'recent_record_component', 'shot_share_5v5', 'shooting_pct_5v5', 'save_pct_5v5', 'shots_for_5v5', 'shots_against_5v5', 'metric_games', 'metric_games_total', 'performance_score', 'capped_goal_diff_per_game', 'schedule_adjustment', 'record_component', 'margin_component', 'shot_component', 'season_games_played', 'official_pp_pct', 'official_net_pp_pct', 'official_pk_pct', 'official_net_pk_pct', 'pp_opportunities', 'pk_opportunities', 'special_teams_games', 'net_special_teams_combined', 'net_special_teams_smoothed', 'special_teams_score', 'special_teams_component', 'scoring_shot_share_5v5']:
+                if column not in existing:
+                    conn.execute(f'ALTER TABLE rankings ADD COLUMN {column} REAL')
+            if 'model_version' not in existing:
+                conn.execute('ALTER TABLE rankings ADD COLUMN model_version TEXT')
+
             # Create index for faster queries
             conn.execute("CREATE INDEX IF NOT EXISTS idx_team_type_created ON rankings(team, ranking_type, created_at)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_created_at ON rankings(created_at)")

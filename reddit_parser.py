@@ -1,4 +1,7 @@
 import re
+import unicodedata
+from player_portraits import get_player_portraits
+from funny_portraits import get_funny_portraits
 import pandas as pd
 from datetime import datetime
 import logging
@@ -198,25 +201,28 @@ class RedditPowerRankingsParser:
 
     def extract_week_info(self, title_line):
         """Extract week date range from title."""
-        # Pattern: Week Oct 6, 2025 - Oct 12, 2025
-        date_pattern = r'Week (\w+ \d+, \d+) - (\w+ \d+, \d+)'
-        match = re.search(date_pattern, title_line)
-        
+        match = re.search(
+            r'Week\s+(\w+ \d+)(?:,? (\d{4}))?\s*[-–]\s*(\w+ \d+),? (\d{4})',
+            title_line,
+        )
         if match:
+            start_text, start_year, end_text, end_year = match.groups()
+            def parse_date(text, year):
+                for fmt in ("%B %d %Y", "%b %d %Y"):
+                    try:
+                        return datetime.strptime(f"{text} {year}", fmt)
+                    except ValueError:
+                        continue
+                raise ValueError("Unrecognized ranking date")
             try:
-                start_str = match.group(1)
-                end_str = match.group(2)
-                
-                start_date = datetime.strptime(start_str, "%b %d, %Y").strftime("%Y-%m-%d")
-                end_date = datetime.strptime(end_str, "%b %d, %Y").strftime("%Y-%m-%d")
-                
-                return {
-                    'start_date': start_date,
-                    'end_date': end_date
-                }
-            except:
-                pass
-        
+                end = parse_date(end_text, end_year)
+                start = parse_date(start_text, start_year or end_year)
+                if not start_year and start > end:
+                    start = start.replace(year=start.year - 1)
+                return {'start_date': start.strftime('%Y-%m-%d'),
+                        'end_date': end.strftime('%Y-%m-%d')}
+            except ValueError:
+                logger.warning("Could not parse ranking week: %s", title_line)
         return {'start_date': None, 'end_date': None}
 
     def parse_ranking_row(self, line):
@@ -243,7 +249,11 @@ class RedditPowerRankingsParser:
             team_name = team_match.group(1) if team_match else team_cell
             
             # Get team abbreviation
-            team_abbrev = self.team_abbrev_map.get(team_name, team_name[:3].upper())
+            normalized_name = ''.join(
+                char for char in unicodedata.normalize('NFKD', team_name)
+                if not unicodedata.combining(char)
+            )
+            team_abbrev = self.team_abbrev_map.get(normalized_name, team_name[:3].upper())
 
             # Extract delta from the markdown (parts[2])
             delta = 0
@@ -306,9 +316,12 @@ class RedditPowerRankingsParser:
                 'avg_score': f"{row['avg_score']:.2f}",
                 'change_indicator': change_indicator,
                 'change_class': change_class,
+                'delta': int(row['delta']),
                 'overall_record': row['overall_record'],
                 'week_record': row['week_record'],
                 'logo_url': self.team_logos.get(row['team_abbrev'], ""),
+                'portraits': get_player_portraits(row['team_abbrev']),
+                'funny_portraits': get_funny_portraits(row['team_abbrev']),
                 'team_color': self.team_colors.get(row['team_abbrev'], "#FFB81C")
             })
         

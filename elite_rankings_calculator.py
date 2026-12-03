@@ -1,3 +1,5 @@
+from special_teams import fetch_special_teams, FIELDS as SPECIAL_TEAMS_FIELDS
+from ranking_metrics import ObservedMetrics, performance_components
 #!/usr/bin/env python3
 """
 Ultimate NHL Power Rankings Calculator
@@ -10,13 +12,18 @@ The most comprehensive ranking system with all advanced analytics:
 """
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 import requests
 from datetime import datetime, timedelta
 import csv
 import os
 import re
-from season_config import SEASON_START_DATE, get_ranking_date_range, GAME_TYPE_REGULAR
+from season_config import (
+    SEASON_START_DATE, get_ranking_date_range, GAME_TYPE_REGULAR,
+    CURRENT_SEASON,
+)
+from preseason_ratings import blend_preseason_score
 from last_10_fetcher import Last10Fetcher
 from nhl_stats_fetcher import NHLStatsFetcher
 from database_manager import DatabaseManager
@@ -39,31 +46,12 @@ class UltimateRankingsCalculator:
         self.last_10_fetcher = Last10Fetcher()
         self.stats_fetcher = NHLStatsFetcher()
         
-        # Weights for the ULTIMATE ranking system
-        self.weights = {
-            # Core Performance (35%)
-            'recent_record': 0.15,           # Last 10 games record
-            'strength_of_schedule': 0.12,   # Quality of opponents faced
-            'goal_scoring_dominance': 0.08, # Goals per game and win margins
-            
-            # Advanced Analytics (25%)
-            'expected_goals': 0.08,          # xGF% and shot quality
-            'possession_metrics': 0.07,      # Corsi/Fenwick for %
-            'pdo_luck_factor': 0.05,         # PDO and regression analysis
-            'shot_quality': 0.05,            # High-danger chances %
-            
-            # Current Performance (25%)
-            'season_points_pct': 0.10,      # Season points percentage
-            'goal_differential': 0.08,      # Goal differential impact
-            'special_teams': 0.04,          # PP/PK efficiency
-            'win_quality': 0.03,            # Regulation vs OT/SO wins
-            
-            # Momentum & Context (15%)
-            'winning_streak': 0.05,         # Hot/cold streaks
-            'clutch_performance': 0.04,     # One-goal games
-            'recent_form': 0.03,            # Last 5 games trend
-            'blown_leads': 0.03             # Penalty for blowing leads
-        }
+        self.observed_metrics = ObservedMetrics()
+        self.score_details = {}
+        self.special_teams = {}
+        self.recent_games = {}
+        self.prefetched_games = {}
+        self.weights = {'record': .45, 'goal_margin': .25, 'shot_share': .20, 'special_teams': .10}
 
     def get_nhl_standings(self):
         """Fetch current NHL standings from NHL API."""
@@ -71,7 +59,7 @@ class UltimateRankingsCalculator:
             url = "https://api-web.nhle.com/v1/standings/now"
             session = requests.Session()
             retries = requests.adapters.Retry(
-                total=3, backoff_factor=0.5, status_forcelist=[500, 502, 503, 504]
+                total=3, backoff_factor=0.5, status_forcelist=[429, 500, 502, 503, 504]
             )
             session.mount("http://", requests.adapters.HTTPAdapter(max_retries=retries))
             session.mount("https://", requests.adapters.HTTPAdapter(max_retries=retries))
@@ -83,6 +71,8 @@ class UltimateRankingsCalculator:
             standings = []
             if "standings" in data:
                 for team in data["standings"]:
+                    if str(team.get("seasonId", "")) != CURRENT_SEASON:
+                        continue
                     team_abbrev = team.get("teamAbbrev", {}).get("default", "")
                     if team_abbrev not in self.team_codes:
                         continue
@@ -122,9 +112,8 @@ class UltimateRankingsCalculator:
             team_code = team["team"]
             points_pct = team["p_pct"]
             
-            # Convert points percentage to strength rating (0.0 to 1.0)
-            # 100% = 1.0, 50% = 0.5, 0% = 0.0
-            strength = points_pct / 100.0
+            # Opponent record is informational only; preseason weighting is disabled.
+            strength = blend_preseason_score(team_code, points_pct, team["gp"]) / 100.0
             team_strength[team_code] = strength
 
         return team_strength
@@ -531,236 +520,22 @@ class UltimateRankingsCalculator:
         quality_score = (regulation_points + ot_so_points) / total_possible * 100
         return quality_score
 
-    def calculate_expected_goals_metrics(self, team_code, team_data):
-        """Calculate expected goals percentage and related metrics."""
-        # For now, simulate xG metrics based on shot data and goals
-        # In a full implementation, this would use actual xG data
-        
-        goals_for = team_data.get('goals_for', 0)
-        goals_against = team_data.get('goals_against', 0)
-        games_played = team_data.get('games_played', 1)
-        
-        # Estimate based on goal differential and shooting efficiency
-        shooting_pct = 10.0 if goals_for == 0 else min(20, max(5, (goals_for / games_played) * 2))
-        save_pct = 90.0 if goals_against == 0 else min(95, max(85, 92 - (goals_against / games_played)))
-        
-        # Simulated xGF% based on performance (in real system, would use actual xG data)
-        if games_played > 0:
-            goal_rate = goals_for / games_played
-            xgf_percent = min(70, max(30, 45 + (goal_rate - 2.5) * 8))
-        else:
-            xgf_percent = 50.0
-            
-        return {
-            'xgf_percent': xgf_percent,
-            'shooting_pct': shooting_pct,
-            'save_pct': save_pct
-        }
-
-    def calculate_possession_metrics(self, team_code, team_data):
-        """Calculate Corsi and Fenwick metrics."""
-        # Simulate possession metrics based on goal differential and performance
-        # In real implementation, would fetch actual Corsi/Fenwick data
-        
-        goal_diff = team_data.get('goal_differential', 0)
-        games_played = team_data.get('games_played', 1)
-        
-        # Estimate Corsi based on goal performance
-        base_corsi = 50.0
-        if games_played > 0:
-            diff_per_game = goal_diff / games_played
-            corsi_adjustment = diff_per_game * 5  # Each goal/game = ~5% Corsi
-            corsi_for_pct = min(65, max(35, base_corsi + corsi_adjustment))
-        else:
-            corsi_for_pct = 50.0
-            
-        # Fenwick typically slightly higher than Corsi
-        fenwick_for_pct = min(67, corsi_for_pct + 1.5)
-        
-        return {
-            'corsi_for_pct': corsi_for_pct,
-            'fenwick_for_pct': fenwick_for_pct
-        }
-
-    def calculate_pdo_luck_factor(self, team_code, team_data):
-        """Calculate PDO and luck/regression factors."""
-        goals_for = team_data.get('goals_for', 0)
-        goals_against = team_data.get('goals_against', 0)
-        games_played = team_data.get('games_played', 1)
-        
-        if games_played == 0:
-            return {'pdo': 100.0, 'luck_score': 50.0}
-        
-        # Estimate shooting and save percentages based on team performance
-        # Vary shot rates based on offensive/defensive efficiency
-        goal_rate_for = goals_for / games_played if games_played > 0 else 2.5
-        goal_rate_against = goals_against / games_played if games_played > 0 else 2.5
-        
-        # Better teams generate more shots, worse teams allow more shots
-        # Base shots per game: ~30, adjust based on goal scoring
-        shots_per_game_for = 28 + (goal_rate_for - 2.5) * 4  # 24-36 range
-        shots_per_game_against = 32 - (goal_rate_against - 2.5) * 3  # 26-38 range
-        
-        estimated_shots_for = shots_per_game_for * games_played
-        estimated_shots_against = shots_per_game_against * games_played
-        
-        shooting_pct = (goals_for / max(1, estimated_shots_for)) * 100 if estimated_shots_for > 0 else 10.0
-        save_pct = 100 - ((goals_against / max(1, estimated_shots_against)) * 100) if estimated_shots_against > 0 else 90.0
-        
-        pdo = shooting_pct + save_pct
-        
-        # PDO regression: 100 is league average, higher = lucky, lower = unlucky
-        if pdo > 102:
-            luck_score = 25.0  # Expect regression down
-        elif pdo > 101:
-            luck_score = 40.0
-        elif pdo < 98:
-            luck_score = 75.0  # Expect regression up
-        elif pdo < 99:
-            luck_score = 60.0
-        else:
-            luck_score = 50.0  # Neutral
-            
-        return {
-            'pdo': pdo,
-            'luck_score': luck_score
-        }
-
-    def calculate_shot_quality_metrics(self, team_code, last_10_games):
-        """Calculate shot quality and high-danger chances."""
-        if not last_10_games:
-            return 50.0
-            
-        # Simulate shot quality based on goal scoring efficiency
-        total_goals = 0
-        total_games = len(last_10_games)
-        high_scoring_games = 0
-        
-        for game in last_10_games:
-            if game.get('homeTeam', {}).get('abbrev') == team_code:
-                team_goals = game.get('homeTeam', {}).get('score', 0)
-            else:
-                team_goals = game.get('awayTeam', {}).get('score', 0)
-                
-            total_goals += team_goals
-            if team_goals >= 4:  # High-scoring game
-                high_scoring_games += 1
-                
-        # Calculate metrics
-        goals_per_game = total_goals / total_games if total_games > 0 else 0
-        high_scoring_rate = (high_scoring_games / total_games) * 100 if total_games > 0 else 0
-        
-        # Shot quality score (higher goals/game + high-scoring games = better shot quality)
-        quality_score = min(100, (goals_per_game * 15) + (high_scoring_rate * 0.5))
-        
-        return max(10, quality_score)  # Minimum 10
-
     def calculate_ultimate_score(self, team_code, basic_team_data, standings_data, team_strength):
-        """Calculate the elite ranking score for a team."""
-        try:
-            # Get team's last 10 games
-            last_10_games = self.last_10_fetcher.get_team_last_10_games(team_code)
-            
-            # Find team in standings
-            team_standing = next(
-                (team for team in standings_data if team["team"] == team_code), None
-            )
-
-            if not team_standing:
-                logger.warning(f"No standings data found for {team_code}")
-                return basic_team_data.get("score", 0)
-
-            # 1. Recent Record (15% weight) - Calculate from actual game data
-            recent_record_score = self.calculate_recent_record_score(last_10_games, team_code)
-
-            # 2. Strength of Schedule (15% weight)
-            sos_data = self.calculate_strength_of_schedule(team_code, last_10_games, team_strength)
-            sos_score = sos_data['quality_adjusted_points']
-
-            # 3. Goal Scoring Dominance (8% weight) 
-            dominance_score = self.calculate_goal_scoring_dominance(last_10_games, team_code)
-
-            # 4. Advanced Analytics - Expected Goals (8% weight)
-            xg_metrics = self.calculate_expected_goals_metrics(team_code, basic_team_data)
-            expected_goals_score = xg_metrics['xgf_percent']
-
-            # 5. Advanced Analytics - Possession Metrics (7% weight)  
-            possession_metrics = self.calculate_possession_metrics(team_code, basic_team_data)
-            possession_score = possession_metrics['corsi_for_pct']
-
-            # 6. Advanced Analytics - PDO/Luck Factor (5% weight)
-            pdo_metrics = self.calculate_pdo_luck_factor(team_code, basic_team_data)
-            pdo_luck_score = pdo_metrics['luck_score']
-
-            # 7. Advanced Analytics - Shot Quality (5% weight)
-            shot_quality_score = self.calculate_shot_quality_metrics(team_code, last_10_games)
-
-            # 8. Season Points Percentage (10% weight)
-            season_points_score = team_standing["p_pct"]
-
-            # 9. Goal Differential (8% weight)
-            goal_diff = team_standing["diff"]
-            normalized_diff = min(30, max(-30, goal_diff)) / 30 * 50 + 50  # Scale to 0-100
-
-            # 10. Special Teams (4% weight)
-            pp_pct = basic_team_data.get("powerplay_percentage", 0)
-            pk_pct = basic_team_data.get("penalty_kill_percentage", 0)
-            special_teams_score = (pp_pct + pk_pct) / 2
-
-            # 11. Win Quality (3% weight)
-            win_quality_score = self.calculate_win_quality(last_10_games, team_code)
-
-            # 12. Winning Streak (6% weight)
-            streak = team_standing.get("streak", "")
-            streak_score = self.calculate_streak_bonus(streak)
-
-            # 13. Clutch Performance (5% weight)
-            clutch_score = self.calculate_clutch_performance(last_10_games, team_code)
-
-            # 14. Recent Form Trend (3% weight)
-            form_trend = self.calculate_recent_form_trend(last_10_games, team_code)
-            form_score = max(0, min(100, 50 + form_trend))  # Center around 50
-
-            # 15. Blown Leads Penalty (3% weight)
-            blown_leads_score = self.calculate_blown_leads(last_10_games, team_code)
-
-            # Calculate weighted final score
-            final_score = (
-                (recent_record_score * self.weights['recent_record']) +
-                (sos_score * self.weights['strength_of_schedule']) +
-                (dominance_score * self.weights['goal_scoring_dominance']) +
-                (expected_goals_score * self.weights['expected_goals']) +
-                (possession_score * self.weights['possession_metrics']) +
-                (pdo_luck_score * self.weights['pdo_luck_factor']) +
-                (shot_quality_score * self.weights['shot_quality']) +
-                (season_points_score * self.weights['season_points_pct']) +
-                (normalized_diff * self.weights['goal_differential']) +
-                (special_teams_score * self.weights['special_teams']) +
-                (win_quality_score * self.weights['win_quality']) +
-                (streak_score * self.weights['winning_streak']) +
-                (clutch_score * self.weights['clutch_performance']) +
-                (form_score * self.weights['recent_form']) +
-                (blown_leads_score * self.weights['blown_leads'])
-            )
-
-            # Log detailed calculation
-            logger.info(
-                f"{team_code} ULTIMATE Score: "
-                f"Recent={recent_record_score:.1f}({self.weights['recent_record']*100:.0f}%), "
-                f"SoS={sos_score:.1f}({self.weights['strength_of_schedule']*100:.0f}%), "
-                f"Dominance={dominance_score:.1f}({self.weights['goal_scoring_dominance']*100:.0f}%), "
-                f"xG={expected_goals_score:.1f}({self.weights['expected_goals']*100:.0f}%), "
-                f"Corsi={possession_score:.1f}({self.weights['possession_metrics']*100:.0f}%), "
-                f"PDO={pdo_luck_score:.1f}({self.weights['pdo_luck_factor']*100:.0f}%), "
-                f"ShotQ={shot_quality_score:.1f}({self.weights['shot_quality']*100:.0f}%), "
-                f"= {final_score:.1f}"
-            )
-
-            return round(final_score, 1)
-
-        except Exception as e:
-            logger.error(f"Error calculating elite score for {team_code}: {str(e)}")
-            return basic_team_data.get("score", 0)
+        games = self.prefetched_games.get(team_code)
+        if games is None:
+            games = self.last_10_fetcher.get_team_last_10_games(team_code)
+        standing = next((t for t in standings_data if t['team'] == team_code), None)
+        if standing is None:
+            raise ValueError(f'Missing standings for {team_code}')
+        if standing['gp'] > 0 and not games:
+            raise ValueError(f'No completed-game data for {team_code}; preserving previous rankings')
+        self.recent_games[team_code] = games
+        observed = self.observed_metrics.team(team_code, games)
+        components = performance_components(team_code, games, team_strength, observed, self.special_teams.get(team_code, {}),
+                                            season_points_pct=standing["p_pct"] if standing["gp"] else 50)
+        self.score_details[team_code] = {**observed, **components,
+                                      'season_games_played': standing['gp'], 'model_version': 'v7'}
+        return round(blend_preseason_score(team_code, components['performance_score'], standing['gp']), 1)
 
     def calculate_streak_bonus(self, streak):
         """Calculate bonus/penalty for current streak."""
@@ -808,16 +583,13 @@ def get_ultimate_rankings(basic_rankings_file=None):
     try:
         # Find most recent basic rankings file
         if not basic_rankings_file:
-            files = [f for f in os.listdir(".") if f.startswith("nhl_power_rankings_") and "improved" not in f and "elite" not in f]
-            if not files:
-                logger.error("No basic rankings files found")
-                return pd.DataFrame()
-            basic_rankings_file = max(files)
+            files = [f for f in os.listdir(".") if re.fullmatch(r"nhl_power_rankings_\d{8}\.csv", f)]
+            basic_rankings_file = max(files) if files else None
 
         logger.info(f"Generating elite rankings based on: {basic_rankings_file}")
 
         # Read basic rankings
-        basic_df = pd.read_csv(basic_rankings_file)
+        basic_df = pd.read_csv(basic_rankings_file) if basic_rankings_file else pd.DataFrame()
         logger.info(f"Read {len(basic_df)} teams from {basic_rankings_file}")
 
         # Initialize calculator and get data
@@ -828,8 +600,37 @@ def get_ultimate_rankings(basic_rankings_file=None):
             logger.error("Failed to fetch NHL standings data")
             return pd.DataFrame()
 
+        # Include unplayed teams with neutral performance and no invented games.
+        basic_teams = set(basic_df.get("team", []))
+        unplayed = [dict(team=t["team"], games_played=0, points=0,
+                         goals_for=0, goals_against=0, goal_differential=0,
+                         points_percentage=0, powerplay_percentage=0,
+                         penalty_kill_percentage=0, last_10_record="0-0-0", score=0)
+                    for t in standings if t["team"] not in basic_teams]
+        if unplayed:
+            basic_df = pd.concat([basic_df, pd.DataFrame(unplayed)], ignore_index=True)
+        if basic_df.empty:
+            return pd.DataFrame()
+
         # Calculate team strengths
         team_strength = calculator.calculate_opponent_strength(standings)
+
+        special_teams = fetch_special_teams() if any(t["gp"] for t in standings) else {}
+
+        calculator.special_teams = special_teams
+
+        # Fetch schedules once, then overlap independent play-by-play I/O.
+        # All score calculations and database writes remain sequential.
+        def fetch_schedule(team_code):
+            fetcher = Last10Fetcher()
+            try:
+                return team_code, fetcher.get_team_last_10_games(team_code)
+            finally:
+                fetcher.session.close()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            calculator.prefetched_games = dict(pool.map(fetch_schedule, basic_df['team'].unique()))
+        calculator.observed_metrics.prefetch(
+            game['id'] for games in calculator.prefetched_games.values() for game in games)
 
         # Process each team with ultimate algorithm
         ultimate_rankings = []
@@ -846,33 +647,28 @@ def get_ultimate_rankings(basic_rankings_file=None):
             team_data["ultimate_score"] = ultimate_score
             
             # Get detailed metrics for display
-            last_10_games = calculator.last_10_fetcher.get_team_last_10_games(team_code)
+            last_10_games = calculator.recent_games[team_code]
             
             # Strength of Schedule
             sos_data = calculator.calculate_strength_of_schedule(team_code, last_10_games, team_strength)
             team_data["sos_grade"] = sos_data["sos_grade"]
             team_data["schedule_difficulty"] = round(sos_data["schedule_difficulty"], 3)
             
-            # Advanced Analytics
-            xg_metrics = calculator.calculate_expected_goals_metrics(team_code, team_data)
-            team_data["expected_goals"] = round(xg_metrics.get('xgf_percent', 0), 2)
-            
-            possession_metrics = calculator.calculate_possession_metrics(team_code, team_data)
-            team_data["corsi_for_pct"] = round(possession_metrics.get('corsi_for_pct', 50.0), 1)
-            team_data["fenwick_for_pct"] = round(possession_metrics.get('fenwick_for_pct', 50.0), 1)
-            
-            pdo_metrics = calculator.calculate_pdo_luck_factor(team_code, team_data)
-            team_data["pdo"] = round(pdo_metrics.get('pdo', 100.0), 1)
-            
-            # Performance Context
-            team_data["goal_dominance"] = round(calculator.calculate_goal_scoring_dominance(last_10_games, team_code), 2)
-            team_data["win_quality"] = round(calculator.calculate_win_quality(last_10_games, team_code), 2)
-            team_data["clutch_performance"] = round(calculator.calculate_clutch_performance(last_10_games, team_code), 2)
-            team_data["momentum"] = round(calculator.calculate_recent_form_trend(last_10_games, team_code), 2)
-            
+            # Only observed metrics and the actual score components are published.
+            team_data.update(calculator.score_details[team_code])
+            team_data.update(dict.fromkeys(SPECIAL_TEAMS_FIELDS))
+            team_data.update(special_teams.get(team_code, {}))
+            for legacy in ('expected_goals', 'corsi_for_pct', 'fenwick_for_pct',
+                           'goal_dominance', 'win_quality', 'clutch_performance', 'momentum'):
+                team_data[legacy] = None
+
             # Last 10 Game Results
             team_data["last_10_results"] = calculator.format_last_10_results(last_10_games, team_code)
             
+            team_data['goals_for'] = sum(g['homeTeam' if g['homeTeam']['abbrev'] == team_code else 'awayTeam']['score'] for g in last_10_games)
+            team_data['goals_against'] = sum(g['awayTeam' if g['homeTeam']['abbrev'] == team_code else 'homeTeam']['score'] for g in last_10_games)
+            team_data['goal_differential'] = team_data['goals_for'] - team_data['goals_against']
+
             # Update games_played with actual count from game log (more accurate than standings API)
             team_data["games_played"] = len(last_10_games)
             

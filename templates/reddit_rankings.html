@@ -249,6 +249,7 @@
         <!-- Header -->
         <div class="text-center mb-8">
             <h1 class="text-4xl font-bold text-gray-900 mb-2">r/Hockey Power Rankings</h1>
+            <p class="text-sm text-gray-600 my-3">{{ season_label }} · Defending Stanley Cup champions: {{ defending_champion }} 🏆</p>
             {% if week_start and week_end %}
             <p class="text-lg text-gray-600">Week of {{ week_start }} - {{ week_end }}</p>
             {% endif %}
@@ -278,6 +279,13 @@
         <div class="bg-white rounded-lg shadow-lg p-6 mb-8 no-print">
             <h2 class="text-xl font-semibold mb-4">Parse New Rankings</h2>
             <form method="POST" action="/reddit-rankings">
+                <div class="mb-4">
+                    <label for="poster_version" class="block text-sm font-medium text-gray-700 mb-2">Poster version</label>
+                    <select id="poster_version" name="poster_version" class="border rounded p-2">
+                        <option value="funny" {{ 'selected' if poster_version != 'players' else '' }}>Funny Version</option>
+                        <option value="players" {{ 'selected' if poster_version == 'players' else '' }}>AI Slop Poster — players</option>
+                    </select>
+                </div>
                 <div class="mb-4">
                     <label for="custom_title" class="block text-sm font-medium text-gray-700 mb-2">
                         Custom Title (optional):
@@ -507,204 +515,7 @@
             </div>
         </div>
 
-        <!-- Single Column Row Layout (New) -->
-        <div id="rowsLayout" class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg shadow-2xl overflow-hidden p-3 text-black" style="max-width: 1000px; margin: 0 auto;" data-capture-area="true">
-            <!-- Header -->
-            <div class="text-center mb-6">
-                <h1 class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 mb-2" style="letter-spacing: 0.05em;">
-                    {{ custom_title if custom_title else 'r/HOCKEY POWER RANKINGS' }}
-                </h1>
-                {% if week_start and week_end %}
-                <p class="text-gray-600 text-base font-semibold tracking-wide">Week of {{ week_start }} - {{ week_end }}</p>
-                {% endif %}
-                <div class="h-2 w-48 bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 mx-auto mt-3 rounded-full shadow-lg"></div>
-                <div class="text-gray-700 text-xs mt-2 font-bold tracking-widest uppercase">{{ custom_subtitle if custom_subtitle else '🏒 Community Power Rankings 🏒' }}</div>
-            </div>
-
-            <!-- Two Column Layout -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Left Column: Ranks 1-16 -->
-                <div class="space-y-1.5">
-                    {% for team in rankings if team.rank <= 16 %}
-                    {% set is_biggest_riser = biggest_riser and team.team_abbrev == biggest_riser.team.team_abbrev %}
-                    {% set is_biggest_faller = biggest_faller and team.team_abbrev == biggest_faller.team.team_abbrev %}
-                    <div class="group flex items-center p-2 rounded-lg transition-all duration-300 hover:transform hover:scale-[1.01] bg-white border hover:shadow-lg
-                         {% if is_biggest_riser %}fire-border
-                         {% elif is_biggest_faller %}ice-border
-                         {% else %}border-gray-200{% endif %}">
-                    
-                            <!-- Rank Badge -->
-                            <div class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mr-1 shadow-md bg-gray-700 text-white">
-                                {{ team.rank }}
-                            </div>
-                    
-                            <!-- Team Logo -->
-                            <div class="flex-shrink-0 w-6 h-6 mr-1">
-                                {% if team.logo_url %}
-                                <img src="{{ team.logo_url }}" alt="{{ team.team_abbrev }}" class="w-full h-full object-contain">
-                                {% else %}
-                                <div class="w-full h-full bg-gray-200 rounded-full flex items-center justify-center">
-                                    <span class="text-gray-800 font-bold text-xs">{{ team.team_abbrev }}</span>
-                                </div>
-                                {% endif %}
-                            </div>
-                            
-                            {% if is_biggest_riser %}
-                            <div class="text-lg mr-1 animate-pulse">{{ render_icon(hot_emoji or 'svg_fire', 'svg-icon') }}</div>
-                            {% elif is_biggest_faller %}
-                            <div class="text-lg mr-1 animate-pulse">{{ render_icon(cold_emoji or 'svg_ice', 'svg-icon') }}</div>
-                            {% endif %}
-                    
-                            <!-- Team Name -->
-                            <div class="flex items-center flex-grow min-w-0 mr-2">
-                                <div class="flex items-center px-1 py-0.5 rounded" style="background-color: {{ team.team_color }}15; border-left: 3px solid {{ team.team_color }};">
-                                    <span class="font-bold text-xs text-gray-900">{{ team.team_name }}</span>
-                                </div>
-                            </div>
-                    
-                            <!-- Stats -->
-                            <div class="flex items-center space-x-1 text-xs text-gray-700">
-                                <!-- Average Score -->
-                                <div class="text-center bg-gray-50 rounded px-1 py-0.5">
-                                    <div class="font-semibold text-xs text-gray-800">{{ team.avg_score }}</div>
-                                    <div class="text-xs text-gray-500" style="font-size: 10px;">avg</div>
-                                </div>
-                        
-                                <!-- Overall Record -->
-                                {% if team.overall_record %}
-                                <div class="text-center bg-blue-50 rounded px-1 py-0.5">
-                                    <div class="font-semibold text-xs text-blue-800">{{ team.overall_record }}</div>
-                                    <div class="text-xs text-blue-600" style="font-size: 10px;">overall</div>
-                                </div>
-                                {% endif %}
-                        
-                                <!-- Week Record -->
-                                {% if team.week_record %}
-                                <div class="text-center bg-purple-50 rounded px-1 py-0.5">
-                                    <div class="font-semibold text-xs text-purple-800">{{ team.week_record }}</div>
-                                    <div class="text-xs text-purple-600" style="font-size: 10px;">week</div>
-                                </div>
-                                {% endif %}
-                            </div>
-                            
-                            <!-- Change Indicator -->
-                            <div class="flex-shrink-0 text-xs ml-1 flex items-center font-bold
-                                 {% if team.change_indicator and '+' in team.change_indicator %}text-green-600
-                                 {% elif team.change_indicator and '-' in team.change_indicator %}text-red-600
-                                 {% else %}text-gray-400{% endif %}">
-                                {{ team.change_indicator }}
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-
-                <!-- Right Column: Ranks 17-32 -->
-                <div class="space-y-1.5">
-                    {% for team in rankings if team.rank >= 17 %}
-                    {% set is_biggest_riser = biggest_riser and team.team_abbrev == biggest_riser.team.team_abbrev %}
-                    {% set is_biggest_faller = biggest_faller and team.team_abbrev == biggest_faller.team.team_abbrev %}
-                    <div class="group flex items-center p-2 rounded-lg transition-all duration-300 hover:transform hover:scale-[1.01] bg-white border hover:shadow-lg
-                         {% if is_biggest_riser %}fire-border
-                         {% elif is_biggest_faller %}ice-border
-                         {% else %}border-gray-200{% endif %}">
-
-                        <!-- Rank Badge -->
-                        <div class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mr-1 shadow-md bg-gray-700 text-white">
-                            {{ team.rank }}
-                        </div>
-                            <div class="flex-shrink-0 w-6 h-6 mr-1">
-                                {% if team.logo_url %}
-                                <img src="{{ team.logo_url }}" alt="{{ team.team_abbrev }}" class="w-full h-full object-contain">
-                                {% else %}
-                                <div class="w-full h-full bg-gray-200 rounded-full flex items-center justify-center">
-                                    <span class="text-gray-800 font-bold text-xs">{{ team.team_abbrev }}</span>
-                                </div>
-                                {% endif %}
-                            </div>
-                            
-                            {% if is_biggest_riser %}
-                            <div class="text-lg mr-1 animate-pulse">{{ render_icon(hot_emoji or 'svg_fire', 'svg-icon') }}</div>
-                            {% elif is_biggest_faller %}
-                            <div class="text-lg mr-1 animate-pulse">{{ render_icon(cold_emoji or 'svg_ice', 'svg-icon') }}</div>
-                            {% endif %}
-                            
-                            <!-- Team Name -->
-                            <div class="flex items-center flex-grow min-w-0 mr-2">
-                                <div class="flex items-center px-1 py-0.5 rounded" style="background-color: {{ team.team_color }}15; border-left: 3px solid {{ team.team_color }};">
-                                    <span class="font-bold text-xs text-gray-900">{{ team.team_name }}</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-1 text-xs text-gray-700">
-                                <div class="text-center bg-gray-50 rounded px-1 py-0.5">
-                                    <div class="font-bold text-gray-800">{{ team.avg_score }}</div>
-                                    <div class="text-xs text-gray-500">avg</div>
-                                </div>
-                                {% if team.overall_record %}
-                                <div class="text-center bg-blue-50 rounded px-1 py-0.5">
-                                    <div class="font-bold text-blue-800">{{ team.overall_record }}</div>
-                                    <div class="text-xs text-blue-600">overall</div>
-                                </div>
-                                {% endif %}
-                                {% if team.week_record %}
-                                <div class="text-center bg-purple-50 rounded px-1 py-0.5">
-                                    <div class="font-bold text-purple-800">{{ team.week_record }}</div>
-                                    <div class="text-xs text-purple-600">week</div>
-                                </div>
-                                {% endif %}
-                            </div>
-                            <div class="flex-shrink-0 text-xs ml-1 flex items-center font-bold
-                                 {% if team.change_indicator and '+' in team.change_indicator %}text-green-600
-                                 {% elif team.change_indicator and '-' in team.change_indicator %}text-red-600
-                                 {% else %}text-gray-400{% endif %}">
-                                {{ team.change_indicator }}
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <!-- Biggest Movers (Separate Section with Fire/Ice) -->
-            {% if biggest_riser or biggest_faller %}
-        <div class="mt-4 flex justify-center gap-4">
-            {% if biggest_riser %}
-            <div class="fire-border flex items-center p-3 rounded-lg transform hover:scale-105 transition-transform bg-white">
-                <div class="text-2xl mr-2">{{ render_icon(hot_emoji or 'svg_fire', 'svg-icon svg-icon-large') }}</div>
-                <div class="text-center">
-                    <div class="font-black text-base text-orange-600">HOTTEST TEAM</div>
-                    <div class="flex items-center justify-center mt-1">
-                        {% if biggest_riser.team.logo_url %}
-                        <img src="{{ biggest_riser.team.logo_url }}" alt="{{ biggest_riser.team.team_abbrev }}" class="w-6 h-6 mr-2">
-                        {% endif %}
-                        <span class="font-black text-lg text-gray-900">{{ biggest_riser.team.team_name }}</span>
-                    </div>
-                    <div class="text-sm font-bold text-orange-700 mt-1">+{{ biggest_riser.delta }} spots {{ render_icon('svg_rocket', 'svg-icon') }}</div>
-                </div>
-            </div>
-            {% endif %}
-
-            {% if biggest_faller %}
-            <div class="ice-border flex items-center p-3 rounded-lg transform hover:scale-105 transition-transform bg-white">
-                <div class="text-2xl mr-2">{{ render_icon(cold_emoji or 'svg_ice', 'svg-icon svg-icon-large') }}</div>
-                <div class="text-center">
-                    <div class="font-black text-base text-blue-600">COLDEST TEAM</div>
-                    <div class="flex items-center justify-center mt-1">
-                        {% if biggest_faller.team.logo_url %}
-                        <img src="{{ biggest_faller.team.logo_url }}" alt="{{ biggest_faller.team.team_abbrev }}" class="w-6 h-6 mr-2">
-                        {% endif %}
-                        <span class="font-black text-lg text-gray-900">{{ biggest_faller.team.team_name }}</span>
-                    </div>
-                    <div class="text-sm font-bold text-blue-700 mt-1">-{{ biggest_faller.delta }} spots {{ render_icon('svg_snowflake', 'svg-icon') }}</div>
-                </div>
-            </div>
-            {% endif %}
-            </div>
-            {% endif %}
-
-            <!-- Footer Credit (Shared across both layouts) -->
-            <div class="text-center mt-3 pt-2 border-t border-gray-300">
-                <p class="text-gray-600 text-xs">Generated from r/hockey community rankings</p>
-            </div>
-        </div>
+        {% include 'rankings_poster.html' %}
         {% endif %}
 
         {% if not rankings %}
@@ -756,7 +567,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (rowsLayout) rowsLayout.classList.remove('hidden');
 
     // Load penalty stats on page load
-    loadPenaltyStats();
+    {% if not image_export %}loadPenaltyStats();{% endif %}
 });
 
 function loadPenaltyStats() {
@@ -797,7 +608,7 @@ function loadPenaltyStats() {
 
             // Update the subtitle field if it exists and is using default text
             const subtitleField = document.getElementById('custom_subtitle');
-            if (subtitleField && (subtitleField.value === '' || subtitleField.value.includes('Current Total Fines'))) {
+            if (subtitleField && subtitleField.value.includes('Current Total Fines')) {
                 subtitleField.value = `Current Total Fines Charged by the NHL this season: $${data.total_fines.toLocaleString()}`;
             }
         }
@@ -940,7 +751,7 @@ function updatePenalties() {
 
             // Update the subtitle field if it exists and is using default text
             const subtitleField = document.getElementById('custom_subtitle');
-            if (subtitleField && (subtitleField.value === '' || subtitleField.value.includes('Current Total Fines'))) {
+            if (subtitleField && subtitleField.value.includes('Current Total Fines')) {
                 subtitleField.value = `Current Total Fines Charged by the NHL this season: $${data.total_fines.toLocaleString()}`;
             }
 
@@ -975,6 +786,7 @@ function generateImage() {
     // Create form data
     const formData = new FormData();
     formData.append('markdown_text', document.getElementById('markdown_text').value);
+    formData.append('poster_version', document.getElementById('poster_version').value);
     formData.append('custom_title', document.getElementById('custom_title').value);
     formData.append('custom_subtitle', document.getElementById('custom_subtitle').value);
     formData.append('hot_emoji', document.getElementById('hot_emoji').value);
@@ -997,7 +809,7 @@ function generateImage() {
         const a = document.createElement('a');
         a.style.display = 'none';
         a.href = url;
-        a.download = `reddit_rankings_${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+        a.download = `${document.getElementById('poster_version').value === 'players' ? 'ai-slop-poster' : 'funny-version'}-${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
         document.body.appendChild(a);
         a.click();
         window.URL.revokeObjectURL(url);

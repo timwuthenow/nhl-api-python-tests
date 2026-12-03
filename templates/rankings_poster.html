@@ -1,0 +1,70 @@
+{% set funny = poster_version|default('funny') == 'funny' %}
+{% macro player_eyes(portraits, class_name) %}
+<div class="player-eyes {{ class_name }} {{ 'player-eyes-pair' if portraits|length > 1 else '' }}">
+    {% for portrait in portraits %}<div class="eye-frame portrait-{{ portrait.crop_mode }}"><img src="{{ portrait.image }}" alt="{{ portrait.name }}" style="--eye-y: {{ portrait.eye_y }}%"></div>{% endfor %}
+</div>
+{% endmacro %}
+<style>{% include 'rankings_poster.css' %}</style>
+<section id="rowsLayout" class="rankings-poster {{ 'funny-version' if funny else '' }}" data-poster-name="{{ 'funny-version' if funny else 'ai-slop-poster' }}" data-capture-area="true">
+    <header class="poster-header">
+        <div class="poster-eyebrow"><span class="poster-brand">r/HOCKEY</span><span>THE COMMUNITY VOTE</span><span>{{ season_label }} / NHL</span></div>
+        {% if custom_title %}
+        <h1 class="poster-title poster-title-custom">{{ custom_title }}</h1>
+        {% else %}
+        <h1 class="poster-title">POWER<span>RANKINGS<span class="title-arrow">↗</span></span></h1>
+        {% endif %}
+        <div class="poster-edition"><span>{{ 'FUNNY VERSION · NO DIGNITY. JUST HOCKEY.' if funny else 'THE LEAGUE. RANKED.' }}</span><span>{% if week_start and week_end %}{{ week_start }} — {{ week_end }}{% else %}WEEKLY EDITION{% endif %}</span></div>
+    </header>
+    <div class="poster-podium">
+        {% for team in rankings[:3] %}
+        {% set portraits = team.funny_portraits if funny else team.portraits %}
+        <div class="podium-card {{ 'podium-with-player' if portraits else '' }}" style="--team-color: {{ team.team_color }}">
+            <span class="podium-number">0{{ team.rank }}</span>
+            <span class="podium-label">{{ 'SETTING THE PACE' if loop.first else 'THE CHASING PACK' }}</span>
+            {% if portraits %}
+            {{ player_eyes(portraits, 'podium-eyes') }}
+            <span class="podium-player-name">{{ portraits|map(attribute='name')|join(' / ') }}</span>
+            {% endif %}
+            {% if team.logo_url %}<img src="{{ team.logo_url }}" alt="{{ team.team_abbrev }}" class="podium-logo">{% endif %}
+            <div class="podium-caption"><strong>{{ team.team_abbrev }}</strong><span>{{ team.overall_record }}<br>{{ team.avg_score }} AVG</span></div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="poster-board-heading"><span>THE FULL LEAGUE</span><span>AVG = MEAN VOTER RANK · ARROWS = WEEKLY CHANGE</span></div>
+    <div class="poster-columns">
+        {% for column in [rankings[:16], rankings[16:]] %}
+        <div class="poster-column">
+            {% for team in column %}
+            {% set portraits = team.funny_portraits if funny else team.portraits %}
+            <article class="poster-team" style="--team-color: {{ team.team_color }}" data-team="{{ team.team_abbrev }}">
+                <span class="poster-rank">{{ '%02d'|format(team.rank) }}</span>
+                <div class="poster-logo-wrap">{% if team.logo_url %}<img src="{{ team.logo_url }}" alt="{{ team.team_abbrev }}">{% else %}<span>{{ team.team_abbrev }}</span>{% endif %}</div>
+                {% if portraits %}{{ player_eyes(portraits, 'row-eyes') }}{% endif %}
+                <div class="poster-team-info"><h2>{{ team.team_name }}</h2>{% if funny and portraits %}<div class="gag-caption">{{ portraits[0].caption }}</div>{% endif %}<p>{{ team.overall_record or '—' }} <span>OVR</span><b> / </b>{{ team.week_record or '—' }} <span>WK</span></p></div>
+                <div class="poster-average"><strong>{{ team.avg_score }}</strong><span>AVG</span></div>
+                <div class="poster-change {{ team.change_class }}" aria-label="{{ team.change_indicator }}">
+                    {% if team.change_class != 'no-change' %}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3l9 8h-6l-3-3-3 3zM3 21l9-8 9 8h-6l-3-3-3 3z"/></svg><strong>{{ team.delta|abs }}</strong>
+                    {% else %}<span>—</span>{% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    {% if biggest_riser or biggest_faller %}
+    <div class="poster-movers">
+        {% for mover, direction, label in [(biggest_riser, 'up', 'BIGGEST RISER'), (biggest_faller, 'down', 'BIGGEST FALLER')] %}
+        {% if mover %}
+        <div class="mover-{{ direction }}">
+            <div class="mover-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 15 16 4l12 11h-8l-4-4-4 4zM4 28l12-11 12 11h-8l-4-4-4 4z"/></svg></div>
+            <div class="mover-copy"><span>{{ label }}</span><strong>{{ mover.team.team_name }}</strong></div>
+            <div class="mover-shift"><b>{{ '+' if direction == 'up' else '−' }}{{ mover.delta|abs }}</b><span>SPOTS</span></div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+    <footer class="poster-footer"><strong>r/HOCKEY<span> / POWER RANKINGS</span></strong><span>{{ custom_subtitle if custom_subtitle else 'BY THE COMMUNITY. FOR THE GAME.' }}</span></footer>
+    <div class="poster-photo-credit">{{ 'FUNNY VERSION · FAN PARODY · FOUND PHOTOS & NHL PORTRAITS' if funny else 'PLAYER PORTRAITS: NHL' }}</div>
+</section>

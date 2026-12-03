@@ -21,6 +21,7 @@
       <a href="/" class="hover:text-gray-300 flex items-center">
         Power Rankings
       </a>
+      <a href="/matchups" class="hover:text-gray-300">Matchups</a>
       <a href="/original-rankings" class="hover:text-gray-300 flex items-center">
         Original Rankings
       </a>
@@ -58,7 +59,12 @@
       </div>-->
     </nav>
 
+    <div class="container mx-auto px-4">
+      <p class="text-sm text-gray-600 my-3">{{ season_label }} · Defending Stanley Cup champions: {{ defending_champion }} 🏆</p>
+            {% if request.blueprint != 'matchups' %}<p class="text-sm text-gray-600">Elite scores use current performance. Saved preseason odds do not affect rankings.</p>{% endif %}
+    </div>
     <div x-data="{ showScoring: false }" class="container mx-auto px-4 py-8">
+      {% if request.blueprint != 'matchups' %}
       <div class="mb-8 bg-white rounded-lg shadow-md p-6">
         <div class="flex justify-between items-center">
           <h2 class="text-xl font-bold text-gray-800">About These Rankings</h2>
@@ -82,6 +88,10 @@
           x-transition:leave-end="opacity-0 transform -translate-y-2"
           class="mt-4 text-gray-700"
         >
+          {% if request.endpoint == 'elite_rankings' %}
+          <p>Performance uses 45% blended record (60% full-season points percentage / 40% last-ten points percentage), 25% capped goal margin per game, 20% observed five-on-five shot share, and 10% combined net PP/PK. Schedule strength does not affect scores. Preseason odds do not affect scores. PDO is shown for context only.</p>
+          <p class="mt-2">Use Refresh Rankings to fetch the latest completed games. Expand a team to see its score contributions and verified data coverage.</p>
+          {% else %}
           <div class="space-y-4">
             <div class="border-l-4 border-blue-500 pl-4">
               <h3 class="font-semibold text-lg">Base Score Components:</h3>
@@ -110,9 +120,11 @@
               </p>
             </div>
           </div>
+          {% endif %}
         </div>
       </div>
 
+      {% endif %}
       {% block content %}{% endblock %}
 
       <footer class="mt-12 text-center text-gray-600 text-sm">

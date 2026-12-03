@@ -3,14 +3,18 @@
 Fetcher to get each team's actual last 10 regular season games
 """
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import logging
 from datetime import datetime
-from season_config import GAME_TYPE_REGULAR, SEASON_START_DATE
+from season_config import GAME_TYPE_REGULAR, SEASON_START_DATE, get_season_string
 
 class Last10Fetcher:
     def __init__(self):
         self.base_url = "https://api-web.nhle.com/v1"
         self.session = requests.Session()
+        self.session.mount('https://', HTTPAdapter(max_retries=Retry(
+            total=3, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504])))
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
         })
@@ -24,7 +28,7 @@ class Last10Fetcher:
             logging.info(f"Fetching last 10 regular season games for {team_code}")
             
             # Get team's full season schedule
-            url = f"{self.base_url}/club-schedule-season/{team_code}/20252026"
+            url = f"{self.base_url}/club-schedule-season/{team_code}/{get_season_string()}"
             response = self.session.get(url, timeout=10)
             
             if response.status_code != 200:

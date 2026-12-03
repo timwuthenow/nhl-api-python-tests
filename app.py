@@ -12,7 +12,9 @@ import gc
 from collections import OrderedDict
 from threading import Lock
 from config import Config
-from season_config import SEASON_START_DATE, get_ranking_date_range
+from season_config import (SEASON_START_DATE, get_ranking_date_range, SEASON_LABEL,
+                           DEFENDING_CHAMPION)
+from preseason_ratings import preseason_context
 from week_config import get_current_week_period, filter_games_by_week
 from last_10_fetcher import Last10Fetcher
 
@@ -29,7 +31,8 @@ from database_manager import DatabaseManager
 from reddit_parser import RedditPowerRankingsParser
 from nhl_fine_tracker import NHLFineTracker
 from playwright.sync_api import sync_playwright
-import tempfile
+from io import BytesIO
+from rankings_image import render_rankings_png
 import time
 import json
 import re
@@ -723,6 +726,14 @@ def create_app():
                 "NHL API connection test failed - application may have limited functionality"
             )
 
+        @flask_app.context_processor
+        def season_context():
+            return dict(season_label=SEASON_LABEL, preseason_context=preseason_context,
+                        defending_champion=DEFENDING_CHAMPION)
+
+        from matchup_routes import matchups
+        flask_app.register_blueprint(matchups)
+
         # Register routes
 
         @flask_app.route("/")
@@ -1039,8 +1050,8 @@ def create_app():
                 db_manager = DatabaseManager()
                 elite_df = db_manager.get_latest_rankings("ultimate")
                 
-                if elite_df.empty:
-                    logger.info("No rankings in database, generating new ones...")
+                if elite_df.empty or "model_version" not in elite_df or not elite_df["model_version"].eq("v7").all():
+                    logger.info("Rankings missing or outdated, generating new ones...")
                     # Generate new rankings
                     elite_df = get_ultimate_rankings()
                     
@@ -1150,16 +1161,6 @@ def create_app():
                 week_start = df.iloc[0]['week_start'] if not df.empty else None
                 week_end = df.iloc[0]['week_end'] if not df.empty else None
                 
-                # Get fine tracker data
-                fine_tracker = NHLFineTracker()
-                try:
-                    fine_tracker.update_penalties()
-                    season_totals = fine_tracker.get_season_totals()
-                    fine_total = season_totals.get('total_monetary_impact', 0)
-                except Exception as e:
-                    logger.warning(f"Could not fetch fine data: {e}")
-                    fine_total = 0
-                
                 logger.info(f"Successfully parsed {len(rankings_data)} teams from r/hockey rankings")
                 
                 custom_title = request.form.get("custom_title", "").strip()
@@ -1175,9 +1176,9 @@ def create_app():
                 tier3_label = request.form.get("tier3_label", "Struggling")
                 tier4_label = request.form.get("tier4_label", "Bottom")
 
-                # Add fine total to subtitle if not custom
+                # Default poster tagline; custom subtitles are preserved
                 if not custom_subtitle:
-                    custom_subtitle = f"Current Total Fines Charged by the NHL this season: ${fine_total:,.0f}"
+                    custom_subtitle = "BY THE COMMUNITY. FOR THE GAME."
                 return render_template(
                     "reddit_rankings.html",
                     rankings=rankings_data,
@@ -1186,6 +1187,7 @@ def create_app():
                     week_start=week_start,
                     week_end=week_end,
                     input_text=markdown_text,
+                    poster_version="players" if request.form.get("poster_version") == "players" else "funny",
                     custom_title=custom_title,
                     custom_subtitle=custom_subtitle,
                     hot_emoji=hot_emoji,
@@ -1242,28 +1244,20 @@ def create_app():
                 week_start = df.iloc[0]['week_start'] if not df.empty else None
                 week_end = df.iloc[0]['week_end'] if not df.empty else None
                 
-                # Get fine tracker data
-                fine_tracker = NHLFineTracker()
-                try:
-                    fine_tracker.update_penalties()
-                    season_totals = fine_tracker.get_season_totals()
-                    fine_total = season_totals.get('total_monetary_impact', 0)
-                except Exception as e:
-                    logger.warning(f"Could not fetch fine data: {e}")
-                    fine_total = 0
-                
-                # Add fine total to subtitle if not custom
+                # Default poster tagline; custom subtitles are preserved
                 if not custom_subtitle:
-                    custom_subtitle = f"Current Total Fines Charged by the NHL this season: ${fine_total:,.0f}"
+                    custom_subtitle = "BY THE COMMUNITY. FOR THE GAME."
                 
                 # Generate HTML for screenshot
                 html_content = render_template(
                     "reddit_rankings.html",
+                    image_export=True,
                     rankings=rankings_data,
                     biggest_riser=biggest_riser,
                     biggest_faller=biggest_faller,
                     week_start=week_start,
                     week_end=week_end,
+                    poster_version="players" if request.form.get("poster_version") == "players" else "funny",
                     custom_title=custom_title,
                     custom_subtitle=custom_subtitle,
                     input_text=markdown_text,
@@ -1275,82 +1269,14 @@ def create_app():
                     tier4_label=tier4_label
                 )
                 
-                # Create temporary files
-                with tempfile.NamedTemporaryFile(mode='w', suffix='.html', delete=False) as f:
-                    f.write(html_content)
-                    temp_html_path = f.name
-                
-                temp_image_path = temp_html_path.replace('.html', '.png')
-                
-                try:
-                    # Take screenshot using Playwright with chromium (cross-platform emoji support)
-                    with sync_playwright() as p:
-                        browser = p.chromium.launch(
-                            headless=True,
-                            args=['--font-render-hinting=none']
-                        )
-                        context = browser.new_context(
-                            viewport={'width': 1400, 'height': 1200},
-                            device_scale_factor=2,  # High DPI for crisp image
-                            locale='en-US'
-                        )
-                        page = context.new_page()
+                image_bytes = render_rankings_png(html_content)
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                return send_file(
+                    BytesIO(image_bytes), as_attachment=True,
+                    download_name=f"{'ai-slop-poster' if request.form.get('poster_version') == 'players' else 'funny-version'}-{timestamp}.png",
+                    mimetype="image/png",
+                )
 
-                        # Add emoji font CSS before loading
-                        page.add_init_script("""
-                            const style = document.createElement('style');
-                            style.textContent = `
-                                @import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
-                                body, * {
-                                    font-family: system-ui, -apple-system, BlinkMacSystemFont,
-                                                'Segoe UI', 'Segoe UI Emoji', 'Noto Color Emoji',
-                                                'Apple Color Emoji', Arial, sans-serif !important;
-                                }
-                            `;
-                            document.head.appendChild(style);
-                        """)
-
-                        # Load the HTML file
-                        page.goto(f"file://{temp_html_path}")
-
-                        # Wait for content to load
-                        page.wait_for_load_state('networkidle')
-                        page.wait_for_load_state('domcontentloaded')
-                        time.sleep(4)  # Extra wait for fonts/styling and emoji rendering
-
-                        # Find the visualization container with data-capture-area attribute
-                        visualization = page.locator('[data-capture-area="true"]')
-                        if visualization.count() > 0:
-                            visualization.screenshot(path=temp_image_path, type='png')
-                        else:
-                            # Fallback: screenshot the whole page
-                            page.screenshot(path=temp_image_path, type='png', full_page=True)
-                        
-                        browser.close()
-                    
-                    # Clean up HTML file
-                    os.unlink(temp_html_path)
-                    
-                    # Generate filename with timestamp
-                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-                    filename = f"reddit_rankings_{timestamp}.png"
-                    
-                    # Send the image file
-                    return send_file(
-                        temp_image_path,
-                        as_attachment=True,
-                        download_name=filename,
-                        mimetype='image/png'
-                    )
-                    
-                except Exception as e:
-                    # Clean up files on error
-                    if os.path.exists(temp_html_path):
-                        os.unlink(temp_html_path)
-                    if os.path.exists(temp_image_path):
-                        os.unlink(temp_image_path)
-                    raise e
-                
             except Exception as e:
                 logger.error(f"Error generating reddit rankings image: {str(e)}", exc_info=True)
                 return jsonify({"error": f"Error generating image: {str(e)}"}), 500

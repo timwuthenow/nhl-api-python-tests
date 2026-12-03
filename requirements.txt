@@ -10,3 +10,5 @@ psutil==5.9.0
 dnspython==2.4.2
 beautifulsoup4==4.14.2
 playwright==1.40.0
+
+psycopg[binary]>=3.2.10,<4

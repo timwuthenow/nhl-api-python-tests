@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='forecast-history.css') }}">
+<main class="forecast-history">
+<a href="{{ url_for('matchups.history') }}#rank-cadence">← Weekly and daily results</a>
+<section class="rank-report"><header class="rank-hero"><div><h1>Try v8 ranking weights</h1><p>Compare daily team rankings before puck drop, after both teams have played ten games.</p></div></header>
+<div class="rank-body">
+<p><a href="{{ url_for('matchups.history') }}#frozen-trial">See the frozen five-point experiment and pregame results →</a></p>
+<h2>Which formula traveled best?</h2>
+<p>We chose <strong>{{ report.selected }}</strong> by counting how often the higher-ranked team won through November 12. V7 wins a tie for first. The later games were scored separately and have been viewed in previous replays.</p>
+<div class="rank-scroll"><table><thead><tr><th>Formula</th><th>Early rank picks<br>of 140</th><th>Later rank picks<br>of 138</th><th>Early rule picks<br>of 140</th><th>Later rule picks<br>of 138</th><th>Full rank picks<br>of 278</th><th>Full rule picks<br>of 278</th></tr></thead><tbody>
+{% for p in report.profiles %}<tr><th>{{ p.label }}<small style="display:block">{{ p.weights|join(' / ') }}%</small></th><td>{{ p.early.rank }}</td><td>{{ p.late.rank }}</td><td>{{ p.early.rule }}</td><td>{{ p.late.rule }}</td><td>{{ p.early.rank + p.late.rank }}</td><td>{{ p.early.rule + p.late.rule }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="rank-note">Each number counts correct winners. A rank pick follows the higher-ranked team. The rule follows the moneyline unless the other team ranks at least five places higher and the market favorite is below 55%.</p>
+<h2>Test your own weights</h2><form method="get" class="flex flex-wrap gap-3 items-end">
+{% for field in report.fields %}<label>{{ field|replace('_',' ')|title }} %<br><input class="border rounded p-1" type="number" name="{{ field }}" min="0" max="100" required value="{{ report.weights[loop.index0] }}"></label>{% endfor %}
+<button class="bg-blue-800 text-white rounded px-4 py-2">Replay weights</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<p class="rank-note">Use whole percentages totaling 100. The xG input measures the share of five-on-five expected goals a team generated over its previous ten games. It uses the same scale as shot share. Game-level xG from <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a>.</p>
+<details class="rank-panel"><summary>{{ report.active }} · Aityx scoring decision</summary><pre>{{ report.decision|tojson(indent=2) }}</pre></details>
+{% if receipt %}<details class="rank-panel"><summary>Live receipt · {{ receipt.team }} · {{ receipt.day }} · {{ receipt.profile }}</summary><p>Aityx evaluated this saved example. The interactive replay calculates the weighted scores locally.</p><pre>{{ receipt|tojson(indent=2) }}</pre></details>{% endif %}
+<h2>{{ report.active }} versus daily v7</h2><p>{{ report.changes|length }} games changed a rank pick or a rule pick. Each cell shows v7 first and the trial formula second.</p>
+<div class="rank-scroll"><table><thead><tr><th>Game and final</th><th>Rank pick</th><th>Moneyline rule pick</th><th>Trial ranks<br>away / home</th></tr></thead><tbody>
+{% for c in report.changes|reverse %}{% set g=c.trial.game %}<tr><th>{{ g.day }}<br>{{ g.away }} {{ g.away_final }} · {{ g.home }} {{ g.home_final }}</th>{% for k in ['rank','rule'] %}<td>{{ c.base[k] }} → {{ c.trial[k] }}{% if c.base[k]!=c.trial[k] %}<br><span class="result-tag {{ 'gain' if c.trial[k]==g.winner else 'loss' }}">{{ 'Gained' if c.trial[k]==g.winner else 'Lost' }}</span>{% endif %}</td>{% endfor %}<td>#{{ c.trial.ar }} / #{{ c.trial.hr }}</td></tr>{% endfor %}
+</tbody></table></div></div></section></main>{% endblock %}

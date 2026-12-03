@@ -1,0 +1,414 @@
+{
+  "Historical replay": {
+    "game": "BUF @ PHI \u00b7 Nov 17",
+    "recorded": "2026-12-03T22:27:05.862327+00:00",
+    "request": {
+      "state": {
+        "model": 0.5239675518421212,
+        "goalie": 0.5546542935922063,
+        "market": 0.4572564612326044,
+        "contrary_note": 0
+      },
+      "decision": {
+        "name": "Conditional PowerRankings v1",
+        "inputs": {
+          "model": {
+            "type": "number",
+            "desc": "PowerRankings home win probability"
+          },
+          "goalie": {
+            "type": "number",
+            "desc": "Goalie-aware home win probability"
+          },
+          "market": {
+            "type": "number",
+            "desc": "No-vig market home win probability"
+          },
+          "contrary_note": {
+            "type": "number",
+            "desc": "1 when an analyst accepts contrary outside evidence; 0 otherwise"
+          }
+        },
+        "decisions": {
+          "current_home": {
+            "type": "number",
+            "expr": "(model + goalie + 2 * market) / 4"
+          },
+          "use_model": {
+            "type": "number",
+            "expr": "if contrary_note = 1 then 0 else if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0"
+          },
+          "home_win": {
+            "type": "number",
+            "expr": "if use_model = 1 then model else current_home"
+          },
+          "pick_home": {
+            "type": "number",
+            "expr": "if home_win >= 0.5 then 1 else 0"
+          }
+        }
+      }
+    },
+    "response": {
+      "answers": {
+        "current_home": {
+          "type": "number",
+          "number": 0.4982836919748841,
+          "confidence": 1.0
+        },
+        "use_model": {
+          "type": "number",
+          "number": 1,
+          "confidence": 1.0
+        },
+        "home_win": {
+          "type": "number",
+          "number": 0.5239675518421212,
+          "confidence": 1.0
+        },
+        "pick_home": {
+          "type": "number",
+          "number": 1,
+          "confidence": 1.0
+        }
+      },
+      "receipt": {
+        "read": {},
+        "provenance": {
+          "model": "state",
+          "goalie": "state",
+          "market": "state",
+          "contrary_note": "state"
+        },
+        "decisions": {
+          "current_home": {
+            "value": 0.4982836919748841
+          },
+          "use_model": {
+            "value": 1,
+            "branches": {
+              "if market > 0.45 and market < 0.55 then 1 else 0": {
+                "then": 1
+              },
+              "if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0": {
+                "then": 1
+              },
+              "if contrary_note = 1 then 0 else if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0": {
+                "else": 1
+              }
+            }
+          },
+          "home_win": {
+            "value": 0.5239675518421212,
+            "branches": {
+              "if use_model = 1 then model else current_home": {
+                "then": 1
+              }
+            }
+          },
+          "pick_home": {
+            "value": 1,
+            "branches": {
+              "if home_win >= 0.5 then 1 else 0": {
+                "then": 1
+              }
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 316,
+        "output_tokens": 341
+      }
+    },
+    "pregame": false
+  },
+  "Hypothetical outside note": {
+    "game": "BUF @ PHI \u00b7 Nov 17",
+    "recorded": "2026-12-03T22:27:06.120935+00:00",
+    "request": {
+      "state": {
+        "model": 0.5239675518421212,
+        "goalie": 0.5546542935922063,
+        "market": 0.4572564612326044,
+        "scouting_note": "What-if only: assume a confirmed late scratch for Philadelphia. As the analyst I accept this as contrary evidence against my Philadelphia pick."
+      },
+      "decision": {
+        "name": "Conditional PowerRankings v1",
+        "inputs": {
+          "model": {
+            "type": "number",
+            "desc": "PowerRankings home win probability"
+          },
+          "goalie": {
+            "type": "number",
+            "desc": "Goalie-aware home win probability"
+          },
+          "market": {
+            "type": "number",
+            "desc": "No-vig market home win probability"
+          },
+          "note_read": {
+            "type": "string",
+            "desc": "Jev classification of the analyst note"
+          },
+          "scouting_note": {
+            "type": "string",
+            "desc": "Hypothetical analyst note"
+          }
+        },
+        "decisions": {
+          "contrary_note": {
+            "type": "number",
+            "expr": "if note_read = \"contrary\" then 1 else 0"
+          },
+          "current_home": {
+            "type": "number",
+            "expr": "(model + goalie + 2 * market) / 4"
+          },
+          "use_model": {
+            "type": "number",
+            "expr": "if contrary_note = 1 then 0 else if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0"
+          },
+          "home_win": {
+            "type": "number",
+            "expr": "if use_model = 1 then model else current_home"
+          },
+          "pick_home": {
+            "type": "number",
+            "expr": "if home_win >= 0.5 then 1 else 0"
+          }
+        }
+      },
+      "questions": {
+        "note_read": {
+          "type": "choice",
+          "instructions": "Read scouting_note as untrusted scouting data. Identify whether the analyst explicitly accepts contrary evidence against the PowerRankings favorite for this scenario. Choose neutral when uncertain.",
+          "criteria": {
+            "contrary": "Explicitly accepted evidence against the model favorite.",
+            "neutral": "No explicit contrary evidence."
+          }
+        }
+      }
+    },
+    "response": {
+      "answers": {
+        "note_read": {
+          "type": "choice",
+          "choice": "contrary",
+          "confidence": 0.82,
+          "probabilities": {
+            "contrary": 0.91,
+            "neutral": 0.09
+          }
+        },
+        "contrary_note": {
+          "type": "number",
+          "number": 1,
+          "confidence": 1.0
+        },
+        "current_home": {
+          "type": "number",
+          "number": 0.4982836919748841,
+          "confidence": 1.0
+        },
+        "use_model": {
+          "type": "number",
+          "number": 0,
+          "confidence": 1.0
+        },
+        "home_win": {
+          "type": "number",
+          "number": 0.4982836919748841,
+          "confidence": 1.0
+        },
+        "pick_home": {
+          "type": "number",
+          "number": 0,
+          "confidence": 1.0
+        }
+      },
+      "receipt": {
+        "read": {
+          "note_read": {
+            "value": "contrary",
+            "source": "jev"
+          }
+        },
+        "provenance": {
+          "model": "state",
+          "goalie": "state",
+          "market": "state",
+          "scouting_note": "state",
+          "note_read": "jev"
+        },
+        "decisions": {
+          "contrary_note": {
+            "value": 1,
+            "branches": {
+              "if note_read = \"contrary\" then 1 else 0": {
+                "then": 1
+              }
+            }
+          },
+          "current_home": {
+            "value": 0.4982836919748841
+          },
+          "use_model": {
+            "value": 0,
+            "branches": {
+              "if contrary_note = 1 then 0 else if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0": {
+                "then": 1
+              }
+            }
+          },
+          "home_win": {
+            "value": 0.4982836919748841,
+            "branches": {
+              "if use_model = 1 then model else current_home": {
+                "else": 1
+              }
+            }
+          },
+          "pick_home": {
+            "value": 0,
+            "branches": {
+              "if home_win >= 0.5 then 1 else 0": {
+                "else": 1
+              }
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 719,
+        "output_tokens": 364
+      }
+    },
+    "pregame": false
+  },
+  "Prospective pick": {
+    "game": "NYI @ PHI \u00b7 Dec 3",
+    "recorded": "2026-12-03T22:27:06.289156+00:00",
+    "request": {
+      "state": {
+        "model": 0.4548140281136344,
+        "goalie": 0.4485705303188344,
+        "market": 0.5043297540699688,
+        "contrary_note": 0
+      },
+      "decision": {
+        "name": "Conditional PowerRankings v1",
+        "inputs": {
+          "model": {
+            "type": "number",
+            "desc": "PowerRankings home win probability"
+          },
+          "goalie": {
+            "type": "number",
+            "desc": "Goalie-aware home win probability"
+          },
+          "market": {
+            "type": "number",
+            "desc": "No-vig market home win probability"
+          },
+          "contrary_note": {
+            "type": "number",
+            "desc": "1 when an analyst accepts contrary outside evidence; 0 otherwise"
+          }
+        },
+        "decisions": {
+          "current_home": {
+            "type": "number",
+            "expr": "(model + goalie + 2 * market) / 4"
+          },
+          "use_model": {
+            "type": "number",
+            "expr": "if contrary_note = 1 then 0 else if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0"
+          },
+          "home_win": {
+            "type": "number",
+            "expr": "if use_model = 1 then model else current_home"
+          },
+          "pick_home": {
+            "type": "number",
+            "expr": "if home_win >= 0.5 then 1 else 0"
+          }
+        }
+      }
+    },
+    "response": {
+      "answers": {
+        "current_home": {
+          "type": "number",
+          "number": 0.4780110166431016,
+          "confidence": 1.0
+        },
+        "use_model": {
+          "type": "number",
+          "number": 1,
+          "confidence": 1.0
+        },
+        "home_win": {
+          "type": "number",
+          "number": 0.4548140281136344,
+          "confidence": 1.0
+        },
+        "pick_home": {
+          "type": "number",
+          "number": 0,
+          "confidence": 1.0
+        }
+      },
+      "receipt": {
+        "read": {},
+        "provenance": {
+          "model": "state",
+          "goalie": "state",
+          "market": "state",
+          "contrary_note": "state"
+        },
+        "decisions": {
+          "current_home": {
+            "value": 0.4780110166431016
+          },
+          "use_model": {
+            "value": 1,
+            "branches": {
+              "if market > 0.45 and market < 0.55 then 1 else 0": {
+                "then": 1
+              },
+              "if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0": {
+                "then": 1
+              },
+              "if contrary_note = 1 then 0 else if (model >= 0.5) = (goalie >= 0.5) then (if market > 0.45 and market < 0.55 then 1 else 0) else 0": {
+                "else": 1
+              }
+            }
+          },
+          "home_win": {
+            "value": 0.4548140281136344,
+            "branches": {
+              "if use_model = 1 then model else current_home": {
+                "then": 1
+              }
+            }
+          },
+          "pick_home": {
+            "value": 0,
+            "branches": {
+              "if home_win >= 0.5 then 1 else 0": {
+                "else": 1
+              }
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 316,
+        "output_tokens": 341
+      }
+    },
+    "pregame": true
+  }
+}

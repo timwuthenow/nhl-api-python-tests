@@ -1,0 +1,270 @@
+{
+  "game_id": 2026020447,
+  "away": "WPG",
+  "home": "UTA",
+  "day": "2026-12-02",
+  "runs": {
+    "weekly": {
+      "request": {
+        "state": {
+          "home_rank": 18,
+          "away_rank": 11,
+          "market_home_pct": 54.27435387673957
+        },
+        "decision": {
+          "name": "Weekly rankings versus market v1",
+          "inputs": {
+            "home_rank": {
+              "type": "number",
+              "desc": "home rank"
+            },
+            "away_rank": {
+              "type": "number",
+              "desc": "away rank"
+            },
+            "market_home_pct": {
+              "type": "number",
+              "desc": "market home pct"
+            }
+          },
+          "decisions": {
+            "market_home": {
+              "type": "number",
+              "expr": "if market_home_pct >= 50 then 1 else 0"
+            },
+            "rank_home": {
+              "type": "number",
+              "expr": "if home_rank < away_rank then 1 else 0"
+            },
+            "gap": {
+              "type": "number",
+              "expr": "if home_rank >= away_rank then home_rank - away_rank else away_rank - home_rank"
+            },
+            "flip": {
+              "type": "number",
+              "expr": "if rank_home != market_home and gap >= 5 and market_home_pct > 45 and market_home_pct < 55 then 1 else 0"
+            },
+            "pick_home": {
+              "type": "number",
+              "expr": "if flip = 1 then rank_home else market_home"
+            }
+          }
+        }
+      },
+      "response": {
+        "answers": {
+          "market_home": {
+            "type": "number",
+            "number": 1,
+            "confidence": 1.0
+          },
+          "rank_home": {
+            "type": "number",
+            "number": 0,
+            "confidence": 1.0
+          },
+          "gap": {
+            "type": "number",
+            "number": 7,
+            "confidence": 1.0
+          },
+          "flip": {
+            "type": "number",
+            "number": 1,
+            "confidence": 1.0
+          },
+          "pick_home": {
+            "type": "number",
+            "number": 0,
+            "confidence": 1.0
+          }
+        },
+        "receipt": {
+          "read": {},
+          "provenance": {
+            "home_rank": "state",
+            "away_rank": "state",
+            "market_home_pct": "state"
+          },
+          "decisions": {
+            "market_home": {
+              "value": 1,
+              "branches": {
+                "if market_home_pct >= 50 then 1 else 0": {
+                  "then": 1
+                }
+              }
+            },
+            "rank_home": {
+              "value": 0,
+              "branches": {
+                "if home_rank < away_rank then 1 else 0": {
+                  "else": 1
+                }
+              }
+            },
+            "gap": {
+              "value": 7,
+              "branches": {
+                "if home_rank >= away_rank then home_rank - away_rank else away_rank - home_rank": {
+                  "then": 1
+                }
+              }
+            },
+            "flip": {
+              "value": 1,
+              "branches": {
+                "if rank_home != market_home and gap >= 5 and market_home_pct > 45 and market_home_pct < 55 then 1 else 0": {
+                  "then": 1
+                }
+              }
+            },
+            "pick_home": {
+              "value": 0,
+              "branches": {
+                "if flip = 1 then rank_home else market_home": {
+                  "then": 1
+                }
+              }
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 265,
+          "output_tokens": 276
+        }
+      }
+    },
+    "daily": {
+      "request": {
+        "state": {
+          "home_rank": 14,
+          "away_rank": 15,
+          "market_home_pct": 54.27435387673957
+        },
+        "decision": {
+          "name": "Weekly rankings versus market v1",
+          "inputs": {
+            "home_rank": {
+              "type": "number",
+              "desc": "home rank"
+            },
+            "away_rank": {
+              "type": "number",
+              "desc": "away rank"
+            },
+            "market_home_pct": {
+              "type": "number",
+              "desc": "market home pct"
+            }
+          },
+          "decisions": {
+            "market_home": {
+              "type": "number",
+              "expr": "if market_home_pct >= 50 then 1 else 0"
+            },
+            "rank_home": {
+              "type": "number",
+              "expr": "if home_rank < away_rank then 1 else 0"
+            },
+            "gap": {
+              "type": "number",
+              "expr": "if home_rank >= away_rank then home_rank - away_rank else away_rank - home_rank"
+            },
+            "flip": {
+              "type": "number",
+              "expr": "if rank_home != market_home and gap >= 5 and market_home_pct > 45 and market_home_pct < 55 then 1 else 0"
+            },
+            "pick_home": {
+              "type": "number",
+              "expr": "if flip = 1 then rank_home else market_home"
+            }
+          }
+        }
+      },
+      "response": {
+        "answers": {
+          "market_home": {
+            "type": "number",
+            "number": 1,
+            "confidence": 1.0
+          },
+          "rank_home": {
+            "type": "number",
+            "number": 1,
+            "confidence": 1.0
+          },
+          "gap": {
+            "type": "number",
+            "number": 1,
+            "confidence": 1.0
+          },
+          "flip": {
+            "type": "number",
+            "number": 0,
+            "confidence": 1.0
+          },
+          "pick_home": {
+            "type": "number",
+            "number": 1,
+            "confidence": 1.0
+          }
+        },
+        "receipt": {
+          "read": {},
+          "provenance": {
+            "home_rank": "state",
+            "away_rank": "state",
+            "market_home_pct": "state"
+          },
+          "decisions": {
+            "market_home": {
+              "value": 1,
+              "branches": {
+                "if market_home_pct >= 50 then 1 else 0": {
+                  "then": 1
+                }
+              }
+            },
+            "rank_home": {
+              "value": 1,
+              "branches": {
+                "if home_rank < away_rank then 1 else 0": {
+                  "then": 1
+                }
+              }
+            },
+            "gap": {
+              "value": 1,
+              "branches": {
+                "if home_rank >= away_rank then home_rank - away_rank else away_rank - home_rank": {
+                  "else": 1
+                }
+              }
+            },
+            "flip": {
+              "value": 0,
+              "branches": {
+                "if rank_home != market_home and gap >= 5 and market_home_pct > 45 and market_home_pct < 55 then 1 else 0": {
+                  "else": 1
+                }
+              }
+            },
+            "pick_home": {
+              "value": 1,
+              "branches": {
+                "if flip = 1 then rank_home else market_home": {
+                  "else": 1
+                }
+              }
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 265,
+          "output_tokens": 276
+        }
+      }
+    }
+  }
+}

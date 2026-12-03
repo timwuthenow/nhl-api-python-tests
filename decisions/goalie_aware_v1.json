@@ -1,0 +1,71 @@
+{
+  "name": "Goalie-aware regulation scores v1",
+  "inputs": {
+    "home_status": {
+      "type": "string",
+      "desc": "home Starter confirmation status"
+    },
+    "home_shots": {
+      "type": "number",
+      "desc": "home Prior shots faced for current team"
+    },
+    "home_available": {
+      "type": "number",
+      "desc": "home One if complete matched goalie and team stats exist"
+    },
+    "home_delta": {
+      "type": "number",
+      "desc": "home Estimated opposing goals change relative to team goaltending"
+    },
+    "home_base": {
+      "type": "number",
+      "desc": "home Baseline projected regulation goals"
+    },
+    "away_status": {
+      "type": "string",
+      "desc": "away Starter confirmation status"
+    },
+    "away_shots": {
+      "type": "number",
+      "desc": "away Prior shots faced for current team"
+    },
+    "away_available": {
+      "type": "number",
+      "desc": "away One if complete matched goalie and team stats exist"
+    },
+    "away_delta": {
+      "type": "number",
+      "desc": "away Estimated opposing goals change relative to team goaltending"
+    },
+    "away_base": {
+      "type": "number",
+      "desc": "away Baseline projected regulation goals"
+    }
+  },
+  "decisions": {
+    "home_reason": {
+      "type": "number",
+      "expr": "if home_status = \"likely\" then 1 else if home_status != \"confirmed\" then 2 else if home_available = 0 then 3 else if home_shots < 150 then 4 else 0"
+    },
+    "home_effect": {
+      "type": "number",
+      "expr": "if home_reason = 0 then (if home_delta > 0.5 then 0.5 else if home_delta < -0.5 then -0.5 else home_delta) else 0"
+    },
+    "away_reason": {
+      "type": "number",
+      "expr": "if away_status = \"likely\" then 1 else if away_status != \"confirmed\" then 2 else if away_available = 0 then 3 else if away_shots < 150 then 4 else 0"
+    },
+    "away_effect": {
+      "type": "number",
+      "expr": "if away_reason = 0 then (if away_delta > 0.5 then 0.5 else if away_delta < -0.5 then -0.5 else away_delta) else 0"
+    },
+    "home_goals": {
+      "type": "number",
+      "expr": "if home_base + away_effect < 0 then 0 else home_base + away_effect"
+    },
+    "away_goals": {
+      "type": "number",
+      "expr": "if away_base + home_effect < 0 then 0 else away_base + home_effect"
+    }
+  }
+}

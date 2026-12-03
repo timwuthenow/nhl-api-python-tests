@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="max-w-6xl mx-auto">
+  <a class="text-blue-800 underline" href="{{ url_for('matchups.history') }}">Forecast history</a>
+  <h1 class="text-3xl font-bold mt-3">Aityx market reviews</h1>
+  <p class="mt-2">Aityx compares the saved model and market win probabilities. It flags games where the favorites differ or the probabilities differ by at least five percentage points.</p>
+  {% for c in cards %}
+  <article class="bg-white rounded-lg shadow p-6 my-5">
+    <p class="text-sm text-gray-600">{{ c.day }} · Reviewed {{ c.executed }}</p>
+    <h2 class="font-bold text-2xl mt-1">{{ c.away }} at {{ c.home }}</h2>
+    <p class="font-semibold mt-3">{{ c.label }}</p>
+    <table class="w-full text-left my-4"><thead><tr><th>Full-game win chance</th><th>{{ c.away }}</th><th>{{ c.home }}</th></tr></thead>
+      <tbody>{% for name, p in [('PowerRankings',c.model),('Market, margin removed',c.market)] %}
+      <tr class="border-t"><th class="py-2">{{ name }}</th><td>{{ '%.1f'|format(100-p) }}%</td><td>{{ '%.1f'|format(p) }}%</td></tr>{% endfor %}</tbody></table>
+    <p>Probability gap <strong>{{ '%.2f'|format(c.gap) }} points</strong>{% if c.away_ml is not none %} · Saved moneylines {{ c.away }} {{ '%+d'|format(c.away_ml) }}, {{ c.home }} {{ '%+d'|format(c.home_ml) }}{% endif %}</p>
+    <section class="border-t mt-4 pt-4">
+      <h3 class="text-lg font-bold">Where does the decision model come from?</h3>
+      <dl class="grid md:grid-cols-3 gap-4 my-3">
+        <div><dt class="font-semibold">Decision only</dt><dd>PowerRankings loads its versioned market-review JSON and supplies the two saved probabilities. Aityx evaluates the gap and favorite rules in that definition.</dd></div>
+        <div><dt class="font-semibold">Questions only</dt><dd>The app supplies a question, allowed choices and criteria. Jev selects a choice from the evidence. This call has no executable decision model.</dd></div>
+        <div><dt class="font-semibold">Combined</dt><dd>The app copies the saved market rules, declares the goalie inputs and adds the adjustment math. Jev reads the scouting note and supplies a named answer that the rule consumes.</dd></div>
+      </dl>
+      {% if c.draft %}<a class="text-blue-800 underline" href="#scenario-{{ c.run_id }}">Build a custom scenario ↓</a>{% endif %}
+    </section>
+    <section class="border-t mt-4 pt-4">
+      <h3 class="text-lg font-bold">Saved System One call</h3>
+      <p class="text-sm mt-1 mb-4"><code>POST /v1/systemone</code> · {{ c.policy }}</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        {% for title, data, hint in [
+          ('Request body', c.request_body, 'decision holds the executable rules. state holds the two home-team win percentages sent with them.'),
+          ('Returned receipt', c.receipt, 'provenance identifies the inputs used. decisions records each value and the branches taken.')
+        ] %}
+        <div class="min-w-0"><h4 class="font-semibold">{{ title }}</h4>
+          <p class="text-sm text-gray-600 my-2">{{ hint }}</p>
+          <pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="text-xs bg-gray-100 p-3 rounded"><code>{{ data|tojson(indent=2) }}</code></pre>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% if c.question %}
+    <section id="question-call" class="border-t mt-5 pt-4">
+      <h3 class="text-lg font-bold">Questions-only call</h3>
+      <p class="text-sm mt-1">POST {{ c.question.endpoint }} · HTTP {{ c.question.status }} · {{ c.question.executed }}</p>
+      <div class="grid md:grid-cols-2 gap-4 mt-4"><div class="min-w-0"><h4 class="font-semibold">Request body</h4>
+      <pre class="text-xs bg-gray-100 p-3 rounded" style="white-space:pre-wrap;overflow-wrap:anywhere">{{ c.question.request|tojson(indent=2) }}</pre></div>
+      <div class="min-w-0"><h4 class="font-semibold">Full response body</h4>
+      <pre class="text-xs bg-gray-100 p-3 rounded" style="white-space:pre-wrap;overflow-wrap:anywhere">{{ c.question.response }}</pre></div></div>
+    </section>
+    {% endif %}
+    {% if c.experiment %}
+    <section id="combined-{{ c.run_id }}" class="border-t mt-5 pt-4">
+      <h3 class="text-lg font-bold">Combined call · Jev and decision</h3>
+      {% for run in c.experiment %}
+      <p class="mt-3 font-semibold">{{ 'Decision executed' if run.success else 'Decision did not complete' }}</p>
+      <p class="text-sm">HTTP {{ run.status }} · {{ run.mode }} · {{ run.stamp }}</p>
+      <details class="mt-2"><summary class="cursor-pointer text-blue-800">Inspect request and full response</summary>
+      <div class="grid md:grid-cols-2 gap-3">{% for heading, content in [('Request',run.payload|tojson(indent=2)),('Response',run.raw)] %}
+      <div class="min-w-0"><h4 class="font-semibold">{{ heading }}</h4><pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="text-xs p-3 bg-gray-100">{{ content }}</pre></div>{% endfor %}</div></details>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% if c.draft %}
+    <section id="scenario-{{ c.run_id }}" class="border-t mt-5 pt-4">
+      <h3 class="text-lg font-bold">Goalie what-if · {{ c.away }} at {{ c.home }}</h3>
+      <p class="text-sm my-2">Describe a home goalie starting against a former team and choose how much to reduce the opponent’s expected regulation goals if Jev reads the note as a request for a boost.</p>
+      <form method="post" action="{{ url_for('matchups.reviews') }}#scenario-{{ c.run_id }}">
+        <input type="hidden" name="review_id" value="{{ c.run_id }}">
+        <label class="block">Scouting note · evidence for this game<textarea class="block w-full border rounded p-2" name="note" maxlength="1000" required>{{ c.draft.note }}</textarea></label>
+        <label class="block my-2">Trigger condition · what Jev should look for<textarea class="block w-full border rounded p-2" name="condition" maxlength="600" required>{{ c.draft.condition }}</textarea></label>
+        <label class="block my-2">Rule when Jev answers “apply”
+          <select class="border rounded p-1" name="rule"><option value="conditional">Subtract the full deduction</option><option value="half" {{ 'selected' if c.draft.rule == 'half' }}>Subtract half the deduction</option></select></label>
+        <label class="block my-2">Deduction from {{ c.away }} expected goals <input class="border rounded p-1" type="number" name="deduction" step="0.05" min="0" max="3" value="{{ c.draft.value }}" required></label>
+        <button class="bg-blue-800 text-white rounded px-4 py-2">Preview scenario locally</button></form>
+      {% if c.draft.error %}<p role="alert">{{ c.draft.error }}</p>{% else %}
+      <h4 class="font-semibold mt-4">How this draft is assembled</h4>
+      <dl class="my-2 space-y-2">
+        <dt class="font-semibold">1. Supply the facts</dt><dd>Your note becomes <code>state.scouting_note</code>. The amount becomes <code>state.goal_deduction</code> ({{ c.draft.payload.state.goal_deduction }} goals). The saved {{ c.away }} goal rate is {{ '%.3f'|format(c.base.away_rate) }}.</dd>
+        <dt class="font-semibold">2. Ask Jev for a reading</dt><dd>{{ c.draft.payload.questions.goalie_signal.instructions }}<br><small>Answer choices: {% for label, criterion in c.draft.payload.questions.goalie_signal.criteria.items() %}<strong>{{ label }}</strong> — {{ criterion }} {% endfor %}</small></dd>
+        <dt class="font-semibold">3. Assemble the executable model</dt><dd>The draft inherits {% for name in c.request_body.decision.decisions %}<code>{{ name }}</code>{{ ', ' if not loop.last else '.' }}{% endfor %}
+        It adds the following expressions to <strong>{{ c.draft.payload.decision.name }}</strong>:</dd>
+        {% for name, output in c.draft.payload.decision.decisions.items() if name not in c.request_body.decision.decisions %}
+        <dd><code>{{ name }}</code><pre class="bg-gray-100 p-2 text-xs" style="white-space:pre-wrap;overflow-wrap:anywhere">{{ output.expr }}</pre></dd>{% endfor %}
+      </dl>
+      <table class="w-full text-left my-3"><thead><tr><th>Possible reading</th><th>{{ c.away }} expected goals</th><th>{{ c.away }} win chance</th></tr></thead>
+      <tbody><tr><td>Skip · saved baseline</td><td>{{ '%.2f'|format(c.base.away_rate) }}</td><td>{{ '%.1f'|format(100*c.base.away_win) }}%</td></tr>
+      <tr><td>Apply · hypothetical boost</td><td>{{ '%.2f'|format(c.draft.adjusted) }}</td><td>{{ '%.1f'|format(100*c.draft.away_win) }}%</td></tr></tbody></table>
+      <p class="text-sm">These two outcomes use the saved goal-rate model. Previewing a draft makes no API call and leaves forecast history intact.</p>
+      <p class="text-sm my-2">To execute a new draft, run <code>python matchup_scenario.py {{ c.run_id }} --deduction AMOUNT --rule {{ c.draft.rule }} --condition "YOUR CONDITION" --note "YOUR NOTE"</code> in the project environment.</p>
+      <details><summary class="cursor-pointer text-blue-800">Show draft combined request</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="text-xs p-3 bg-gray-100">{{ c.draft.payload|tojson(indent=2) }}</pre></details>{% endif %}
+    </section>{% endif %}
+  </article>
+  {% else %}<p class="bg-white rounded p-4 my-4">No Aityx reviews have been recorded yet.</p>{% endfor %}
+</main>
+{% endblock %}

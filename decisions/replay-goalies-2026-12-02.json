@@ -1,0 +1,116 @@
+{
+  "stats_before": "2026-12-02",
+  "games": {
+    "2026020445": {
+      "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020445/boxscore",
+      "away": {
+        "team": "TBL",
+        "name": "A. Vasilevskiy",
+        "player_id": 8476883,
+        "status": "confirmed",
+        "shots": 464,
+        "available": 1,
+        "delta": -0.14179615850028698,
+        "nhl_id": 8476883,
+        "nhl_name": "Andrei Vasilevskiy",
+        "saves": 417,
+        "team_sv": 0.8892355694227769,
+        "team_shots": 641,
+        "team_seconds": 93612,
+        "smoothed_sv": 0.8949877890403575,
+        "shots_per_60": 24.6506858095116
+      },
+      "home": {
+        "team": "MTL",
+        "name": "J. Fowler",
+        "player_id": 8484170,
+        "status": "confirmed",
+        "shots": 484,
+        "available": 1,
+        "delta": -0.3293265888196524,
+        "nhl_id": 8484170,
+        "nhl_name": "Jacob Fowler",
+        "saves": 442,
+        "team_sv": 0.8935611038107752,
+        "team_shots": 761,
+        "team_seconds": 100976,
+        "smoothed_sv": 0.9056994019684089,
+        "shots_per_60": 27.13119949294882
+      }
+    },
+    "2026020446": {
+      "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020446/boxscore",
+      "away": {
+        "team": "PIT",
+        "name": "A. Silovs",
+        "player_id": 8481668,
+        "status": "confirmed",
+        "shots": 412,
+        "available": 1,
+        "delta": 0.09222493708733705,
+        "nhl_id": 8481668,
+        "nhl_name": "Arturs Silovs",
+        "saves": 360,
+        "team_sv": 0.8795669824086604,
+        "team_shots": 739,
+        "team_seconds": 96491,
+        "smoothed_sv": 0.8762220431497165,
+        "shots_per_60": 27.57148335077883
+      },
+      "home": {
+        "team": "STL",
+        "name": "J. Hofer",
+        "player_id": 8480981,
+        "status": "confirmed",
+        "shots": 553,
+        "available": 1,
+        "delta": -0.40354391573568776,
+        "nhl_id": 8480981,
+        "nhl_name": "Joel Hofer",
+        "saves": 508,
+        "team_sv": 0.8976279650436954,
+        "team_shots": 801,
+        "team_seconds": 97273,
+        "smoothed_sv": 0.9112407848922727,
+        "shots_per_60": 29.64440286616019
+      }
+    },
+    "2026020447": {
+      "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020447/boxscore",
+      "away": {
+        "team": "WPG",
+        "name": "S. Skinner",
+        "player_id": 8479973,
+        "status": "confirmed",
+        "shots": 523,
+        "available": 1,
+        "delta": 0.027844362093860656,
+        "nhl_id": 8479973,
+        "nhl_name": "Stuart Skinner",
+        "saves": 465,
+        "team_sv": 0.8906832298136645,
+        "team_shots": 805,
+        "team_seconds": 104626,
+        "smoothed_sv": 0.8896779695554063,
+        "shots_per_60": 27.69865998891289
+      },
+      "home": {
+        "team": "UTA",
+        "name": "K. Vejmelka",
+        "player_id": 8478872,
+        "status": "confirmed",
+        "shots": 446,
+        "available": 1,
+        "delta": -0.03276763628794357,
+        "nhl_id": 8478872,
+        "nhl_name": "Karel Vejmelka",
+        "saves": 391,
+        "team_sv": 0.8744827586206897,
+        "team_shots": 725,
+        "team_seconds": 104710,
+        "smoothed_sv": 0.8757973560136822,
+        "shots_per_60": 24.925986056728107
+      }
+    }
+  }
+}

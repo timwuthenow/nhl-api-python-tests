@@ -1,0 +1,11 @@
+{
+  "name": "PowerRankings market review v1",
+  "inputs": {
+    "model_home_pct": {"type":"number", "desc":"Pregame model home win percentage"},
+    "market_home_pct": {"type":"number", "desc":"Pregame margin-adjusted market home win percentage"}
+  },
+  "decisions": {
+    "gap": {"type":"number", "expr":"if model_home_pct >= market_home_pct then model_home_pct - market_home_pct else market_home_pct - model_home_pct"},
+    "review_code": {"type":"number", "expr":"if (model_home_pct >= 50) != (market_home_pct >= 50) then 2 else if gap >= 5 then 1 else 0"}
+  }
+}

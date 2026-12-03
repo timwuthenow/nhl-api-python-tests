@@ -1,0 +1,159 @@
+{
+  "team": "STL",
+  "day": "2026-11-22",
+  "profile": "15/20/25/10/10/20",
+  "weights": [
+    15,
+    20,
+    25,
+    10,
+    10,
+    20
+  ],
+  "request": {
+    "state": {
+      "season_record": 56.521699999999996,
+      "recent_record": 65.0,
+      "goal_margin": 53.333333333333336,
+      "shot_share": 46.76025917926566,
+      "special_teams": 58.46560846560848,
+      "expected_goal_share": 55.72714712305566
+    },
+    "decision": {
+      "name": "Daily team performance score 15-20-25-10-10-20",
+      "inputs": {
+        "season_record": {
+          "type": "number",
+          "desc": "season record"
+        },
+        "recent_record": {
+          "type": "number",
+          "desc": "recent record"
+        },
+        "goal_margin": {
+          "type": "number",
+          "desc": "goal margin"
+        },
+        "shot_share": {
+          "type": "number",
+          "desc": "shot share"
+        },
+        "special_teams": {
+          "type": "number",
+          "desc": "special teams"
+        },
+        "expected_goal_share": {
+          "type": "number",
+          "desc": "expected goal share"
+        }
+      },
+      "decisions": {
+        "season_record_points": {
+          "type": "number",
+          "expr": "season_record * 15 / 100"
+        },
+        "recent_record_points": {
+          "type": "number",
+          "expr": "recent_record * 20 / 100"
+        },
+        "goal_margin_points": {
+          "type": "number",
+          "expr": "goal_margin * 25 / 100"
+        },
+        "shot_share_points": {
+          "type": "number",
+          "expr": "shot_share * 10 / 100"
+        },
+        "special_teams_points": {
+          "type": "number",
+          "expr": "special_teams * 10 / 100"
+        },
+        "expected_goal_share_points": {
+          "type": "number",
+          "expr": "expected_goal_share * 20 / 100"
+        },
+        "team_score": {
+          "type": "number",
+          "expr": "season_record_points + recent_record_points + goal_margin_points + shot_share_points + special_teams_points + expected_goal_share_points"
+        }
+      }
+    }
+  },
+  "response": {
+    "answers": {
+      "season_record_points": {
+        "type": "number",
+        "number": 8.478254999999999,
+        "confidence": 1.0
+      },
+      "recent_record_points": {
+        "type": "number",
+        "number": 13,
+        "confidence": 1.0
+      },
+      "goal_margin_points": {
+        "type": "number",
+        "number": 13.333333333333334,
+        "confidence": 1.0
+      },
+      "shot_share_points": {
+        "type": "number",
+        "number": 4.676025917926566,
+        "confidence": 1.0
+      },
+      "special_teams_points": {
+        "type": "number",
+        "number": 5.846560846560848,
+        "confidence": 1.0
+      },
+      "expected_goal_share_points": {
+        "type": "number",
+        "number": 11.145429424611132,
+        "confidence": 1.0
+      },
+      "team_score": {
+        "type": "number",
+        "number": 56.47960452243188,
+        "confidence": 1.0
+      }
+    },
+    "receipt": {
+      "read": {},
+      "provenance": {
+        "season_record": "state",
+        "recent_record": "state",
+        "goal_margin": "state",
+        "shot_share": "state",
+        "special_teams": "state",
+        "expected_goal_share": "state"
+      },
+      "decisions": {
+        "season_record_points": {
+          "value": 8.478254999999999
+        },
+        "recent_record_points": {
+          "value": 13
+        },
+        "goal_margin_points": {
+          "value": 13.333333333333334
+        },
+        "shot_share_points": {
+          "value": 4.676025917926566
+        },
+        "special_teams_points": {
+          "value": 5.846560846560848
+        },
+        "expected_goal_share_points": {
+          "value": 11.145429424611132
+        },
+        "team_score": {
+          "value": 56.47960452243188
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 405,
+      "output_tokens": 311
+    }
+  }
+}

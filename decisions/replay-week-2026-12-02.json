@@ -1,0 +1,2778 @@
+[
+  {
+    "day": "2026-11-27",
+    "id": 2026020400,
+    "away": "TOR",
+    "home": "BOS",
+    "winner": "TOR",
+    "model_p": 0.6581133455104645,
+    "market_p": 0.5829926410466066,
+    "odds": [
+      130,
+      -155
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892795",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020400/boxscore",
+    "goalies": {
+      "away": {
+        "name": "A. Stolarz",
+        "player_id": 8476932,
+        "status": "confirmed",
+        "shots": 338,
+        "available": 1,
+        "delta": -0.23629948314445548,
+        "nhl_id": 8476932,
+        "nhl_name": "Anthony Stolarz",
+        "saves": 305,
+        "team_sv": 0.8867924528301887,
+        "team_shots": 742,
+        "team_seconds": 93272,
+        "smoothed_sv": 0.8950434731176437,
+        "shots_per_60": 28.638819795865853
+      },
+      "home": {
+        "name": "J. Swayman",
+        "player_id": 8480280,
+        "status": "confirmed",
+        "shots": 478,
+        "available": 1,
+        "delta": 0.09684903287184263,
+        "nhl_id": 8480280,
+        "nhl_name": "Jeremy Swayman",
+        "saves": 431,
+        "team_sv": 0.9074355083459787,
+        "team_shots": 659,
+        "team_seconds": 86717,
+        "smoothed_sv": 0.9038954402362386,
+        "shots_per_60": 27.357957493916995
+      }
+    },
+    "goalie": {
+      "team": "BOS",
+      "confidence": 0.6104882311334395,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020401,
+    "away": "CGY",
+    "home": "NJD",
+    "winner": "NJD",
+    "model_p": 0.6781295266924731,
+    "market_p": 0.6750312469954812,
+    "odds": [
+      195,
+      -238
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892796",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020401/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Cooley",
+        "player_id": 8482445,
+        "status": "confirmed",
+        "shots": 319,
+        "available": 1,
+        "delta": -0.29289573538385494,
+        "nhl_id": 8482445,
+        "nhl_name": "Devin Cooley",
+        "saves": 290,
+        "team_sv": 0.889763779527559,
+        "team_shots": 762,
+        "team_seconds": 93285,
+        "smoothed_sv": 0.8997239642298348,
+        "shots_per_60": 29.406657018813313
+      },
+      "home": {
+        "name": "J. Allen",
+        "player_id": 8474596,
+        "status": "confirmed",
+        "shots": 284,
+        "available": 1,
+        "delta": 0.1330011131878252,
+        "nhl_id": 8474596,
+        "nhl_name": "Jake Allen",
+        "saves": 248,
+        "team_sv": 0.8840125391849529,
+        "team_shots": 638,
+        "team_seconds": 90472,
+        "smoothed_sv": 0.8787735646498045,
+        "shots_per_60": 25.38686002299054
+      }
+    },
+    "goalie": {
+      "team": "NJD",
+      "confidence": 0.6175133774610744,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020402,
+    "away": "UTA",
+    "home": "NSH",
+    "winner": "UTA",
+    "model_p": 0.5789564827602771,
+    "market_p": 0.4826358742837298,
+    "odds": [
+      -118,
+      -102
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892797",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020402/boxscore",
+    "goalies": {
+      "away": {
+        "name": "K. Vejmelka",
+        "player_id": 8478872,
+        "status": "confirmed",
+        "shots": 393,
+        "available": 1,
+        "delta": 0.04225769520970249,
+        "nhl_id": 8478872,
+        "nhl_name": "Karel Vejmelka",
+        "saves": 343,
+        "team_sv": 0.8757763975155279,
+        "team_shots": 644,
+        "team_seconds": 93428,
+        "smoothed_sv": 0.8740734765579485,
+        "shots_per_60": 24.814830671747227
+      },
+      "home": {
+        "name": "J. Saros",
+        "player_id": 8477424,
+        "status": "confirmed",
+        "shots": 523,
+        "available": 1,
+        "delta": -0.23495665166056662,
+        "nhl_id": 8477424,
+        "nhl_name": "Juuse Saros",
+        "saves": 480,
+        "team_sv": 0.9049645390070922,
+        "team_shots": 705,
+        "team_seconds": 87985,
+        "smoothed_sv": 0.913109795506838,
+        "shots_per_60": 28.845825993067
+      }
+    },
+    "goalie": {
+      "team": "NSH",
+      "confidence": 0.6234901489398117,
+      "correct": false
+    },
+    "current": {
+      "team": "NSH",
+      "confidence": 0.5419295950668871,
+      "correct": false
+    },
+    "heavy": {
+      "team": "NSH",
+      "confidence": 0.5760044718395526,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020403,
+    "away": "DAL",
+    "home": "STL",
+    "winner": "STL",
+    "model_p": 0.5504257149094358,
+    "market_p": 0.4675324675324675,
+    "odds": [
+      -125,
+      105
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892798",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020403/boxscore",
+    "goalies": {
+      "away": {
+        "name": "C. DeSmith",
+        "player_id": 8479193,
+        "status": "confirmed",
+        "shots": 139,
+        "available": 1,
+        "delta": 0.0292114370994565,
+        "nhl_id": 8479193,
+        "nhl_name": "Casey DeSmith",
+        "saves": 126,
+        "team_sv": 0.9103448275862069,
+        "team_shots": 580,
+        "team_seconds": 87587,
+        "smoothed_sv": 0.9091194721545833,
+        "shots_per_60": 23.839154212383118
+      },
+      "home": {
+        "name": "J. Hofer",
+        "player_id": 8480981,
+        "status": "confirmed",
+        "shots": 525,
+        "available": 1,
+        "delta": -0.4018112589097108,
+        "nhl_id": 8480981,
+        "nhl_name": "Joel Hofer",
+        "saves": 483,
+        "team_sv": 0.8986486486486487,
+        "team_shots": 740,
+        "team_seconds": 90083,
+        "smoothed_sv": 0.9122358722358722,
+        "shots_per_60": 29.572727373644305
+      }
+    },
+    "goalie": {
+      "team": "STL",
+      "confidence": 0.6204817731681805,
+      "correct": true
+    },
+    "current": {
+      "team": "STL",
+      "confidence": 0.5264931057856378,
+      "correct": true
+    },
+    "heavy": {
+      "team": "STL",
+      "confidence": 0.5526447989105507,
+      "correct": true
+    }
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020404,
+    "away": "OTT",
+    "home": "TBL",
+    "winner": "OTT",
+    "model_p": 0.5737964388607483,
+    "market_p": 0.5324675324675325,
+    "odds": [
+      105,
+      -125
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892799",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020404/boxscore",
+    "goalies": {
+      "away": {
+        "name": "L. Ullmark",
+        "player_id": 8476999,
+        "status": "confirmed",
+        "shots": 336,
+        "available": 1,
+        "delta": -0.5015233241619292,
+        "nhl_id": 8476999,
+        "nhl_name": "Linus Ullmark",
+        "saves": 314,
+        "team_sv": 0.8980797636632201,
+        "team_shots": 677,
+        "team_seconds": 93564,
+        "smoothed_sv": 0.9173332218537201,
+        "shots_per_60": 26.04848018468642
+      },
+      "home": {
+        "name": "D. Hildeby",
+        "player_id": 8483710,
+        "status": "confirmed",
+        "shots": 156,
+        "available": 1,
+        "delta": 0.07948457451085161,
+        "nhl_id": 8483710,
+        "nhl_name": "Dennis Hildeby",
+        "saves": 138,
+        "team_sv": 0.8938640132669984,
+        "team_shots": 603,
+        "team_seconds": 86412,
+        "smoothed_sv": 0.8907000087282884,
+        "shots_per_60": 25.121510901263715
+      }
+    },
+    "goalie": {
+      "team": "OTT",
+      "confidence": 0.517971610787444,
+      "correct": true
+    },
+    "current": {
+      "team": "TBL",
+      "confidence": 0.5301899732520923,
+      "correct": false
+    },
+    "heavy": {
+      "team": "TBL",
+      "confidence": 0.5558983407741978,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020405,
+    "away": "VAN",
+    "home": "PHI",
+    "winner": "PHI",
+    "model_p": 0.6356430970996932,
+    "market_p": 0.6805555555555556,
+    "odds": [
+      200,
+      -245
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892800",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020405/boxscore",
+    "goalies": {
+      "away": {
+        "name": "L. Meril\u00e4inen",
+        "player_id": 8482447,
+        "status": "confirmed",
+        "shots": 547,
+        "available": 1,
+        "delta": -0.4116547080225707,
+        "nhl_id": 8482447,
+        "nhl_name": "Leevi Merilainen",
+        "saves": 484,
+        "team_sv": 0.8643457382953181,
+        "team_shots": 833,
+        "team_seconds": 96352,
+        "smoothed_sv": 0.8775722803879521,
+        "shots_per_60": 31.123380936565926
+      },
+      "home": {
+        "name": "D. Vladar",
+        "player_id": 8478435,
+        "status": "confirmed",
+        "shots": 340,
+        "available": 1,
+        "delta": 0.08157616342963737,
+        "nhl_id": 8478435,
+        "nhl_name": "Dan Vladar",
+        "saves": 298,
+        "team_sv": 0.8820375335120644,
+        "team_shots": 746,
+        "team_seconds": 97363,
+        "smoothed_sv": 0.8790800938337803,
+        "shots_per_60": 27.58337356079825
+      }
+    },
+    "goalie": {
+      "team": "PHI",
+      "confidence": 0.5635711522735164,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020406,
+    "away": "FLA",
+    "home": "WSH",
+    "winner": "FLA",
+    "model_p": 0.4757070333695824,
+    "market_p": 0.4782608695652174,
+    "odds": [
+      -120,
+      100
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892801",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020406/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Markstrom",
+        "player_id": 8474593,
+        "status": "confirmed",
+        "shots": 330,
+        "available": 1,
+        "delta": -0.0666600006666007,
+        "nhl_id": 8474593,
+        "nhl_name": "Jacob Markstrom",
+        "saves": 295,
+        "team_sv": 0.8888888888888888,
+        "team_shots": 630,
+        "team_seconds": 90009,
+        "smoothed_sv": 0.8915343915343915,
+        "shots_per_60": 25.197480251974802
+      },
+      "home": {
+        "name": "L. Thompson",
+        "player_id": 8480313,
+        "status": "confirmed",
+        "shots": 399,
+        "available": 1,
+        "delta": -0.13859763900533512,
+        "nhl_id": 8480313,
+        "nhl_name": "Logan Thompson",
+        "saves": 350,
+        "team_sv": 0.8681506849315068,
+        "team_shots": 584,
+        "team_seconds": 78295,
+        "smoothed_sv": 0.8733121680678856,
+        "shots_per_60": 26.85228941822594
+      }
+    },
+    "goalie": {
+      "team": "FLA",
+      "confidence": 0.5137331248791,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020407,
+    "away": "DET",
+    "home": "CBJ",
+    "winner": "DET",
+    "model_p": 0.4810274447896335,
+    "market_p": 0.5829926410466066,
+    "odds": [
+      130,
+      -155
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892802",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020407/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Gibson",
+        "player_id": 8476434,
+        "status": "confirmed",
+        "shots": 319,
+        "available": 1,
+        "delta": 0.4202659791139795,
+        "nhl_id": 8476434,
+        "nhl_name": "John Gibson",
+        "saves": 275,
+        "team_sv": 0.8931419457735247,
+        "team_shots": 627,
+        "team_seconds": 86006,
+        "smoothed_sv": 0.877128568226264,
+        "shots_per_60": 26.244680603678813
+      },
+      "home": {
+        "name": "J. Greaves",
+        "player_id": 8482982,
+        "status": "confirmed",
+        "shots": 265,
+        "available": 1,
+        "delta": 0.24557841987418666,
+        "nhl_id": 8482982,
+        "nhl_name": "Jet Greaves",
+        "saves": 232,
+        "team_sv": 0.8942457231726283,
+        "team_shots": 643,
+        "team_seconds": 83000,
+        "smoothed_sv": 0.8854402069943159,
+        "shots_per_60": 27.889156626506026
+      }
+    },
+    "goalie": {
+      "team": "CBJ",
+      "confidence": 0.510037334938399,
+      "correct": false
+    },
+    "current": {
+      "team": "CBJ",
+      "confidence": 0.5392625154553115,
+      "correct": false
+    },
+    "heavy": {
+      "team": "DET",
+      "confidence": 0.5044245520623543,
+      "correct": true
+    }
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020408,
+    "away": "COL",
+    "home": "MIN",
+    "winner": "COL",
+    "model_p": 0.5900837991311578,
+    "market_p": 0.5173641257162701,
+    "odds": [
+      -102,
+      -118
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892803",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020408/boxscore",
+    "goalies": {
+      "away": {
+        "name": "M. Blackwood",
+        "player_id": 8478406,
+        "status": "confirmed",
+        "shots": 466,
+        "available": 1,
+        "delta": -0.12850145480748854,
+        "nhl_id": 8478406,
+        "nhl_name": "Mackenzie Blackwood",
+        "saves": 424,
+        "team_sv": 0.9021406727828746,
+        "team_shots": 654,
+        "team_seconds": 86167,
+        "smoothed_sv": 0.9068436055285409,
+        "shots_per_60": 27.32368540160386
+      },
+      "home": {
+        "name": "J. Wallstedt",
+        "player_id": 8482661,
+        "status": "confirmed",
+        "shots": 599,
+        "available": 1,
+        "delta": -0.12225607966823081,
+        "nhl_id": 8482661,
+        "nhl_name": "Jesper Wallstedt",
+        "saves": 551,
+        "team_sv": 0.9127324749642346,
+        "team_shots": 699,
+        "team_seconds": 97838,
+        "smoothed_sv": 0.9174858092205453,
+        "shots_per_60": 25.720067867290826
+      }
+    },
+    "goalie": {
+      "team": "MIN",
+      "confidence": 0.5909043450887479,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020409,
+    "away": "LAK",
+    "home": "ANA",
+    "winner": "LAK",
+    "model_p": 0.6129603294293782,
+    "market_p": 0.4739134147382802,
+    "odds": [
+      -122,
+      102
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892804",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020409/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Kuemper",
+        "player_id": 8475311,
+        "status": "confirmed",
+        "shots": 377,
+        "available": 1,
+        "delta": 0.05726746503104201,
+        "nhl_id": 8475311,
+        "nhl_name": "Darcy Kuemper",
+        "saves": 336,
+        "team_sv": 0.895,
+        "team_shots": 600,
+        "team_seconds": 78834,
+        "smoothed_sv": 0.8929098966026587,
+        "shots_per_60": 27.399345460080674
+      },
+      "home": {
+        "name": "L. Brossoit",
+        "player_id": 8476316,
+        "status": "confirmed",
+        "shots": 151,
+        "available": 1,
+        "delta": -0.20989172682999827,
+        "nhl_id": 8476316,
+        "nhl_name": "Laurent Brossoit",
+        "saves": 134,
+        "team_sv": 0.8631578947368421,
+        "team_shots": 665,
+        "team_seconds": 92642,
+        "smoothed_sv": 0.8712801960555492,
+        "shots_per_60": 25.841411023078084
+      }
+    },
+    "goalie": {
+      "team": "ANA",
+      "confidence": 0.6531501993734203,
+      "correct": false
+    },
+    "current": {
+      "team": "ANA",
+      "confidence": 0.5534843395698397,
+      "correct": false
+    },
+    "heavy": {
+      "team": "ANA",
+      "confidence": 0.6050841184518747,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020410,
+    "away": "VGK",
+    "home": "SJS",
+    "winner": "SJS",
+    "model_p": 0.3516801580635356,
+    "market_p": 0.34252477380439467,
+    "odds": [
+      -218,
+      180
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892805",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020410/boxscore",
+    "goalies": {
+      "away": {
+        "name": "C. Hart",
+        "player_id": 8479394,
+        "status": "confirmed",
+        "shots": 348,
+        "available": 1,
+        "delta": 0.08562665375248377,
+        "nhl_id": 8479394,
+        "nhl_name": "Carter Hart",
+        "saves": 308,
+        "team_sv": 0.8914027149321267,
+        "team_shots": 663,
+        "team_seconds": 94986,
+        "smoothed_sv": 0.8879950840735155,
+        "shots_per_60": 25.127913587265493
+      },
+      "home": {
+        "name": "Y. Askarov",
+        "player_id": 8482137,
+        "status": "confirmed",
+        "shots": 504,
+        "available": 1,
+        "delta": 0.0,
+        "nhl_id": 8482137,
+        "nhl_name": "Yaroslav Askarov",
+        "saves": 448,
+        "team_sv": 0.8888888888888888,
+        "team_shots": 819,
+        "team_seconds": 98080,
+        "smoothed_sv": 0.8888888888888888,
+        "shots_per_60": 30.061174551386625
+      }
+    },
+    "goalie": {
+      "team": "VGK",
+      "confidence": 0.6346358059223758,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020411,
+    "away": "NYR",
+    "home": "CHI",
+    "winner": "CHI",
+    "model_p": 0.40751279134701746,
+    "market_p": 0.3835616438356164,
+    "odds": [
+      -180,
+      150
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892806",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020411/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Garand",
+        "player_id": 8482193,
+        "status": "confirmed",
+        "shots": 396,
+        "available": 1,
+        "delta": -0.034744143963004404,
+        "nhl_id": 8482193,
+        "nhl_name": "Dylan Garand",
+        "saves": 360,
+        "team_sv": 0.906832298136646,
+        "team_shots": 644,
+        "team_seconds": 85750,
+        "smoothed_sv": 0.9081173698864854,
+        "shots_per_60": 27.036734693877552
+      },
+      "home": {
+        "name": "S. Knight",
+        "player_id": 8481519,
+        "status": "confirmed",
+        "shots": 599,
+        "available": 1,
+        "delta": -0.18227265276516053,
+        "nhl_id": 8481519,
+        "nhl_name": "Spencer Knight",
+        "saves": 534,
+        "team_sv": 0.8824306472919419,
+        "team_shots": 757,
+        "team_seconds": 90207,
+        "smoothed_sv": 0.888464064724786,
+        "shots_per_60": 30.210515813628653
+      }
+    },
+    "goalie": {
+      "team": "NYR",
+      "confidence": 0.5705580366731853,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020412,
+    "away": "WPG",
+    "home": "NYI",
+    "winner": "WPG",
+    "model_p": 0.5950563778253503,
+    "market_p": 0.5173641257162701,
+    "odds": [
+      -102,
+      -118
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892807",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020412/boxscore",
+    "goalies": {
+      "away": {
+        "name": "S. Skinner",
+        "player_id": 8479973,
+        "status": "confirmed",
+        "shots": 479,
+        "available": 1,
+        "delta": 0.009628956039395602,
+        "nhl_id": 8479973,
+        "nhl_name": "Stuart Skinner",
+        "saves": 425,
+        "team_sv": 0.8878248974008208,
+        "team_shots": 731,
+        "team_seconds": 94068,
+        "smoothed_sv": 0.8874807050324085,
+        "shots_per_60": 27.97550707998469
+      },
+      "home": {
+        "name": "S. Varlamov",
+        "player_id": 8473575,
+        "status": "confirmed",
+        "shots": 180,
+        "available": 1,
+        "delta": 0.2147102270775367,
+        "nhl_id": 8473575,
+        "nhl_name": "Semyon Varlamov",
+        "saves": 160,
+        "team_sv": 0.9094955489614244,
+        "team_shots": 674,
+        "team_seconds": 87327,
+        "smoothed_sv": 0.9017680514342236,
+        "shots_per_60": 27.7852210656498
+      }
+    },
+    "goalie": {
+      "team": "NYI",
+      "confidence": 0.5616615517741635,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020413,
+    "away": "PIT",
+    "home": "BUF",
+    "winner": "PIT",
+    "model_p": 0.6133822723691655,
+    "market_p": 0.5427435387673957,
+    "odds": [
+      110,
+      -130
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892808",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020413/boxscore",
+    "goalies": {
+      "away": {
+        "name": "S. Murashov",
+        "player_id": 8483703,
+        "status": "confirmed",
+        "shots": 274,
+        "available": 1,
+        "delta": -0.1332986984578363,
+        "nhl_id": 8483703,
+        "nhl_name": "Sergei Murashov",
+        "saves": 244,
+        "team_sv": 0.8805970149253731,
+        "team_shots": 670,
+        "team_seconds": 85632,
+        "smoothed_sv": 0.8853294503094284,
+        "shots_per_60": 28.167040358744394
+      },
+      "home": {
+        "name": "U. Luukkonen",
+        "player_id": 8480045,
+        "status": "confirmed",
+        "shots": 399,
+        "available": 1,
+        "delta": -0.03474678871080666,
+        "nhl_id": 8480045,
+        "nhl_name": "Ukko-Pekka Luukkonen",
+        "saves": 353,
+        "team_sv": 0.8825214899713467,
+        "team_shots": 698,
+        "team_seconds": 90415,
+        "smoothed_sv": 0.8837717410463577,
+        "shots_per_60": 27.791848697671846
+      }
+    },
+    "goalie": {
+      "team": "BUF",
+      "confidence": 0.59980152041819,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-27",
+    "id": 2026020414,
+    "away": "SEA",
+    "home": "EDM",
+    "winner": "SEA",
+    "model_p": 0.6702724103378257,
+    "market_p": 0.6636481241914618,
+    "odds": [
+      185,
+      -225
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892809",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020414/boxscore",
+    "goalies": {
+      "away": {
+        "name": "P. Grubauer",
+        "player_id": 8475831,
+        "status": "confirmed",
+        "shots": 349,
+        "available": 1,
+        "delta": -0.11795270667025963,
+        "nhl_id": 8475831,
+        "nhl_name": "Philipp Grubauer",
+        "saves": 312,
+        "team_sv": 0.8864696734059098,
+        "team_shots": 643,
+        "team_seconds": 79288,
+        "smoothed_sv": 0.8905098644403281,
+        "shots_per_60": 29.194834022802947
+      },
+      "home": {
+        "name": "T. Jarry",
+        "player_id": 8477465,
+        "status": "confirmed",
+        "shots": 301,
+        "available": 1,
+        "delta": -0.12576340011761047,
+        "nhl_id": 8477465,
+        "nhl_name": "Tristan Jarry",
+        "saves": 273,
+        "team_sv": 0.8975069252077562,
+        "team_shots": 722,
+        "team_seconds": 98021,
+        "smoothed_sv": 0.9022497130820746,
+        "shots_per_60": 26.516766815274277
+      }
+    },
+    "goalie": {
+      "team": "EDM",
+      "confidence": 0.6742255496715346,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020415,
+    "away": "MTL",
+    "home": "VGK",
+    "winner": "VGK",
+    "model_p": 0.5782604881494474,
+    "market_p": 0.5043297540699688,
+    "odds": [
+      -108,
+      -112
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892810",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020415/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Dobes",
+        "player_id": 8482487,
+        "status": "confirmed",
+        "shots": 258,
+        "available": 1,
+        "delta": 0.3561279840114817,
+        "nhl_id": 8482487,
+        "nhl_name": "Jakub Dobes",
+        "saves": 224,
+        "team_sv": 0.8959778085991679,
+        "team_shots": 721,
+        "team_seconds": 93551,
+        "smoothed_sv": 0.8831421910031368,
+        "shots_per_60": 27.745294010753494
+      },
+      "home": {
+        "name": "A. Hill",
+        "player_id": 8478499,
+        "status": "confirmed",
+        "shots": 315,
+        "available": 1,
+        "delta": -0.08232115950987956,
+        "nhl_id": 8478499,
+        "nhl_name": "Adin Hill",
+        "saves": 283,
+        "team_sv": 0.8920863309352518,
+        "team_shots": 695,
+        "team_seconds": 98484,
+        "smoothed_sv": 0.8953266654968709,
+        "shots_per_60": 25.405141951992203
+      }
+    },
+    "goalie": {
+      "team": "VGK",
+      "confidence": 0.6440969541642289,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020416,
+    "away": "TBL",
+    "home": "FLA",
+    "winner": "TBL",
+    "model_p": 0.5441649990564326,
+    "market_p": 0.5108342361863488,
+    "odds": [
+      -105,
+      -115
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892811",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020416/boxscore",
+    "goalies": {
+      "away": {
+        "name": "A. Vasilevskiy",
+        "player_id": 8476883,
+        "status": "confirmed",
+        "shots": 447,
+        "available": 1,
+        "delta": -0.13845543485768205,
+        "nhl_id": 8476883,
+        "nhl_name": "Andrei Vasilevskiy",
+        "saves": 401,
+        "team_sv": 0.8878205128205128,
+        "team_shots": 624,
+        "team_seconds": 90012,
+        "smoothed_sv": 0.8933683451755741,
+        "shots_per_60": 24.956672443674176
+      },
+      "home": {
+        "name": "A. Schmid",
+        "player_id": 8481033,
+        "status": "confirmed",
+        "shots": 279,
+        "available": 1,
+        "delta": 0.060044711391012584,
+        "nhl_id": 8481033,
+        "nhl_name": "Akira Schmid",
+        "saves": 247,
+        "team_sv": 0.8902439024390244,
+        "team_shots": 656,
+        "team_seconds": 93609,
+        "smoothed_sv": 0.8878638527317915,
+        "shots_per_60": 25.22834342851649
+      }
+    },
+    "goalie": {
+      "team": "FLA",
+      "confidence": 0.5125082911549712,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020417,
+    "away": "NSH",
+    "home": "DET",
+    "winner": "NSH",
+    "model_p": 0.5030882943884523,
+    "market_p": 0.4782608695652174,
+    "odds": [
+      -120,
+      100
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892812",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020417/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Annunen",
+        "player_id": 8481020,
+        "status": "confirmed",
+        "shots": 162,
+        "available": 1,
+        "delta": 0.3914548747764166,
+        "nhl_id": 8481020,
+        "nhl_name": "Justus Annunen",
+        "saves": 140,
+        "team_sv": 0.9027027027027027,
+        "team_shots": 740,
+        "team_seconds": 91885,
+        "smoothed_sv": 0.8892008892008892,
+        "shots_per_60": 28.992762692496054
+      },
+      "home": {
+        "name": "J. Gibson",
+        "player_id": 8476434,
+        "status": "confirmed",
+        "shots": 337,
+        "available": 1,
+        "delta": 0.3658717207873677,
+        "nhl_id": 8476434,
+        "nhl_name": "John Gibson",
+        "saves": 293,
+        "team_sv": 0.896124031007752,
+        "team_shots": 645,
+        "team_seconds": 89606,
+        "smoothed_sv": 0.8820050381512176,
+        "shots_per_60": 25.913443296207845
+      }
+    },
+    "goalie": {
+      "team": "DET",
+      "confidence": 0.5069858618832368,
+      "correct": false
+    },
+    "current": {
+      "team": "NSH",
+      "confidence": 0.508351026149469,
+      "correct": true
+    },
+    "heavy": {
+      "team": "DET",
+      "confidence": 0.5011901870303465,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020418,
+    "away": "WPG",
+    "home": "NJD",
+    "winner": "NJD",
+    "model_p": 0.5991110736582094,
+    "market_p": 0.6224665518611737,
+    "odds": [
+      154,
+      -185
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892813",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020418/boxscore",
+    "goalies": {
+      "away": {
+        "name": "N. Daws",
+        "player_id": 8482076,
+        "status": "confirmed",
+        "shots": 129,
+        "available": 1,
+        "delta": -0.13738565157658172,
+        "nhl_id": 8482076,
+        "nhl_name": "Nico Daws",
+        "saves": 117,
+        "team_sv": 0.8906455862977603,
+        "team_shots": 759,
+        "team_seconds": 97668,
+        "smoothed_sv": 0.8955563540543777,
+        "shots_per_60": 27.976409878363434
+      },
+      "home": {
+        "name": "C. Hellebuyck",
+        "player_id": 8476945,
+        "status": "confirmed",
+        "shots": 268,
+        "available": 1,
+        "delta": -0.17699209116421483,
+        "nhl_id": 8476945,
+        "nhl_name": "Connor Hellebuyck",
+        "saves": 241,
+        "team_sv": 0.8845577211394303,
+        "team_shots": 667,
+        "team_seconds": 94072,
+        "smoothed_sv": 0.8914917541229386,
+        "shots_per_60": 25.52512968789863
+      }
+    },
+    "goalie": {
+      "team": "NJD",
+      "confidence": 0.6274777522957407,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020419,
+    "away": "CGY",
+    "home": "NYR",
+    "winner": "NYR",
+    "model_p": 0.639791255717403,
+    "market_p": 0.593369754159424,
+    "odds": [
+      136,
+      -162
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892814",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020419/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Wolf",
+        "player_id": 8481692,
+        "status": "confirmed",
+        "shots": 409,
+        "available": 1,
+        "delta": 0.1971007764842242,
+        "nhl_id": 8481692,
+        "nhl_name": "Dustin Wolf",
+        "saves": 359,
+        "team_sv": 0.889308176100629,
+        "team_shots": 795,
+        "team_seconds": 96811,
+        "smoothed_sv": 0.8826409771934961,
+        "shots_per_60": 29.562756298354525
+      },
+      "home": {
+        "name": "J. Korpisalo",
+        "player_id": 8476914,
+        "status": "confirmed",
+        "shots": 113,
+        "available": 1,
+        "delta": -0.04550020691528333,
+        "nhl_id": 8476914,
+        "nhl_name": "Joonas Korpisalo",
+        "saves": 103,
+        "team_sv": 0.9051987767584098,
+        "team_shots": 654,
+        "team_seconds": 89274,
+        "smoothed_sv": 0.9069240509140991,
+        "shots_per_60": 26.37274010350158
+      }
+    },
+    "goalie": {
+      "team": "NYR",
+      "confidence": 0.6677146980796065,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020420,
+    "away": "TOR",
+    "home": "PIT",
+    "winner": "PIT",
+    "model_p": 0.5055785907942828,
+    "market_p": 0.5427435387673957,
+    "odds": [
+      110,
+      -130
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892815",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020420/boxscore",
+    "goalies": {
+      "away": {
+        "name": "S. Bobrovsky",
+        "player_id": 8475683,
+        "status": "confirmed",
+        "shots": 404,
+        "available": 1,
+        "delta": 0.2629348287149315,
+        "nhl_id": 8475683,
+        "nhl_name": "Sergei Bobrovsky",
+        "saves": 353,
+        "team_sv": 0.8897535667963683,
+        "team_shots": 771,
+        "team_seconds": 96872,
+        "smoothed_sv": 0.8805768040325432,
+        "shots_per_60": 28.652242133949954
+      },
+      "home": {
+        "name": "A. Silovs",
+        "player_id": 8481668,
+        "status": "confirmed",
+        "shots": 396,
+        "available": 1,
+        "delta": 0.10329524586818925,
+        "nhl_id": 8481668,
+        "nhl_name": "Arturs Silovs",
+        "saves": 346,
+        "team_sv": 0.8802308802308803,
+        "team_shots": 693,
+        "team_seconds": 89232,
+        "smoothed_sv": 0.8765362989500921,
+        "shots_per_60": 27.958579881656803
+      }
+    },
+    "goalie": {
+      "team": "PIT",
+      "confidence": 0.5296927207457469,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020421,
+    "away": "OTT",
+    "home": "CAR",
+    "winner": "CAR",
+    "model_p": 0.7121763411338808,
+    "market_p": 0.6957699520733487,
+    "odds": [
+      215,
+      -265
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892816",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020421/boxscore",
+    "goalies": {
+      "away": {
+        "name": "S. Ersson",
+        "player_id": 8481035,
+        "status": "confirmed",
+        "shots": 236,
+        "available": 1,
+        "delta": 0.3374660598452735,
+        "nhl_id": 8481035,
+        "nhl_name": "Samuel Ersson",
+        "saves": 205,
+        "team_sv": 0.8982808022922636,
+        "team_shots": 698,
+        "team_seconds": 97164,
+        "smoothed_sv": 0.8852317923277594,
+        "shots_per_60": 25.861430159318267
+      },
+      "home": {
+        "name": "P. Kochetkov",
+        "player_id": 8481611,
+        "status": "confirmed",
+        "shots": 302,
+        "available": 1,
+        "delta": -0.0964356155939052,
+        "nhl_id": 8481611,
+        "nhl_name": "Pyotr Kochetkov",
+        "saves": 275,
+        "team_sv": 0.9018181818181819,
+        "team_shots": 550,
+        "team_seconds": 90412,
+        "smoothed_sv": 0.9062216852914526,
+        "shots_per_60": 21.899747821085697
+      }
+    },
+    "goalie": {
+      "team": "CAR",
+      "confidence": 0.7653863624203633,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020422,
+    "away": "WSH",
+    "home": "STL",
+    "winner": "WSH",
+    "model_p": 0.6212942542880576,
+    "market_p": 0.43650793650793646,
+    "odds": [
+      -142,
+      120
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892817",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020422/boxscore",
+    "goalies": {
+      "away": {
+        "name": "C. Stevenson",
+        "player_id": 8483532,
+        "status": "confirmed",
+        "shots": 0,
+        "available": 0,
+        "delta": 0.0
+      },
+      "home": {
+        "name": "J. Binnington",
+        "player_id": 8476412,
+        "status": "confirmed",
+        "shots": 215,
+        "available": 1,
+        "delta": 0.6397612937411618,
+        "nhl_id": 8476412,
+        "nhl_name": "Jordan Binnington",
+        "saves": 182,
+        "team_sv": 0.8984375,
+        "team_shots": 768,
+        "team_seconds": 93683,
+        "smoothed_sv": 0.8767597087378641,
+        "shots_per_60": 29.51229145095695
+      }
+    },
+    "goalie": {
+      "team": "STL",
+      "confidence": 0.546620151505818,
+      "correct": false
+    },
+    "current": {
+      "team": "STL",
+      "confidence": 0.5102325697024371,
+      "correct": false
+    },
+    "heavy": {
+      "team": "STL",
+      "confidence": 0.5916145070927096,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020423,
+    "away": "NYI",
+    "home": "PHI",
+    "winner": "NYI",
+    "model_p": 0.4514323651968909,
+    "market_p": 0.4572564612326044,
+    "odds": [
+      -130,
+      110
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892818",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020423/boxscore",
+    "goalies": {
+      "away": {
+        "name": "I. Sorokin",
+        "player_id": 8478009,
+        "status": "confirmed",
+        "shots": 494,
+        "available": 1,
+        "delta": -0.1230533709676372,
+        "nhl_id": 8478009,
+        "nhl_name": "Ilya Sorokin",
+        "saves": 453,
+        "team_sv": 0.909985935302391,
+        "team_shots": 711,
+        "team_seconds": 90825,
+        "smoothed_sv": 0.9143523685021627,
+        "shots_per_60": 28.18166804293972
+      },
+      "home": {
+        "name": "J. Woll",
+        "player_id": 8479361,
+        "status": "confirmed",
+        "shots": 406,
+        "available": 1,
+        "delta": -0.06586000321611865,
+        "nhl_id": 8479361,
+        "nhl_name": "Joseph Woll",
+        "saves": 360,
+        "team_sv": 0.8825065274151436,
+        "team_shots": 766,
+        "team_seconds": 100961,
+        "smoothed_sv": 0.8849177878534604,
+        "shots_per_60": 27.313517100662633
+      }
+    },
+    "goalie": {
+      "team": "NYI",
+      "confidence": 0.5590635361667858,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020424,
+    "away": "UTA",
+    "home": "DAL",
+    "winner": "DAL",
+    "model_p": 0.553408975571759,
+    "market_p": 0.5829926410466066,
+    "odds": [
+      130,
+      -155
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892819",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020424/boxscore",
+    "goalies": {
+      "away": {
+        "name": "S. Cossa",
+        "player_id": 8482657,
+        "status": "confirmed",
+        "shots": 251,
+        "available": 1,
+        "delta": -0.09297429120994948,
+        "nhl_id": 8482657,
+        "nhl_name": "Sebastian Cossa",
+        "saves": 221,
+        "team_sv": 0.8721804511278195,
+        "team_shots": 665,
+        "team_seconds": 97328,
+        "smoothed_sv": 0.8759603182184135,
+        "shots_per_60": 24.597238204833143
+      },
+      "home": {
+        "name": "J. Oettinger",
+        "player_id": 8479979,
+        "status": "confirmed",
+        "shots": 441,
+        "available": 1,
+        "delta": -0.0712204196856638,
+        "nhl_id": 8479979,
+        "nhl_name": "Jake Oettinger",
+        "saves": 402,
+        "team_sv": 0.9065108514190318,
+        "team_shots": 599,
+        "team_seconds": 91067,
+        "smoothed_sv": 0.9095185633275433,
+        "shots_per_60": 23.6792691095567
+      }
+    },
+    "goalie": {
+      "team": "DAL",
+      "confidence": 0.5505291713009435,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020425,
+    "away": "SJS",
+    "home": "COL",
+    "winner": "COL",
+    "model_p": 0.7747147806054496,
+    "market_p": 0.6750312469954812,
+    "odds": [
+      195,
+      -238
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892820",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020425/boxscore",
+    "goalies": {
+      "away": {
+        "name": "A. Nedeljkovic",
+        "player_id": 8477968,
+        "status": "confirmed",
+        "shots": 315,
+        "available": 1,
+        "delta": 0.03828366371783096,
+        "nhl_id": 8477968,
+        "nhl_name": "Alex Nedeljkovic",
+        "saves": 280,
+        "team_sv": 0.8913813459268005,
+        "team_shots": 847,
+        "team_seconds": 101680,
+        "smoothed_sv": 0.8901047215903093,
+        "shots_per_60": 29.988198269079465
+      },
+      "home": {
+        "name": "S. Wedgewood",
+        "player_id": 8475809,
+        "status": "confirmed",
+        "shots": 188,
+        "available": 1,
+        "delta": 0.186856347204706,
+        "nhl_id": 8475809,
+        "nhl_name": "Scott Wedgewood",
+        "saves": 166,
+        "team_sv": 0.900887573964497,
+        "team_shots": 676,
+        "team_seconds": 89856,
+        "smoothed_sv": 0.8939882626830925,
+        "shots_per_60": 27.083333333333332
+      }
+    },
+    "goalie": {
+      "team": "COL",
+      "confidence": 0.7526364257312287,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020426,
+    "away": "ANA",
+    "home": "LAK",
+    "winner": "LAK",
+    "model_p": 0.5055176947490849,
+    "market_p": 0.5634920634920635,
+    "odds": [
+      120,
+      -142
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892821",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020426/boxscore",
+    "goalies": {
+      "away": {
+        "name": "L. Dostal",
+        "player_id": 8480843,
+        "status": "confirmed",
+        "shots": 329,
+        "available": 1,
+        "delta": 0.055967295385244906,
+        "nhl_id": 8480843,
+        "nhl_name": "Lukas Dostal",
+        "saves": 282,
+        "team_sv": 0.8613138686131386,
+        "team_shots": 685,
+        "team_seconds": 96127,
+        "smoothed_sv": 0.8591322107852808,
+        "shots_per_60": 25.65356247464292
+      },
+      "home": {
+        "name": "A. Forsberg",
+        "player_id": 8476341,
+        "status": "confirmed",
+        "shots": 223,
+        "available": 1,
+        "delta": -0.07531838089974752,
+        "nhl_id": 8476341,
+        "nhl_name": "Anton Forsberg",
+        "saves": 201,
+        "team_sv": 0.8949044585987261,
+        "team_shots": 628,
+        "team_seconds": 82434,
+        "smoothed_sv": 0.897650741070015,
+        "shots_per_60": 27.425576825096442
+      }
+    },
+    "goalie": {
+      "team": "LAK",
+      "confidence": 0.5257941635726231,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-28",
+    "id": 2026020427,
+    "away": "EDM",
+    "home": "SEA",
+    "winner": "EDM",
+    "model_p": 0.44701940997621836,
+    "market_p": 0.4170073589533933,
+    "odds": [
+      -155,
+      130
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892822",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020427/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Levi",
+        "player_id": 8482221,
+        "status": "confirmed",
+        "shots": 371,
+        "available": 1,
+        "delta": 0.08210283228484508,
+        "nhl_id": 8482221,
+        "nhl_name": "Devon Levi",
+        "saves": 331,
+        "team_sv": 0.897742363877822,
+        "team_shots": 753,
+        "team_seconds": 101483,
+        "smoothed_sv": 0.8946687170839741,
+        "shots_per_60": 26.71186307066208
+      },
+      "home": {
+        "name": "J. Daccord",
+        "player_id": 8478916,
+        "status": "confirmed",
+        "shots": 303,
+        "available": 1,
+        "delta": 0.1005233338437587,
+        "nhl_id": 8478916,
+        "nhl_name": "Joey Daccord",
+        "saves": 267,
+        "team_sv": 0.8880597014925373,
+        "team_shots": 670,
+        "team_seconds": 82850,
+        "smoothed_sv": 0.8846068166629538,
+        "shots_per_60": 29.11285455642728
+      }
+    },
+    "goalie": {
+      "team": "EDM",
+      "confidence": 0.5550592440463074,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-29",
+    "id": 2026020428,
+    "away": "MIN",
+    "home": "CHI",
+    "winner": "CHI",
+    "model_p": 0.2773567413448127,
+    "market_p": 0.3249687530045188,
+    "odds": [
+      -238,
+      195
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892823",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020428/boxscore",
+    "goalies": {
+      "away": {
+        "name": "F. Gustavsson",
+        "player_id": 8479406,
+        "status": "confirmed",
+        "shots": 24,
+        "available": 1,
+        "delta": -0.008300187191062465,
+        "nhl_id": 8479406,
+        "nhl_name": "Filip Gustavsson",
+        "saves": 22,
+        "team_sv": 0.9123287671232877,
+        "team_shots": 730,
+        "team_seconds": 101738,
+        "smoothed_sv": 0.9126500930153898,
+        "shots_per_60": 25.83105624250526
+      },
+      "home": {
+        "name": "S. Knight",
+        "player_id": 8481519,
+        "status": "confirmed",
+        "shots": 630,
+        "available": 1,
+        "delta": -0.19361647473174853,
+        "nhl_id": 8481519,
+        "nhl_name": "Spencer Knight",
+        "saves": 564,
+        "team_sv": 0.8857868020304569,
+        "team_shots": 788,
+        "team_seconds": 93807,
+        "smoothed_sv": 0.8921892909775667,
+        "shots_per_60": 30.240813585340113
+      }
+    },
+    "goalie": {
+      "team": "MIN",
+      "confidence": 0.6984238551913484,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-29",
+    "id": 2026020429,
+    "away": "VAN",
+    "home": "BOS",
+    "winner": "BOS",
+    "model_p": 0.7784636776591244,
+    "market_p": 0.725752508361204,
+    "odds": [
+      250,
+      -310
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892824",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020429/boxscore",
+    "goalies": {
+      "away": {
+        "name": "L. Meril\u00e4inen",
+        "player_id": 8482447,
+        "status": "confirmed",
+        "shots": 575,
+        "available": 1,
+        "delta": -0.3949872478354254,
+        "nhl_id": 8482447,
+        "nhl_name": "Leevi Merilainen",
+        "saves": 508,
+        "team_sv": 0.8641114982578397,
+        "team_shots": 861,
+        "team_seconds": 99871,
+        "smoothed_sv": 0.8768382279741166,
+        "shots_per_60": 31.03603648706832
+      },
+      "home": {
+        "name": "M. DiPietro",
+        "player_id": 8480022,
+        "status": "confirmed",
+        "shots": 181,
+        "available": 1,
+        "delta": -0.17493493182426947,
+        "nhl_id": 8480022,
+        "nhl_name": "Michael DiPietro",
+        "saves": 167,
+        "team_sv": 0.9054652880354506,
+        "team_shots": 677,
+        "team_seconds": 90103,
+        "smoothed_sv": 0.9119326120803226,
+        "shots_per_60": 27.04904387201314
+      }
+    },
+    "goalie": {
+      "team": "BOS",
+      "confidence": 0.7618302565155293,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-30",
+    "id": 2026020430,
+    "away": "OTT",
+    "home": "NSH",
+    "winner": "OTT",
+    "model_p": 0.5332229702117045,
+    "market_p": 0.4003612281757977,
+    "odds": [
+      -166,
+      140
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892825",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020430/boxscore",
+    "goalies": {
+      "away": {
+        "name": "L. Ullmark",
+        "player_id": 8476999,
+        "status": "confirmed",
+        "shots": 357,
+        "available": 1,
+        "delta": -0.4764882910922157,
+        "nhl_id": 8476999,
+        "nhl_name": "Linus Ullmark",
+        "saves": 333,
+        "team_sv": 0.8994565217391305,
+        "team_shots": 736,
+        "team_seconds": 100668,
+        "smoothed_sv": 0.9175600555886441,
+        "shots_per_60": 26.320181189653116
+      },
+      "home": {
+        "name": "J. Saros",
+        "player_id": 8477424,
+        "status": "confirmed",
+        "shots": 558,
+        "available": 1,
+        "delta": -0.1819199808412761,
+        "nhl_id": 8477424,
+        "nhl_name": "Juuse Saros",
+        "saves": 510,
+        "team_sv": 0.9043927648578811,
+        "team_shots": 774,
+        "team_seconds": 95485,
+        "smoothed_sv": 0.9106268408593989,
+        "shots_per_60": 29.181546839817774
+      }
+    },
+    "goalie": {
+      "team": "OTT",
+      "confidence": 0.5153526185193673,
+      "correct": true
+    },
+    "current": {
+      "team": "OTT",
+      "confidence": 0.5453517979890168,
+      "correct": true
+    },
+    "heavy": {
+      "team": "NSH",
+      "confidence": 0.512650457698453,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-11-30",
+    "id": 2026020431,
+    "away": "CAR",
+    "home": "NYR",
+    "winner": "CAR",
+    "model_p": 0.36219804520934173,
+    "market_p": 0.35527082119976705,
+    "odds": [
+      -205,
+      170
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892826",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020431/boxscore",
+    "goalies": {
+      "away": {
+        "name": "B. Bussi",
+        "player_id": 8483548,
+        "status": "confirmed",
+        "shots": 248,
+        "available": 1,
+        "delta": 0.11438980766859672,
+        "nhl_id": 8483548,
+        "nhl_name": "Brandon Bussi",
+        "saves": 221,
+        "team_sv": 0.9026086956521739,
+        "team_shots": 575,
+        "team_seconds": 94012,
+        "smoothed_sv": 0.8974135195176135,
+        "shots_per_60": 22.018465727779432
+      },
+      "home": {
+        "name": "J. Korpisalo",
+        "player_id": 8476914,
+        "status": "confirmed",
+        "shots": 143,
+        "available": 1,
+        "delta": -0.1773060550324075,
+        "nhl_id": 8476914,
+        "nhl_name": "Joonas Korpisalo",
+        "saves": 133,
+        "team_sv": 0.9093567251461988,
+        "team_shots": 684,
+        "team_seconds": 92857,
+        "smoothed_sv": 0.9160429289929111,
+        "shots_per_60": 26.518194643376376
+      }
+    },
+    "goalie": {
+      "team": "CAR",
+      "confidence": 0.6186911287083003,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-30",
+    "id": 2026020432,
+    "away": "CBJ",
+    "home": "PIT",
+    "winner": "CBJ",
+    "model_p": 0.5848523327358789,
+    "market_p": 0.5173641257162701,
+    "odds": [
+      -102,
+      -118
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892827",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020432/boxscore",
+    "goalies": {
+      "away": {
+        "name": "C. Talbot",
+        "player_id": 8475660,
+        "status": "confirmed",
+        "shots": 378,
+        "available": 1,
+        "delta": -0.1978355642399276,
+        "nhl_id": 8475660,
+        "nhl_name": "Cam Talbot",
+        "saves": 343,
+        "team_sv": 0.8945783132530121,
+        "team_shots": 664,
+        "team_seconds": 86422,
+        "smoothed_sv": 0.901730817073604,
+        "shots_per_60": 27.659623706926478
+      },
+      "home": {
+        "name": "S. Murashov",
+        "player_id": 8483703,
+        "status": "confirmed",
+        "shots": 297,
+        "available": 1,
+        "delta": -0.11986875409251856,
+        "nhl_id": 8483703,
+        "nhl_name": "Sergei Murashov",
+        "saves": 264,
+        "team_sv": 0.8801128349788434,
+        "team_shots": 709,
+        "team_seconds": 92966,
+        "smoothed_sv": 0.8844788115471576,
+        "shots_per_60": 27.45519867478433
+      }
+    },
+    "goalie": {
+      "team": "PIT",
+      "confidence": 0.574304196006839,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-30",
+    "id": 2026020433,
+    "away": "PHI",
+    "home": "TOR",
+    "winner": "TOR",
+    "model_p": 0.5957051037102589,
+    "market_p": 0.551441114716549,
+    "odds": [
+      114,
+      -135
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892828",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020433/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Vladar",
+        "player_id": 8478435,
+        "status": "confirmed",
+        "shots": 360,
+        "available": 1,
+        "delta": 0.09025187480685844,
+        "nhl_id": 8478435,
+        "nhl_name": "Dan Vladar",
+        "saves": 316,
+        "team_sv": 0.8838383838383839,
+        "team_shots": 792,
+        "team_seconds": 104435,
+        "smoothed_sv": 0.880532598714417,
+        "shots_per_60": 27.301192129075503
+      },
+      "home": {
+        "name": "A. Stolarz",
+        "player_id": 8476932,
+        "status": "confirmed",
+        "shots": 367,
+        "available": 1,
+        "delta": -0.25129906269565316,
+        "nhl_id": 8476932,
+        "nhl_name": "Anthony Stolarz",
+        "saves": 333,
+        "team_sv": 0.8916256157635468,
+        "team_shots": 812,
+        "team_seconds": 100687,
+        "smoothed_sv": 0.9002813864003959,
+        "shots_per_60": 29.03254640618948
+      }
+    },
+    "goalie": {
+      "team": "TOR",
+      "confidence": 0.6494742593284093,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-30",
+    "id": 2026020434,
+    "away": "CHI",
+    "home": "WPG",
+    "winner": "CHI",
+    "model_p": 0.6726666749329132,
+    "market_p": 0.7179705215419501,
+    "odds": [
+      240,
+      -298
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892829",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020434/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Commesso",
+        "player_id": 8482123,
+        "status": "confirmed",
+        "shots": 25,
+        "available": 1,
+        "delta": 0.015124485604020261,
+        "nhl_id": 8482123,
+        "nhl_name": "Drew Commesso",
+        "saves": 22,
+        "team_sv": 0.8865598027127004,
+        "team_shots": 811,
+        "team_seconds": 97407,
+        "smoothed_sv": 0.8860552025040311,
+        "shots_per_60": 29.97320521112446
+      },
+      "home": {
+        "name": "S. Skinner",
+        "player_id": 8479973,
+        "status": "confirmed",
+        "shots": 507,
+        "available": 1,
+        "delta": 0.013229699705662358,
+        "nhl_id": 8479973,
+        "nhl_name": "Stuart Skinner",
+        "saves": 452,
+        "team_sv": 0.8922686945500634,
+        "team_shots": 789,
+        "team_seconds": 101158,
+        "smoothed_sv": 0.891797532050829,
+        "shots_per_60": 28.078846952292455
+      }
+    },
+    "goalie": {
+      "team": "WPG",
+      "confidence": 0.670569107082689,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-11-30",
+    "id": 2026020435,
+    "away": "MTL",
+    "home": "UTA",
+    "winner": "UTA",
+    "model_p": 0.5597133275218212,
+    "market_p": 0.4782608695652174,
+    "odds": [
+      -120,
+      100
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892830",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020435/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Fowler",
+        "player_id": 8484170,
+        "status": "confirmed",
+        "shots": 463,
+        "available": 1,
+        "delta": -0.3254144122859202,
+        "nhl_id": 8484170,
+        "nhl_name": "Jacob Fowler",
+        "saves": 422,
+        "team_sv": 0.8918918918918919,
+        "team_shots": 740,
+        "team_seconds": 97144,
+        "smoothed_sv": 0.9037582799050689,
+        "shots_per_60": 27.42320678580252
+      },
+      "home": {
+        "name": "K. Vejmelka",
+        "player_id": 8478872,
+        "status": "confirmed",
+        "shots": 414,
+        "available": 1,
+        "delta": 0.02204176739987532,
+        "nhl_id": 8478872,
+        "nhl_name": "Karel Vejmelka",
+        "saves": 359,
+        "team_sv": 0.8686868686868687,
+        "team_shots": 693,
+        "team_seconds": 100878,
+        "smoothed_sv": 0.8677956030897208,
+        "shots_per_60": 24.730863022661037
+      }
+    },
+    "goalie": {
+      "team": "UTA",
+      "confidence": 0.5060817662860203,
+      "correct": true
+    },
+    "current": {
+      "team": "UTA",
+      "confidence": 0.5055792082345691,
+      "correct": true
+    },
+    "heavy": {
+      "team": "UTA",
+      "confidence": 0.5435233475407908,
+      "correct": true
+    }
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020436,
+    "away": "CGY",
+    "home": "DET",
+    "winner": "CGY",
+    "model_p": 0.6144082971505913,
+    "market_p": 0.5720596355604638,
+    "odds": [
+      124,
+      -148
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892831",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020436/boxscore",
+    "goalies": {
+      "away": {
+        "name": "D. Cooley",
+        "player_id": 8482445,
+        "status": "confirmed",
+        "shots": 352,
+        "available": 1,
+        "delta": -0.22768050304032347,
+        "nhl_id": 8482445,
+        "nhl_name": "Devin Cooley",
+        "saves": 319,
+        "team_sv": 0.8919902912621359,
+        "team_shots": 824,
+        "team_seconds": 100302,
+        "smoothed_sv": 0.8996887843230685,
+        "shots_per_60": 29.574684452952084
+      },
+      "home": {
+        "name": "D. Tarasov",
+        "player_id": 8480193,
+        "status": "confirmed",
+        "shots": 273,
+        "available": 1,
+        "delta": -0.4357817349560319,
+        "nhl_id": 8480193,
+        "nhl_name": "Daniil Tarasov",
+        "saves": 254,
+        "team_sv": 0.8948948948948949,
+        "team_shots": 666,
+        "team_seconds": 93077,
+        "smoothed_sv": 0.9118123358961056,
+        "shots_per_60": 25.75931755428301
+      }
+    },
+    "goalie": {
+      "team": "DET",
+      "confidence": 0.6567488953032354,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020438,
+    "away": "FLA",
+    "home": "NYI",
+    "winner": "FLA",
+    "model_p": 0.5478180367469777,
+    "market_p": 0.43650793650793646,
+    "odds": [
+      -142,
+      120
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892833",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020438/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Markstrom",
+        "player_id": 8474593,
+        "status": "confirmed",
+        "shots": 356,
+        "available": 1,
+        "delta": -0.07323784283228106,
+        "nhl_id": 8474593,
+        "nhl_name": "Jacob Markstrom",
+        "saves": 319,
+        "team_sv": 0.8906942392909897,
+        "team_shots": 677,
+        "team_seconds": 97036,
+        "smoothed_sv": 0.8936101704074648,
+        "shots_per_60": 25.116451626200586
+      },
+      "home": {
+        "name": "I. Sorokin",
+        "player_id": 8478009,
+        "status": "confirmed",
+        "shots": 516,
+        "available": 1,
+        "delta": -0.12867355043685888,
+        "nhl_id": 8478009,
+        "nhl_name": "Ilya Sorokin",
+        "saves": 474,
+        "team_sv": 0.9113233287858117,
+        "team_shots": 733,
+        "team_seconds": 94425,
+        "smoothed_sv": 0.9159276944065485,
+        "shots_per_60": 27.945988880063542
+      }
+    },
+    "goalie": {
+      "team": "NYI",
+      "confidence": 0.5579252776097515,
+      "correct": false
+    },
+    "current": {
+      "team": "FLA",
+      "confidence": 0.5053102031568495,
+      "correct": true
+    },
+    "heavy": {
+      "team": "NYI",
+      "confidence": 0.5382031128524896,
+      "correct": false
+    }
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020439,
+    "away": "VAN",
+    "home": "WSH",
+    "winner": "WSH",
+    "model_p": 0.7048806882605377,
+    "market_p": 0.7508125677139762,
+    "odds": [
+      285,
+      -360
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892834",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020439/boxscore",
+    "goalies": {
+      "away": {
+        "name": "K. Lankinen",
+        "player_id": 8480947,
+        "status": "confirmed",
+        "shots": 238,
+        "available": 1,
+        "delta": 0.6978348979251919,
+        "nhl_id": 8480947,
+        "nhl_name": "Kevin Lankinen",
+        "saves": 194,
+        "team_sv": 0.8655555555555555,
+        "team_shots": 900,
+        "team_seconds": 103579,
+        "smoothed_sv": 0.8432465923172242,
+        "shots_per_60": 31.280471910329315
+      },
+      "home": {
+        "name": "L. Thompson",
+        "player_id": 8480313,
+        "status": "confirmed",
+        "shots": 430,
+        "available": 1,
+        "delta": -0.11642777881414819,
+        "nhl_id": 8480313,
+        "nhl_name": "Logan Thompson",
+        "saves": 378,
+        "team_sv": 0.8716323296354992,
+        "team_shots": 631,
+        "team_seconds": 85476,
+        "smoothed_sv": 0.8760132861515751,
+        "shots_per_60": 26.575880949038325
+      }
+    },
+    "goalie": {
+      "team": "WSH",
+      "confidence": 0.7718064256542282,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020437,
+    "away": "SJS",
+    "home": "NJD",
+    "winner": "NJD",
+    "model_p": 0.7288645791701439,
+    "market_p": 0.690792883054068,
+    "odds": [
+      210,
+      -258
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892832",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020437/boxscore",
+    "goalies": {
+      "away": {
+        "name": "Y. Askarov",
+        "player_id": 8482137,
+        "status": "confirmed",
+        "shots": 532,
+        "available": 1,
+        "delta": -0.07346805798610415,
+        "nhl_id": 8482137,
+        "nhl_name": "Yaroslav Askarov",
+        "saves": 475,
+        "team_sv": 0.8890160183066361,
+        "team_shots": 874,
+        "team_seconds": 105187,
+        "smoothed_sv": 0.8914721219855658,
+        "shots_per_60": 29.912441651534884
+      },
+      "home": {
+        "name": "C. Hellebuyck",
+        "player_id": 8476945,
+        "status": "confirmed",
+        "shots": 300,
+        "available": 1,
+        "delta": -0.23515439429928583,
+        "nhl_id": 8476945,
+        "nhl_name": "Connor Hellebuyck",
+        "saves": 272,
+        "team_sv": 0.8884120171673819,
+        "team_shots": 699,
+        "team_seconds": 97672,
+        "smoothed_sv": 0.8975393419170242,
+        "shots_per_60": 25.763780817429765
+      }
+    },
+    "goalie": {
+      "team": "NJD",
+      "confidence": 0.754731414328428,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020440,
+    "away": "COL",
+    "home": "BOS",
+    "winner": "COL",
+    "model_p": 0.48289374082466857,
+    "market_p": 0.4675324675324675,
+    "odds": [
+      -125,
+      105
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892835",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020440/boxscore",
+    "goalies": {
+      "away": {
+        "name": "M. Blackwood",
+        "player_id": 8478406,
+        "status": "confirmed",
+        "shots": 488,
+        "available": 1,
+        "delta": -0.11684964872583685,
+        "nhl_id": 8478406,
+        "nhl_name": "Mackenzie Blackwood",
+        "saves": 443,
+        "team_sv": 0.9008498583569405,
+        "team_shots": 706,
+        "team_seconds": 93443,
+        "smoothed_sv": 0.9051458851612718,
+        "shots_per_60": 27.1994691951243
+      },
+      "home": {
+        "name": "J. Swayman",
+        "player_id": 8480280,
+        "status": "confirmed",
+        "shots": 496,
+        "available": 1,
+        "delta": 0.08759039685483994,
+        "nhl_id": 8480280,
+        "nhl_name": "Jeremy Swayman",
+        "saves": 446,
+        "team_sv": 0.9044222539229672,
+        "team_shots": 701,
+        "team_seconds": 93870,
+        "smoothed_sv": 0.9011641660513695,
+        "shots_per_60": 26.88398849472675
+      }
+    },
+    "goalie": {
+      "team": "COL",
+      "confidence": 0.548703703696573,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020441,
+    "away": "BUF",
+    "home": "EDM",
+    "winner": "EDM",
+    "model_p": 0.6556410949347768,
+    "market_p": 0.551441114716549,
+    "odds": [
+      114,
+      -135
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892836",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020441/boxscore",
+    "goalies": {
+      "away": {
+        "name": "C. Ellis",
+        "player_id": 8481551,
+        "status": "confirmed",
+        "shots": 181,
+        "available": 1,
+        "delta": 0.07581185179549046,
+        "nhl_id": 8481551,
+        "nhl_name": "Colten Ellis",
+        "saves": 158,
+        "team_sv": 0.8801652892561983,
+        "team_shots": 726,
+        "team_seconds": 93886,
+        "smoothed_sv": 0.8774419683510593,
+        "shots_per_60": 27.838016317661847
+      },
+      "home": {
+        "name": "D. Levi",
+        "player_id": 8482221,
+        "status": "confirmed",
+        "shots": 393,
+        "available": 1,
+        "delta": 0.07437550922852249,
+        "nhl_id": 8482221,
+        "nhl_name": "Devon Levi",
+        "saves": 351,
+        "team_sv": 0.8980645161290323,
+        "team_shots": 775,
+        "team_seconds": 104978,
+        "smoothed_sv": 0.8952660242982825,
+        "shots_per_60": 26.576997085103546
+      }
+    },
+    "goalie": {
+      "team": "EDM",
+      "confidence": 0.6542439416147698,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020442,
+    "away": "DAL",
+    "home": "SEA",
+    "winner": "DAL",
+    "model_p": 0.5081848770107633,
+    "market_p": 0.35527082119976705,
+    "odds": [
+      -205,
+      170
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892837",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020442/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Oettinger",
+        "player_id": 8479979,
+        "status": "confirmed",
+        "shots": 480,
+        "available": 1,
+        "delta": -0.06659922235900838,
+        "nhl_id": 8479979,
+        "nhl_name": "Jake Oettinger",
+        "saves": 437,
+        "team_sv": 0.9059561128526645,
+        "team_shots": 638,
+        "team_seconds": 94665,
+        "smoothed_sv": 0.9087010690458966,
+        "shots_per_60": 24.26239898589764
+      },
+      "home": {
+        "name": "J. Daccord",
+        "player_id": 8478916,
+        "status": "confirmed",
+        "shots": 331,
+        "available": 1,
+        "delta": 0.09268960102228554,
+        "nhl_id": 8478916,
+        "nhl_name": "Joey Daccord",
+        "saves": 292,
+        "team_sv": 0.8882521489971347,
+        "team_shots": 698,
+        "team_seconds": 86419,
+        "smoothed_sv": 0.885064413152362,
+        "shots_per_60": 29.07693909904072
+      }
+    },
+    "goalie": {
+      "team": "DAL",
+      "confidence": 0.5178704969150961,
+      "correct": true
+    },
+    "current": {
+      "team": "DAL",
+      "confidence": 0.5747859943761997,
+      "correct": true
+    },
+    "heavy": {
+      "team": "DAL",
+      "confidence": 0.5110148346592153,
+      "correct": true
+    }
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020443,
+    "away": "MIN",
+    "home": "ANA",
+    "winner": "MIN",
+    "model_p": 0.37946392046140714,
+    "market_p": 0.43650793650793646,
+    "odds": [
+      -142,
+      120
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892838",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020443/boxscore",
+    "goalies": {
+      "away": {
+        "name": "J. Wallstedt",
+        "player_id": 8482661,
+        "status": "confirmed",
+        "shots": 630,
+        "available": 1,
+        "delta": -0.14187639935006832,
+        "nhl_id": 8482661,
+        "nhl_name": "Jesper Wallstedt",
+        "saves": 579,
+        "team_sv": 0.910904255319149,
+        "team_shots": 752,
+        "team_seconds": 105262,
+        "smoothed_sv": 0.9164207275223061,
+        "shots_per_60": 25.71868290551196
+      },
+      "home": {
+        "name": "L. Brossoit",
+        "player_id": 8476316,
+        "status": "confirmed",
+        "shots": 171,
+        "available": 1,
+        "delta": -0.1568177736021123,
+        "nhl_id": 8476316,
+        "nhl_name": "Laurent Brossoit",
+        "saves": 150,
+        "team_sv": 0.8605299860529986,
+        "team_shots": 717,
+        "team_seconds": 99576,
+        "smoothed_sv": 0.8665796089509545,
+        "shots_per_60": 25.92190889370933
+      }
+    },
+    "goalie": {
+      "team": "MIN",
+      "confidence": 0.6209442460105317,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-01",
+    "id": 2026020444,
+    "away": "VGK",
+    "home": "LAK",
+    "winner": "LAK",
+    "model_p": 0.44971576166160654,
+    "market_p": 0.4675324675324675,
+    "odds": [
+      -125,
+      105
+    ],
+    "odds_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892839",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020444/boxscore",
+    "goalies": {
+      "away": {
+        "name": "C. Hart",
+        "player_id": 8479394,
+        "status": "confirmed",
+        "shots": 380,
+        "available": 1,
+        "delta": 0.08593269210822947,
+        "nhl_id": 8479394,
+        "nhl_name": "Carter Hart",
+        "saves": 337,
+        "team_sv": 0.8929068150208623,
+        "team_shots": 719,
+        "team_seconds": 102084,
+        "smoothed_sv": 0.889517712509204,
+        "shots_per_60": 25.355589514517455
+      },
+      "home": {
+        "name": "D. Kuemper",
+        "player_id": 8475311,
+        "status": "confirmed",
+        "shots": 405,
+        "available": 1,
+        "delta": 0.048788232658142076,
+        "nhl_id": 8475311,
+        "nhl_name": "Darcy Kuemper",
+        "saves": 361,
+        "team_sv": 0.8944193061840121,
+        "team_shots": 663,
+        "team_seconds": 86034,
+        "smoothed_sv": 0.8926606976669555,
+        "shots_per_60": 27.74252039891206
+      }
+    },
+    "goalie": {
+      "team": "VGK",
+      "confidence": 0.5439571991678761,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-02",
+    "id": 2026020445,
+    "away": "TBL",
+    "home": "MTL",
+    "winner": "TBL",
+    "model_p": 0.4786379884384586,
+    "market_p": 0.562043795620438,
+    "odds": [
+      120,
+      -140
+    ],
+    "odds_source": "https://www.probetrics.com/nhl/games/364757",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020445/boxscore",
+    "goalies": {
+      "away": {
+        "name": "A. Vasilevskiy",
+        "player_id": 8476883,
+        "status": "confirmed",
+        "shots": 464,
+        "available": 1,
+        "delta": -0.14179615850028698,
+        "nhl_id": 8476883,
+        "nhl_name": "Andrei Vasilevskiy",
+        "saves": 417,
+        "team_sv": 0.8892355694227769,
+        "team_shots": 641,
+        "team_seconds": 93612,
+        "smoothed_sv": 0.8949877890403575,
+        "shots_per_60": 24.6506858095116
+      },
+      "home": {
+        "name": "J. Fowler",
+        "player_id": 8484170,
+        "status": "confirmed",
+        "shots": 484,
+        "available": 1,
+        "delta": -0.3293265888196524,
+        "nhl_id": 8484170,
+        "nhl_name": "Jacob Fowler",
+        "saves": 442,
+        "team_sv": 0.8935611038107752,
+        "team_shots": 761,
+        "team_seconds": 100976,
+        "smoothed_sv": 0.9056994019684089,
+        "shots_per_60": 27.13119949294882
+      }
+    },
+    "goalie": {
+      "team": "MTL",
+      "confidence": 0.5093118544541828,
+      "correct": false
+    },
+    "current": {
+      "team": "MTL",
+      "confidence": 0.5280093585333794,
+      "correct": false
+    },
+    "heavy": {
+      "team": "TBL",
+      "confidence": 0.5084203509409848,
+      "correct": true
+    }
+  },
+  {
+    "day": "2026-12-02",
+    "id": 2026020446,
+    "away": "PIT",
+    "home": "STL",
+    "winner": "PIT",
+    "model_p": 0.6362222825583473,
+    "market_p": 0.5634920634920635,
+    "odds": [
+      120,
+      -142
+    ],
+    "odds_source": "https://www.probetrics.com/nhl/games/364759",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020446/boxscore",
+    "goalies": {
+      "away": {
+        "name": "A. Silovs",
+        "player_id": 8481668,
+        "status": "confirmed",
+        "shots": 412,
+        "available": 1,
+        "delta": 0.09222493708733705,
+        "nhl_id": 8481668,
+        "nhl_name": "Arturs Silovs",
+        "saves": 360,
+        "team_sv": 0.8795669824086604,
+        "team_shots": 739,
+        "team_seconds": 96491,
+        "smoothed_sv": 0.8762220431497165,
+        "shots_per_60": 27.57148335077883
+      },
+      "home": {
+        "name": "J. Hofer",
+        "player_id": 8480981,
+        "status": "confirmed",
+        "shots": 553,
+        "available": 1,
+        "delta": -0.40354391573568776,
+        "nhl_id": 8480981,
+        "nhl_name": "Joel Hofer",
+        "saves": 508,
+        "team_sv": 0.8976279650436954,
+        "team_shots": 801,
+        "team_seconds": 97273,
+        "smoothed_sv": 0.9112407848922727,
+        "shots_per_60": 29.64440286616019
+      }
+    },
+    "goalie": {
+      "team": "STL",
+      "confidence": 0.7102480188849427,
+      "correct": false
+    },
+    "current": null,
+    "heavy": null
+  },
+  {
+    "day": "2026-12-02",
+    "id": 2026020447,
+    "away": "WPG",
+    "home": "UTA",
+    "winner": "UTA",
+    "model_p": 0.5421489033914576,
+    "market_p": 0.5427435387673957,
+    "odds": [
+      110,
+      -130
+    ],
+    "odds_source": "https://www.probetrics.com/nhl/games/364761",
+    "boxscore": "https://api-web.nhle.com/v1/gamecenter/2026020447/boxscore",
+    "goalies": {
+      "away": {
+        "name": "S. Skinner",
+        "player_id": 8479973,
+        "status": "confirmed",
+        "shots": 523,
+        "available": 1,
+        "delta": 0.027844362093860656,
+        "nhl_id": 8479973,
+        "nhl_name": "Stuart Skinner",
+        "saves": 465,
+        "team_sv": 0.8906832298136645,
+        "team_shots": 805,
+        "team_seconds": 104626,
+        "smoothed_sv": 0.8896779695554063,
+        "shots_per_60": 27.69865998891289
+      },
+      "home": {
+        "name": "K. Vejmelka",
+        "player_id": 8478872,
+        "status": "confirmed",
+        "shots": 446,
+        "available": 1,
+        "delta": -0.03276763628794357,
+        "nhl_id": 8478872,
+        "nhl_name": "Karel Vejmelka",
+        "saves": 391,
+        "team_sv": 0.8744827586206897,
+        "team_shots": 725,
+        "team_seconds": 104710,
+        "smoothed_sv": 0.8757973560136822,
+        "shots_per_60": 24.925986056728107
+      }
+    },
+    "goalie": {
+      "team": "UTA",
+      "confidence": 0.5515195745380914,
+      "correct": true
+    },
+    "current": null,
+    "heavy": null
+  }
+]

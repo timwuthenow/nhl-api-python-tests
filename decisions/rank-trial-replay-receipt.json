@@ -1,0 +1,108 @@
+{
+  "day": "2026-11-10",
+  "teams": {
+    "MTL": {
+      "frozen": {
+        "rank": 3
+      },
+      "challenger": {
+        "rank": 4
+      }
+    },
+    "MIN": {
+      "frozen": {
+        "rank": 4
+      },
+      "challenger": {
+        "rank": 3
+      }
+    }
+  },
+  "home": "MTL",
+  "away": "MIN",
+  "winner": "MIN",
+  "request": {
+    "state": {
+      "frozen_home_rank": 3,
+      "frozen_away_rank": 4,
+      "challenger_home_rank": 4,
+      "challenger_away_rank": 3
+    },
+    "decision": {
+      "name": "Frozen and challenger rank picks v1",
+      "inputs": {
+        "frozen_home_rank": {
+          "type": "number",
+          "desc": "frozen home rank"
+        },
+        "frozen_away_rank": {
+          "type": "number",
+          "desc": "frozen away rank"
+        },
+        "challenger_home_rank": {
+          "type": "number",
+          "desc": "challenger home rank"
+        },
+        "challenger_away_rank": {
+          "type": "number",
+          "desc": "challenger away rank"
+        }
+      },
+      "decisions": {
+        "frozen_home": {
+          "type": "number",
+          "expr": "if frozen_home_rank < frozen_away_rank then 1 else 0"
+        },
+        "challenger_home": {
+          "type": "number",
+          "expr": "if challenger_home_rank < challenger_away_rank then 1 else 0"
+        }
+      }
+    }
+  },
+  "response": {
+    "answers": {
+      "frozen_home": {
+        "type": "number",
+        "number": 1,
+        "confidence": 1.0
+      },
+      "challenger_home": {
+        "type": "number",
+        "number": 0,
+        "confidence": 1.0
+      }
+    },
+    "receipt": {
+      "read": {},
+      "provenance": {
+        "frozen_home_rank": "state",
+        "frozen_away_rank": "state",
+        "challenger_home_rank": "state",
+        "challenger_away_rank": "state"
+      },
+      "decisions": {
+        "frozen_home": {
+          "value": 1,
+          "branches": {
+            "if frozen_home_rank < frozen_away_rank then 1 else 0": {
+              "then": 1
+            }
+          }
+        },
+        "challenger_home": {
+          "value": 0,
+          "branches": {
+            "if challenger_home_rank < challenger_away_rank then 1 else 0": {
+              "else": 1
+            }
+          }
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 147
+    }
+  }
+}

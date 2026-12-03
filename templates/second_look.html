@@ -1,0 +1,29 @@
+<section class="match-card" id="second-look">
+  <h2 class="text-xl font-bold">Which games deserve a second look?</h2>
+  <p>Published v{{ policy.version }} · Viewing v{{ view_version }}{{ ' preview' if view_version != policy.version }} · {{ alerts.values()|selectattr('flagged')|list|length }} flagged across {{ alerts|length }} saved games.</p>
+  <p class="match-small">v1 flags different favorites. v2 also flags a gap of at least five percentage points between the model and the margin-adjusted market. Both compare the same team's full-game probability. A 50/50 tie uses the home side.</p>
+  <h3 class="mt-4 font-semibold">Describe a new rule</h3>
+  <form id="author-form" method="post" action="{{ url_for('matchups.author_second_look') }}">
+    <label>Rule for this slate<textarea required name="text" maxlength="600" placeholder="Flag games with at least 6.5 projected goals"></textarea></label>
+    <p class="match-small">Use a projected goal total, a model–market probability gap, or different favorites. For example, “Flag games where the model and market are more than 7 points apart.”</p>
+    <label>Interpretation <select name="mode"><option value="local">Local · free</option><option value="jev">Jev · one Aityx call</option></select></label>
+    {% if not local_operator %}<label>Operator token<input type="password" name="operator" autocomplete="off" required></label>{% elif not has_key %}<label>One-run local key (Jev only)<input type="password" name="key" autocomplete="off"></label>{% endif %}
+    <button type="submit">Build decision and preview slate</button> <span role="status" aria-live="polite"></span>
+  </form>
+  {% set draft=policy.drafts.get(view_version) %}
+  {% if draft %}
+  <h3 class="mt-4 font-semibold">v{{ view_version }} · {{ draft.label }}</h3>
+  <p>Your wording: {{ draft.text }}</p><p class="match-small">Interpreted by {{ draft.mode }}. Slate preview evaluated locally on saved pregame inputs.</p>
+  <details open><summary>Executable Aityx decision</summary><pre class="overflow-auto">{{ decision_json }}</pre></details>
+  {% if draft.interpretation %}<details><summary>Jev interpretation request and response</summary><pre class="overflow-auto">{{ draft.interpretation|tojson(indent=2) }}</pre></details>{% endif %}
+  {% endif %}
+  <p class="my-2">{% for v in [1,2] + policy.drafts.keys()|list %}<a class="underline mr-4" href="{{ url_for('matchups.index',date=cutoff,game=request.args.get('game'),sort=request.args.get('sort'),order=request.args.get('order'),scenario=request.args.get('scenario'),policy=v,_anchor='second-look') }}">Inspect v{{ v }}</a>{% endfor %}</p>
+  {% set target=view_version if view_version != policy.version else (2 if policy.revision == 0 else policy.previous) %}
+  <form id="policy-form" method="post" action="{{ url_for('matchups.publish_second_look') }}" data-revision="{{ policy.revision }}" data-version="{{ target }}">
+    {% if not local_operator %}<label>Operator token<input type="password" name="operator" autocomplete="off" required></label>{% endif %}
+    <button type="submit">{{ 'Roll back to' if view_version == policy.version and policy.revision else 'Publish' }} v{{ target }}</button>
+    <span role="status" aria-live="polite"></span>
+  </form>
+  <p class="match-small">Publishing changes the default rule for all Matchups dates. Opening a game shows its saved Aityx receipt when available. Other results are labeled local previews. These controls use no Aityx calls.</p>
+  {% if policy.history %}<details><summary>Publication history</summary>{% for revision,v,stamp in policy.history %}<p>Revision {{ revision }} · v{{ v }} · {{ stamp[:19]|replace('T',' ') }} UTC</p>{% endfor %}</details>{% endif %}
+</section>

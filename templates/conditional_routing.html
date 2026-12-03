@@ -1,0 +1,28 @@
+<section id="conditional-routing" class="bg-white rounded-lg p-4 mb-5">
+<h2 class="text-xl font-bold">When should PowerRankings make the call?</h2>
+<p>Pick the model when its goalie-adjusted version agrees and the market favorite is below 55%. Otherwise use the current blend. An analyst-accepted contrary note can send the pick back to the blend.</p>
+<h3 class="mt-4 font-semibold">Who picked the most winners?</h3>
+<table><thead><tr><th>Method</th><th>Correct on all covered games</th><th>Accuracy</th><th>Mean Brier ↓</th></tr></thead><tbody>
+{% for s in sr.scoreboard %}<tr><th>{{ s.name }}</th><td>{{ s.hits }}/{{ s.n }}</td><td>{{ '%.1f'|format(100*s.hits/s.n) }}%</td><td>{{ '%.4f'|format(s.error/s.n) }}</td></tr>{% endfor %}</tbody></table>
+{% set ranks=sr.weekly_ranks %}<h3 class="mt-4 font-semibold">Your weekly ranking table</h3>
+<p>Picking the higher-ranked team from the latest earlier dated export got <strong>{{ ranks.hits }}/{{ ranks.rows|length }}</strong> right overall and {{ ranks.split_hits }}/{{ ranks.splits }} on split games. The PowerRankings probability above comes from the daily goal-rate matchup model. A rank position alone gives a pick, without a win probability.</p>
+<details><summary>Which ranking did each game use?</summary><p>Same-date exports become eligible the following day because their filenames give no publication time. The latest available table carries forward when a week is missing.</p>
+<table><thead><tr><th>Game</th><th>Weekly export</th><th>Away rank</th><th>Home rank</th><th>Rank pick</th><th>Winner</th></tr></thead><tbody>{% for g in ranks.rows %}<tr><td>{{ g.day }} · {{ g.away }} @ {{ g.home }}</td><td>{{ g.date }} · {{ g.method }}</td><td>{{ g.ar }}</td><td>{{ g.hr }}</td><td>{{ g.pick }}</td><td>{{ g.winner }}</td></tr>{% endfor %}</tbody></table></details>
+<h3 class="mt-4 font-semibold">When the heavy blend changed the pick</h3>
+<table><thead><tr><th>Pregame condition (first applicable)</th><th>Helped</th><th>Hurt</th></tr></thead><tbody>
+{% for reason,g in sr.conditional.groups.items() %}<tr><th>{{ reason }}</th><td>{{ g.gained }}</td><td>{{ g.lost }}</td></tr>{% endfor %}</tbody></table>
+<h3 class="mt-4 font-semibold">Conditional rule test</h3>
+<p>The rule was designed on the first period and frozen for the later dates. Historical outside notes were unavailable. Both periods were part of the previously viewed season replay.</p>
+{% for p in sr.conditional.periods %}<h4 class="font-semibold mt-2">{{ p.label }}</h4><p>{{ p.count }} splits · used PowerRankings on {{ p.routed }} · changed {{ p.changed|length }} winners from the current blend.</p>
+{% if p.count %}<table><thead><tr><th>Method</th><th>Correct</th><th>Mean Brier ↓</th></tr></thead><tbody>{% for name,s in p.scores.items() %}<tr><th>{{ name }}</th><td>{{ s.hits }}/{{ p.count }}</td><td>{{ '%.4f'|format(s.error/p.count) }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+<details><summary>Changed picks</summary>{% for x in p.changed %}<p>{{ x.game.day }} · {{ x.game.away }} @ {{ x.game.home }} · {{ x.game.current.team }} → {{ x.team }} · {{ x.game.winner }} won</p>{% endfor %}</details>{% endfor %}
+{% for label,run in sr.conditional.receipts.items() %}<details><summary>{{ label }} · {{ run.game }} · Aityx receipt</summary><pre class="overflow-auto">{{ run|tojson(indent=2) }}</pre></details>{% endfor %}
+{% if sr.splits %}<h3 class="mt-4 font-semibold">Try an outside scouting note</h3>
+<form id="conditional-note" method="post" action="{{ url_for('matchups.conditional_note') }}">
+<label>Replay game <select name="game">{% for r in sr.splits %}<option value="{{ r.id }}" {{ 'selected' if r.day=='2026-11-17' and r.home=='PHI' }}>{{ r.day }} · {{ r.away }} @ {{ r.home }} · model favors {{ r.home if r.model_p >= 0.5 else r.away }}</option>{% endfor %}</select></label>
+<label>Hypothetical analyst note <textarea name="note" required maxlength="600" placeholder="I accept the late scratch as evidence against my model favorite."></textarea></label>
+{% if not local_operator %}<label>Operator token<input name="token" type="password" required autocomplete="off"></label>{% elif not has_key %}<label>One-run local Aityx key<input name="key" type="password" required autocomplete="off"></label>{% endif %}
+<p class="text-sm">One Aityx call sends your note and the three saved probabilities. Jev interprets the note; the decision can select either existing forecast. Scenarios are excluded from grading.</p>
+<button type="submit" class="bg-blue-800 text-white p-2 rounded">Test note with Jev and Aityx</button><p role="status"></p><details hidden><summary>Request and receipt</summary><pre class="overflow-auto"></pre></details></form>
+<script defer src="{{ url_for('static',filename='conditional-note.js') }}"></script>{% endif %}
+</section>

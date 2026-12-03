@@ -8,3 +8,17 @@ timeout = 600
 accesslog = '-'
 errorlog = '-'
 preload_app = False
+
+
+def post_worker_init(worker):
+    """Capture the nightly slate even when nobody visits the site."""
+    from matchup_forecasts import start_scheduler
+    from matchup_rank_trial import restore_opening_slate
+    restore_opening_slate()
+    worker.forecast_scheduler = start_scheduler()
+
+
+def worker_exit(server, worker):
+    scheduler = getattr(worker, "forecast_scheduler", None)
+    if scheduler:
+        scheduler.shutdown(wait=False)

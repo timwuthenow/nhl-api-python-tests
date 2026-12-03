@@ -1,0 +1,154 @@
+{
+  "game": "UTA at SEA (2026-10-22)",
+  "game_id": 2026020164,
+  "request": {
+    "state": {
+      "model": 0.5292702396228771,
+      "goalie": 0.5310214258951319,
+      "market": 0.3690596562184025,
+      "current_hits": 40,
+      "heavy_hits": 33,
+      "current_brier": 0.24786724013450306,
+      "heavy_brier": 0.2596640881987373
+    },
+    "decision": {
+      "name": "Season replay verification v1",
+      "inputs": {
+        "model": {
+          "type": "number",
+          "desc": "model"
+        },
+        "goalie": {
+          "type": "number",
+          "desc": "goalie"
+        },
+        "market": {
+          "type": "number",
+          "desc": "market"
+        },
+        "current_hits": {
+          "type": "number",
+          "desc": "current hits"
+        },
+        "heavy_hits": {
+          "type": "number",
+          "desc": "heavy hits"
+        },
+        "current_brier": {
+          "type": "number",
+          "desc": "current brier"
+        },
+        "heavy_brier": {
+          "type": "number",
+          "desc": "heavy brier"
+        }
+      },
+      "decisions": {
+        "current_home": {
+          "type": "number",
+          "expr": "(model + goalie + 2 * market) / 4"
+        },
+        "heavy_home": {
+          "type": "number",
+          "expr": "(75 * model + 15 * goalie + 10 * market) / 100"
+        },
+        "current_pick_home": {
+          "type": "number",
+          "expr": "if current_home >= 0.5 then 1 else 0"
+        },
+        "heavy_pick_home": {
+          "type": "number",
+          "expr": "if heavy_home >= 0.5 then 1 else 0"
+        },
+        "extra_winners": {
+          "type": "number",
+          "expr": "heavy_hits - current_hits"
+        },
+        "brier_improvement": {
+          "type": "number",
+          "expr": "current_brier - heavy_brier"
+        }
+      }
+    }
+  },
+  "response": {
+    "answers": {
+      "current_home": {
+        "type": "number",
+        "number": 0.4496027444887035,
+        "confidence": 1.0
+      },
+      "heavy_home": {
+        "type": "number",
+        "number": 0.5135118592232678,
+        "confidence": 1.0
+      },
+      "current_pick_home": {
+        "type": "number",
+        "number": 0,
+        "confidence": 1.0
+      },
+      "heavy_pick_home": {
+        "type": "number",
+        "number": 1,
+        "confidence": 1.0
+      },
+      "extra_winners": {
+        "type": "number",
+        "number": -7,
+        "confidence": 1.0
+      },
+      "brier_improvement": {
+        "type": "number",
+        "number": -0.01179684806423424,
+        "confidence": 1.0
+      }
+    },
+    "receipt": {
+      "read": {},
+      "provenance": {
+        "model": "state",
+        "goalie": "state",
+        "market": "state",
+        "current_hits": "state",
+        "heavy_hits": "state",
+        "current_brier": "state",
+        "heavy_brier": "state"
+      },
+      "decisions": {
+        "current_home": {
+          "value": 0.4496027444887035
+        },
+        "heavy_home": {
+          "value": 0.5135118592232678
+        },
+        "current_pick_home": {
+          "value": 0,
+          "branches": {
+            "if current_home >= 0.5 then 1 else 0": {
+              "else": 1
+            }
+          }
+        },
+        "heavy_pick_home": {
+          "value": 1,
+          "branches": {
+            "if heavy_home >= 0.5 then 1 else 0": {
+              "then": 1
+            }
+          }
+        },
+        "extra_winners": {
+          "value": -7
+        },
+        "brier_improvement": {
+          "value": -0.01179684806423424
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 392,
+      "output_tokens": 298
+    }
+  }
+}

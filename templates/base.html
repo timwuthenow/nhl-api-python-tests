@@ -9,7 +9,7 @@
     <meta http-equiv="refresh" content="1800" />
     <!-- Refresh every 30 minutes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://unpkg.com/alpinejs" defer></script>
+    {% if request.endpoint not in ('matchups.index','matchups.history') %}<script src="https://unpkg.com/alpinejs" defer></script>{% endif %}
   </head>
   <body class="bg-gray-100">
     <nav class="bg-blue-800 text-white shadow-lg">
@@ -21,6 +21,7 @@
       <a href="/" class="hover:text-gray-300 flex items-center">
         Power Rankings
       </a>
+      <a href="/matchups/reviews" class="hover:text-gray-300">Aityx reviews</a>
       <a href="/matchups" class="hover:text-gray-300">Matchups</a>
       <a href="/original-rankings" class="hover:text-gray-300 flex items-center">
         Original Rankings

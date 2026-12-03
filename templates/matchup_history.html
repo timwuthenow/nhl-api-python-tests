@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='forecast-history.css') }}">
+<main class="forecast-history max-w-6xl mx-auto">
+  <a class="text-blue-800 underline" href="{{ url_for('matchups.index') }}">← Nightly matchups</a>
+  <a class="text-blue-800 underline ml-4" href="{{ url_for('matchups.reviews') }}">Aityx reviews</a>
+  <h1 class="text-3xl font-bold mt-4">Forecast history</h1>
+  <p class="mt-2">Pregame projections alongside official regulation and final scores. All scores list the away team first.</p>
+  <nav class="history-links" aria-label="Forecast reports">{% if season_replay %}<a href="{{ url_for('matchups.ranking_workshop') }}">Try v8 weights</a><a href="#frozen-trial">Frozen vs. challenger</a><a href="#rank-cadence">Weekly vs. daily v7</a><a href="#weekly-rank-rule">Weekly rank results</a><a href="#conditional-routing">Which model leads?</a><a href="#season-replay">Season replay</a>{% endif %}<a href="#split-picks">Split picks</a><a href="#v4-totals">Goal totals</a></nav>
+  <form action="{{ url_for('matchups.index') }}" class="flex items-center gap-3 mt-4"><label>Review a previous slate <input class="border p-1" type="date" name="date" required></label><button class="text-blue-800 underline">View results</button></form>
+  <form class="flex flex-wrap items-end gap-4 bg-white rounded-lg p-4 my-5" method="get">
+    <label>Team <select class="border rounded p-2" name="team"><option value="">All teams</option>{% for code in teams %}<option {{ 'selected' if code == team }}>{{ code }}</option>{% endfor %}</select></label>
+    <label>Season <select class="border rounded p-2" name="season"><option value="">All seasons</option>{% for value in report.seasons %}<option {{ 'selected' if value == season }}>{{ value }}</option>{% endfor %}</select></label>
+    <button class="bg-blue-800 text-white rounded px-4 py-2">Filter</button>
+  </form>
+  <p class="mb-4"><strong>{{ report.games|length }}</strong> saved forecasts · <strong>{{ report.graded }}</strong> graded{% if report.mae is not none %} · Average absolute error <strong>{{ '%.2f'|format(report.mae) }} goals per team</strong>{% endif %}</p>
+  <section class="bg-white rounded-lg p-4 mb-5" id="split-picks">
+    <h2 class="text-xl font-bold">Split winner picks</h2>
+    <p>Games where the three saved pregame favorites split 2–1. An exact 50/50 or a missing pick leaves a game out. The final winner includes overtime and shootouts.</p>
+    {% for group in report.split_picks.seasons %}
+    <h3 class="font-semibold mt-3">{{ group.season[:4] }}–{{ group.season[4:] }} · {{ group.model }}</h3>
+    <p>{{ group.count }} split · {{ group.graded }} graded · {{ group.count-group.graded }} awaiting final</p>
+    {% if group.graded %}<table><thead><tr><th>Source</th><th>Correct picks</th><th>Accuracy</th><th>Mean Brier (lower is better)</th></tr></thead><tbody>
+    {% for s in group.sources %}<tr><th>{{ s.name }}</th><td>{{ s.hits }}/{{ group.graded }}</td><td>{{ '%.1f'|format(100*s.hits/group.graded) }}%</td><td>{{ '%.4f'|format(s.squared_error/group.graded) }}</td></tr>{% endfor %}
+    </tbody></table>{% endif %}
+    <h4 class="font-semibold mt-3">Four-way comparison · {{ group.tie_n }} matched finals</h4>
+    {% if group.tie_n %}<table><thead><tr><th>Source</th><th>Correct picks</th><th>Accuracy</th><th>Mean Brier</th><th>Extra wins by tie-break</th></tr></thead><tbody>
+    {% for s in group.paired %}<tr><th>{{ s.name }}</th><td>{{ s.hits }}/{{ group.tie_n }}</td><td>{{ '%.1f'|format(100*s.hits/group.tie_n) }}%</td><td>{{ '%.4f'|format(s.squared_error/group.tie_n) }}</td><td>{{ '%+d'|format(group.tie_hits-s.hits) }}</td></tr>{% endfor %}
+    <tr><th>Aityx tie-break v1</th><td>{{ group.tie_hits }}/{{ group.tie_n }}</td><td>{{ '%.1f'|format(100*group.tie_hits/group.tie_n) }}%</td><td>{{ '%.4f'|format(group.tie_error/group.tie_n) }}</td><td>—</td></tr>
+    </tbody></table>{% else %}<p>Waiting for a final with all four pregame picks.</p>{% endif %}
+    <h4 class="font-semibold mt-3">Current vs. PowerRankings-heavy · {{ group.both_n }} matched finals</h4>
+    <p>Weights in order: PowerRankings, goalie-aware, moneyline. Both versions require the same 2–1 split. The challenger is computed locally before puck drop.</p>
+    {% if group.both_n %}<table><thead><tr><th>Version</th><th>Correct</th><th>Mean Brier</th></tr></thead><tbody>
+    {% for label,hits,error in [('Current · 25/25/50',group.current_hits,group.current_error),('PowerRankings-heavy · 75/15/10',group.heavy_hits,group.heavy_error)] %}<tr><th>{{ label }}</th><td>{{ hits }}/{{ group.both_n }}</td><td>{{ '%.4f'|format(error/group.both_n) }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    {% endfor %}
+    {% if report.split_picks.rows %}<div class="overflow-x-auto"><table><thead><tr><th>Game</th>{% for name in report.split_picks.sources %}<th>{{ name }}</th>{% endfor %}<th>Aityx tie-break v1</th><th>PowerRankings-heavy</th><th>Final winner</th></tr></thead><tbody>
+    {% for split in report.split_picks.rows %}{% set g=split.game %}<tr id="split-game-{{ g.game_id }}"><td><a class="underline" href="{{ url_for('matchups.index',date=g.day,game=g.game_id,_anchor='game-detail') }}">{{ g.away }} @ {{ g.home }}</a><br>{{ g.day }}</td>
+    {% for pick in split.picks %}<td>{{ pick.team }} · {{ '%.1f'|format(100*pick.confidence) }}%{% if pick.correct is not none %}<br>{{ 'Hit' if pick.correct else 'Miss' }}{% endif %}</td>{% endfor %}
+    <td>{% if g.tiebreak %}{{ split.tie_team }} · {{ '%.2f'|format(100*split.tie_confidence) }}%
+    {% if g.graded %} · {{ 'Hit' if split.tie_correct else 'Miss' }}{% endif %}
+    <details><summary>Why this pick? View receipt</summary><p>25% PowerRankings, 25% goalie-aware and 50% market. A blended home probability of 50% or higher selects the home team.</p>
+    <pre class="overflow-auto">{{ g.tiebreak.body|tojson(indent=2) }}</pre><pre class="overflow-auto">{{ g.tiebreak.receipt|tojson(indent=2) }}</pre></details>
+    {% else %}No pregame tie-break{% endif %}</td>
+    <td>{% if split.heavy_team %}{{ split.heavy_team }} · {{ '%.2f'|format(100*split.heavy_confidence) }}%{% if g.graded %} · {{ 'Hit' if split.heavy_correct else 'Miss' }}{% endif %}{% else %}No pregame challenger{% endif %}</td>
+    <td>{{ split.winner or 'Awaiting final' }}{% if split.winner %}<br>{{ g.away }} {{ g.away_final }} – {{ g.home }} {{ g.home_final }}{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p>No split picks for this selection.</p>{% endif %}
+  </section>
+  {% if season_replay %}{% set sr=season_replay %}
+  {% include "rank_trial.html" %}
+  {% include "rank_cadence.html" %}
+  {% include "weekly_rank_rule.html" %}
+  {% include "conditional_routing.html" %}
+  <section id="season-replay" class="bg-white rounded-lg p-4 mb-5">
+    <h2 class="text-xl font-bold">Season replay after Game 10 · through {{ sr.through }}</h2>
+    <p>Both teams had at least ten completed games before that date. PowerRankings uses results through the previous night. Actual starting goalies and archived two-way prices are retrospective inputs.</p>
+    <p>{{ sr.covered }} of {{ sr.games }} eligible games reconstructed{% if sr.missing %} (missing inputs: {{ sr.missing|join(", ") }}){% endif %} · {{ sr.splits|length }} splits · {{ sr.flips|length }} changed picks. The heavier blend gained {{ sr.gained }} and lost {{ sr.lost }}.</p>
+    <table><thead><tr><th>Method</th><th>Correct on splits</th><th>Mean Brier on splits</th><th>Correct on all covered games</th></tr></thead><tbody>
+    {% for s in sr.scores %}<tr><th>{{ s.source }}</th><td>{{ s.hits }}/{{ sr.splits|length }}</td><td>{{ '%.4f'|format(s.brier) if s.brier is not none else '—' }}</td><td>{{ s.slate_hits }}/{{ sr.covered }}</td></tr>{% endfor %}
+    </tbody></table>
+    <p class="text-sm">Outside the November 26–December 2 replay: {% for s in sr.earlier.scores %}{{ s.source }} {{ s.hits }}/{{ sr.earlier.splits|length }}{{ ' · ' if not loop.last }}{% endfor %}. Both blends use PowerRankings on games without a split.</p>
+    <details open><summary>Every game the heavier weighting flipped</summary>
+    <table><thead><tr><th>Game</th><th>PowerRankings</th><th>Current 25/25/50</th><th>Heavy 75/15/10</th><th>Final winner</th></tr></thead><tbody>
+    {% for r in sr.flips %}<tr><td>{{ r.day }} · <a class="underline" href="{{ r.boxscore }}">{{ r.away }} @ {{ r.home }}</a> · <a class="underline" href="{{ r.odds_source }}">Lines</a></td><td>{{ r.home if r.model_p >= 0.5 else r.away }}</td>{% for p in [r.current,r.heavy] %}<td>{{ p.team }} {{ '%.2f'|format(100*p.confidence) }}% · {{ 'hit' if p.correct else 'miss' }}</td>{% endfor %}<td>{{ r.winner }}</td></tr>{% endfor %}
+    </tbody></table></details>
+    {% if sr.verification %}<details><summary>Aityx verification · {{ sr.verification.game }}</summary><p>Aityx executed both blends on this example and compared season hit counts and mean Brier scores supplied by the replay. Positive extra winners or Brier improvement favor the heavier blend.</p><pre class="overflow-auto">{{ sr.verification|tojson(indent=2) }}</pre></details>{% endif %}
+  </section>{% endif %}
+  {% if week %}<section id="week-replay" class="bg-white rounded-lg p-4 mb-5">
+  <h2 class="text-xl font-bold">Tie-break replay · Nov 26–Dec 2, 2026</h2>
+  <p>{{ week.covered }} of {{ week.games }} finals reconstructed · {{ week.splits|length }} split games. Retrospective using actual starters, earlier game logs and archived two-way moneylines. The 75/15/10 weighting was chosen after the Tampa Bay result.</p>
+  {% if week.splits %}<table><thead><tr><th>Method</th><th>Correct on splits</th><th>Mean Brier on splits</th><th>Correct across slate¹</th></tr></thead><tbody>{% for s in week.scores %}<tr><th>{{ s.source }}</th><td>{{ s.hits }}/{{ week.splits|length }}</td><td>{{ '%.4f'|format(s.brier) }}</td><td>{{ s.slate_hits }}/{{ week.covered }}</td></tr>{% endfor %}</tbody></table><p class="text-sm">¹ Uses PowerRankings whenever the tie-break does not trigger.</p>
+  <details><summary>See each split game</summary><table><thead><tr><th>Date / game</th><th>PowerRankings</th><th>Current</th><th>PowerRankings-heavy</th><th>Final winner</th></tr></thead><tbody>
+  {% for r in week.splits %}<tr><td>{{ r.day }} · <a class="underline" href="{{ r.boxscore }}">{{ r.away }} @ {{ r.home }}</a> · <a class="underline" href="{{ r.odds_source }}">Lines</a></td><td>{{ r.home if r.model_p >= 0.5 else r.away }}</td>{% for p in [r.current,r.heavy] %}<td>{{ p.team }} {{ '%.2f'|format(100*p.confidence) }}% · {{ 'hit' if p.correct else 'miss' }}</td>{% endfor %}<td>{{ r.winner }}</td></tr>{% endfor %}
+  </tbody></table></details>{% endif %}</section>{% endif %}
+  <section class="bg-white rounded-lg p-4 mb-5" id="v4-totals">
+    <h2 class="text-xl font-bold">v4 · Seven or more regulation goals</h2>
+    <p>Flag when the saved teams’ projected goals sum to at least 6.5. Grade against the official score after 60 minutes.</p>
+    <p>{{ totals.correct }} correct across {{ totals.graded }} graded games · {{ totals.hits }} of {{ totals.flagged }} graded flags reached seven.</p>
+    {% if totals.rows %}<div class="overflow-x-auto"><table><thead><tr><th>Date</th><th>Game</th><th>Projected total</th><th>Pregame decision</th><th>Regulation goals</th><th>Outcome</th></tr></thead>
+    <tbody>{% for r in totals.rows %}<tr><td>{{ r.game.day }}</td><td><a class="underline" href="{{ url_for('matchups.index',date=r.game.day,game=r.game.game_id,policy=4,_anchor='game-detail') }}">{{ r.game.away }} @ {{ r.game.home }}</a></td>
+    <td>{{ '%.2f'|format(r.total) }}</td><td>{{ r.status if r.flag is none else ('Flagged' if r.flag else 'No flag') }}</td>
+    <td>{{ r.actual if r.actual is not none else '—' }}</td><td>{{ ('Reached seven' if r.actual >= 7 else 'Below seven') if r.actual is not none else 'Awaiting final' }}{% if r.correct is not none %} · {{ 'Hit' if r.correct else 'Miss' }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p>No v4 captures for this selection.</p>{% endif %}
+  </section>
+  <section class="bg-white rounded-lg p-4 mb-5" id="goalie-comparison">
+    <h2 class="text-xl font-bold">Baseline vs. goalie-aware</h2>
+    <p class="text-sm my-2">Both forecasts are graded on the same completed games, including policy skips. Goal error is measured per team against regulation scores. Picks and Brier score use the final winner.</p>
+    {% for s in report.goalie_summary %}
+    <h3 class="font-semibold mt-3">{{ s.season[:4] }}–{{ s.season[4:] }}</h3><p>{{ s.saved }} paired projections of {{ s.total }} baseline forecasts · {{ s.changed }} score changes · {{ s.n }} graded</p>
+    {% if s.n %}<table class="my-2"><thead><tr><th>Model</th><th>Goal error</th><th>Correct picks</th><th>Brier</th></tr></thead><tbody>
+    {% for label,m in [('Baseline',s.baseline),('Goalie-aware',s.candidate)] %}<tr><td class="p-2">{{ label }}</td><td class="p-2">{{ '%.3f'|format(m.mae) }}</td><td class="p-2">{{ m.hits }}/{{ s.n }}</td><td class="p-2">{{ '%.4f'|format(m.brier) }}</td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="text-sm text-gray-600">Waiting for final scores to grade the pair.</p>{% endif %}
+    {% endfor %}
+    {% include 'goalie_comparison.html' %}
+    <details class="mt-3"><summary>How the adjustment works</summary><p>Using earlier NHL games for the current team, we smooth the starter’s save percentage with 300 shots at the team’s save percentage. We multiply the difference from the team by its shots faced per 60 goalie minutes. Aityx requires a confirmed starter and at least 150 prior shots, and caps each adjustment at half a goal. These are experimental settings.</p></details>
+  </section>
+  {% if report.summaries %}
+  <section class="bg-white rounded-lg p-4 mb-5">
+    <h2 class="text-xl font-bold">Model vs. market</h2>
+    <p class="text-sm mt-1 mb-3">Both are graded on the same final games with saved pregame prices. Lower Brier scores mean smaller probability errors. A 50/50 pick goes to the home team.</p>
+    <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+      <thead><tr>{% for heading in ['Period','Graded / forecasts','Model correct','Market correct','Model Brier','Market Brier'] %}<th class="p-2">{{ heading }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for s in report.summaries %}<tr class="border-t"><th class="p-2">{{ s.kind }} {{ s.label }}<br><small>{{ s.model }}</small></th><td>{{ s.n }} / {{ s.total }}</td>
+      {% if s.n %}{% for hits in [s.model_hits,s.market_hits] %}<td>{{ hits }}/{{ s.n }} ({{ '%.0f'|format(100*hits/s.n) }}%)</td>{% endfor %}<td>{{ '%.4f'|format(s.model_brier) }}</td><td>{{ '%.4f'|format(s.market_brier) }}</td>
+      {% else %}<td colspan="4">Awaiting paired final results</td>{% endif %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+  {% if report.games %}
+  <div class="bg-white overflow-x-auto rounded-lg"><table class="w-full text-left text-sm">
+    <thead><tr>{% for label in ['Game date (ET)', 'Matchup', 'Projected score (60 min)', 'Model pick', 'Market pick', 'Moneylines (away / home)', 'Regulation', 'Final', 'Model'] %}<th class="p-3">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in report.games %}<tr class="border-t">
+      <td class="p-3">{{ row.day }}</td><td class="p-3 font-semibold">{{ row.away }} @ {{ row.home }}</td>
+      <td class="p-3">{{ '%.2f'|format(row.away_mean) }} – {{ '%.2f'|format(row.home_mean) }}</td>
+      <td class="p-3">{{ row.home if row.model_p >= 0.5 else row.away }} {{ '%.1f'|format(100 * [row.model_p,1-row.model_p]|max) }}%{% if row.graded %}<br>{{ 'Hit' if (row.model_p >= 0.5) == (row.home_final > row.away_final) else 'Miss' }} · Brier {{ '%.3f'|format((row.model_p-(row.home_final > row.away_final)|int)**2) }}{% endif %}</td>
+      {% if row.market_p is not none %}
+      <td class="p-3">{{ row.home if row.market_p >= 0.5 else row.away }} {{ '%.1f'|format(100 * [row.market_p,1-row.market_p]|max) }}%<br><small>Home probability gap (model − market) {{ '%+.1f'|format(100*(row.model_p-row.market_p)) }} pts</small>{% if row.graded %}<br>{{ 'Hit' if (row.market_p >= 0.5) == (row.home_final > row.away_final) else 'Miss' }} · Brier {{ '%.3f'|format((row.market_p-(row.home_final > row.away_final)|int)**2) }}{% endif %}{% if row.review %}<br><strong>Aityx: {{ row.review[0] }}</strong><br><small>{{ row.review[1] }} · {{ row.review[2][:16] }} UTC</small>{% endif %}</td>
+      <td class="p-3">{{ '%+d'|format(row.away_ml) }} / {{ '%+d'|format(row.home_ml) }}<br><small>{{ row.book }} · {{ row.observed[:16]|replace('T',' ') }} UTC</small></td>
+      {% else %}<td colspan="2" class="p-3">No pregame quote captured</td>{% endif %}
+      {% if row.graded %}<td class="p-3">{{ row.away_reg }} – {{ row.home_reg }}</td><td class="p-3">{{ row.away_final }} – {{ row.home_final }}</td>
+      {% else %}<td class="p-3" colspan="2">{{ 'Fixture changed' if row.superseded else 'Awaiting result' }}</td>{% endif %}
+      <td class="p-3">{{ row.model }}<br><small>Saved {{ row.recorded[:16]|replace('T',' ') }} UTC</small></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>No saved forecasts for this selection.</p>{% endif %}
+</main>
+{% endblock %}

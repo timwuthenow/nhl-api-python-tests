@@ -1,0 +1,151 @@
+{
+  "team": "UTA",
+  "day": "2026-12-02",
+  "profile": "Use xG for shot quality",
+  "request": {
+    "state": {
+      "season_record": 56.8966,
+      "recent_record": 60.0,
+      "goal_margin": 50.0,
+      "shot_share": 56.88836104513064,
+      "special_teams": 54.05405405405406,
+      "expected_goal_share": 61.71891840107297
+    },
+    "decision": {
+      "name": "Daily team performance score 27-18-25-0-10-20",
+      "inputs": {
+        "season_record": {
+          "type": "number",
+          "desc": "season record"
+        },
+        "recent_record": {
+          "type": "number",
+          "desc": "recent record"
+        },
+        "goal_margin": {
+          "type": "number",
+          "desc": "goal margin"
+        },
+        "shot_share": {
+          "type": "number",
+          "desc": "shot share"
+        },
+        "special_teams": {
+          "type": "number",
+          "desc": "special teams"
+        },
+        "expected_goal_share": {
+          "type": "number",
+          "desc": "expected goal share"
+        }
+      },
+      "decisions": {
+        "season_record_points": {
+          "type": "number",
+          "expr": "season_record * 27 / 100"
+        },
+        "recent_record_points": {
+          "type": "number",
+          "expr": "recent_record * 18 / 100"
+        },
+        "goal_margin_points": {
+          "type": "number",
+          "expr": "goal_margin * 25 / 100"
+        },
+        "shot_share_points": {
+          "type": "number",
+          "expr": "shot_share * 0 / 100"
+        },
+        "special_teams_points": {
+          "type": "number",
+          "expr": "special_teams * 10 / 100"
+        },
+        "expected_goal_share_points": {
+          "type": "number",
+          "expr": "expected_goal_share * 20 / 100"
+        },
+        "team_score": {
+          "type": "number",
+          "expr": "season_record_points + recent_record_points + goal_margin_points + shot_share_points + special_teams_points + expected_goal_share_points"
+        }
+      }
+    }
+  },
+  "response": {
+    "answers": {
+      "season_record_points": {
+        "type": "number",
+        "number": 15.362082,
+        "confidence": 1.0
+      },
+      "recent_record_points": {
+        "type": "number",
+        "number": 10.8,
+        "confidence": 1.0
+      },
+      "goal_margin_points": {
+        "type": "number",
+        "number": 12.5,
+        "confidence": 1.0
+      },
+      "shot_share_points": {
+        "type": "number",
+        "number": 0,
+        "confidence": 1.0
+      },
+      "special_teams_points": {
+        "type": "number",
+        "number": 5.405405405405406,
+        "confidence": 1.0
+      },
+      "expected_goal_share_points": {
+        "type": "number",
+        "number": 12.343783680214594,
+        "confidence": 1.0
+      },
+      "team_score": {
+        "type": "number",
+        "number": 56.41127108562,
+        "confidence": 1.0
+      }
+    },
+    "receipt": {
+      "read": {},
+      "provenance": {
+        "season_record": "state",
+        "recent_record": "state",
+        "goal_margin": "state",
+        "shot_share": "state",
+        "special_teams": "state",
+        "expected_goal_share": "state"
+      },
+      "decisions": {
+        "season_record_points": {
+          "value": 15.362082
+        },
+        "recent_record_points": {
+          "value": 10.8
+        },
+        "goal_margin_points": {
+          "value": 12.5
+        },
+        "shot_share_points": {
+          "value": 0
+        },
+        "special_teams_points": {
+          "value": 5.405405405405406
+        },
+        "expected_goal_share_points": {
+          "value": 12.343783680214594
+        },
+        "team_score": {
+          "value": 56.41127108562
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 398,
+      "output_tokens": 283
+    }
+  }
+}

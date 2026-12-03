@@ -1431,6 +1431,12 @@ def create_app():
 app = create_app()
 logger.info("Flask app created and configured")
 
+# The local Flask reloader runs requests in its child. Gunicorn starts its own
+# scheduler from the worker hook.
+if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or __name__ == "__main__":
+    from matchup_forecasts import start_scheduler
+    forecast_scheduler = start_scheduler()
+
 if __name__ == "__main__":
     try:
         # Create the Flask application

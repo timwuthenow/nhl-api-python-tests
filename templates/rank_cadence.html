@@ -1,0 +1,24 @@
+{% set cadence = sr.rank_rule.cadence %}
+{% set total = cadence.periods[0] %}
+<section id="rank-cadence" class="rank-report">
+  <header class="rank-hero"><div><h2>Weekly vs. daily PowerRankings</h2>
+    <p>Same v7 formula, moneyline and Aityx rule. The weekly table updates Monday morning. The daily table includes games through the previous night.</p></div>
+    <div class="hero-score"><strong>{{ '%+d'|format(total.daily-total.weekly) }}</strong><span>net correct picks with daily rankings</span><small>{{ total.games }} games after Game 10</small></div>
+  </header>
+  <div class="rank-body">
+    <h3>Who picked the winner?</h3>
+    <div class="rank-scroll"><table><thead><tr><th>Period</th><th>Games</th><th>Moneyline</th><th>Weekly v7 rule</th><th>Daily v7 rule</th><th>Daily gained</th><th>Daily lost</th></tr></thead>
+    <tbody>{% for p in cadence.periods %}<tr><th>{{ p.name }}</th><td>{{ p.games }}</td><td>{{ p.market }}</td><td>{{ p.weekly }}</td><td><strong>{{ p.daily }}</strong></td><td><span class="result-tag gain">{{ p.gains }}</span></td><td><span class="result-tag loss">{{ p.losses }}</span></td></tr>{% endfor %}</tbody></table></div>
+    <p class="rank-note">Counts are correct picks against the final winner, including overtime and shootouts. Both teams had played at least ten games by game day. These are retrospective v7 rankings, including the weeks originally published under v6.</p>
+    <details class="rank-panel"><summary>How the team score becomes a pick</summary><p>Season points percentage contributes 27%, last-ten points percentage 18%, capped last-ten goal margin 25%, last-ten five-on-five shot share 20%, and season net special teams 10%. The components are scaled before weighting. All 32 teams are ranked by their score rounded to one decimal, with alphabetical order breaking ties in this replay.</p><p>Follow the moneyline favorite unless the rankings favor the other side by at least five places and the market favorite has less than a 55% win chance after removing the bookmaker margin. A rank score measures team performance. The decision uses the distance between rank positions.</p><p>Source: NHL final scores, per-game power-play and penalty-kill reports, and validated play-by-play. Six of 447 shot logs failed validation. V7 shrinks the shot-share component toward neutral in proportion to the missing coverage.</p></details>
+    <h3>Picks that changed · {{ cadence.changes|length }}</h3>
+    <div class="rank-scroll"><table><thead><tr><th>Game and final</th><th>Market favorite</th><th>Weekly rule</th><th>Daily rule</th><th>Effect</th></tr></thead>
+    <tbody>{% for g in cadence.changes %}<tr><th><small>{{ g.day }}</small><br><a href="{{ g.box }}">{{ g.away }} {{ g.away_final }} · {{ g.home }} {{ g.home_final }}</a> {{ g.ending }}</th>
+    <td>{{ g.market }} · {{ '%.1f'|format(g.market_pct) }}%</td>
+    {% for kind in ['weekly','daily'] %}<td><strong>{{ g[kind] }}</strong><br><small>{{ g.away }} #{{ g[kind ~ '_ranks'][0] }} ({{ g[kind ~ '_scores'][0] }})<br>{{ g.home }} #{{ g[kind ~ '_ranks'][1] }} ({{ g[kind ~ '_scores'][1] }})</small></td>{% endfor %}
+    <td><span class="result-tag {{ 'gain' if g.daily==g.winner else 'loss' }}">{{ 'Gained' if g.daily==g.winner else 'Lost' }}</span><br>{{ g.winner }} won</td></tr>{% else %}<tr><td colspan="5">The two rules made identical picks for this selection.</td></tr>{% endfor %}</tbody></table></div>
+    {% if cadence.receipt %}<details class="rank-panel"><summary>{{ cadence.receipt.away }} at {{ cadence.receipt.home }} · two live Aityx receipts</summary>
+    <p>Each call used the same decision and archived market price. Only the rank inputs changed. The remaining games were evaluated locally using the same rule.</p>
+    {% for label, run in cadence.receipt.runs.items() %}<details><summary>{{ label|title }} v7 · request and response</summary><pre>{{ run|tojson(indent=2) }}</pre></details>{% endfor %}</details>{% endif %}
+  </div>
+</section>

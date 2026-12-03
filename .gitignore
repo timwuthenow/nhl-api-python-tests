@@ -8,3 +8,10 @@ venv/
 .idea/
 *.log
 nhl_penalties_2025.json
+
+output/matchup_forecasts.sqlite3*
+.env.*
+!.env.example
+*.sqlite3*
+*.db
+output/observed-games/

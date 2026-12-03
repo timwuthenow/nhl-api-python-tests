@@ -114,6 +114,14 @@ def poisson(rate):
     return [x / mass for x in values]
 
 
+def win_probabilities(home_rate, away_rate):
+    hp, ap = poisson(home_rate), poisson(away_rate)
+    tie = sum(x*y for x,y in zip(hp, ap))
+    home_reg = sum(x * sum(ap[:i]) for i,x in enumerate(hp))
+    home_win = home_reg + tie / 2
+    return home_win, home_reg, tie
+
+
 def predict(games, home, away, cutoff, neutral=False):
     if home not in TEAMS or away not in TEAMS or home == away:
         raise ValueError('Choose two different NHL teams.')
@@ -131,10 +139,7 @@ def predict(games, home, away, cutoff, neutral=False):
     h, a = inputs
     home_rate = h['attack'] * a['defense'] / baseline * (1 if neutral else 1.05) * (.96 if h['b2b'] else 1)
     away_rate = a['attack'] * h['defense'] / baseline * (1 if neutral else .95) * (.96 if a['b2b'] else 1)
-    hp, ap = poisson(home_rate), poisson(away_rate)
-    tie = sum(x*y for x,y in zip(hp, ap))
-    home_reg = sum(x * sum(ap[:i]) for i,x in enumerate(hp))
-    home_win = home_reg + tie / 2
+    home_win, home_reg, tie = win_probabilities(home_rate, away_rate)
     return dict(home=home, away=away, home_rate=home_rate, away_rate=away_rate,
                 home_win=home_win, away_win=1-home_win, tie=tie, home_reg=home_reg,
                 away_reg=1-home_reg-tie, home_line=moneyline(home_win), away_line=moneyline(1-home_win),
@@ -152,6 +157,10 @@ def backtest(games, cutoff):
             continue
         outcome=int(game['homeTeam']['score'] > game['awayTeam']['score'])
         predictions.append((result['home_win'], outcome))
+    return summarize_predictions(predictions)
+
+
+def summarize_predictions(predictions):
     if not predictions:
         return None
     n=len(predictions)

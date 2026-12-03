@@ -1,0 +1,35 @@
+{% macro delta(n) %}<span class="result-tag {{ 'gain' if n>0 else 'loss' if n<0 else 'even' }}">{{ '%+d'|format(n) if n else 'Even' }}</span>{% endmacro %}
+{% set rule=sr.rank_rule %}{% set total=rule.periods[-1] %}
+<section class="rank-report" id="weekly-rank-rule">
+  <header class="rank-hero">
+    <div><h2>Weekly rankings vs. the market</h2>
+    <p>Use your higher-ranked team when the teams are at least five places apart and the market favorite is below 55%. Otherwise follow the moneyline.</p></div>
+    <div class="hero-score"><strong>{{ '%+d'|format(total.rule-total.market) }}</strong><span>net winners vs. market</span><small>{{ total.n }} replayed games</small></div>
+  </header>
+  <div class="rank-body">
+    <h3>Where your rankings made a difference</h3>
+    <div class="rank-cards">
+      <div class="rank-card"><span>Rule accuracy</span><b>{{ '%.1f'|format(100*total.rule/total.n) if total.n else '—' }}{{ '%' if total.n }}</b><small>{{ total.rule }} correct of {{ total.n }}</small></div>
+      <div class="rank-card positive"><span>Winners gained</span><b>+{{ total.gains }}</b><small>Your rank pick beat the market</small></div>
+      <div class="rank-card negative"><span>Winners lost</span><b>−{{ total.flips-total.gains }}</b><small>The market favorite won</small></div>
+    </div>
+    <h3>Did the improvement hold up?</h3>
+    <div class="rank-scroll"><table class="periods"><caption class="sr-only">Correct winner picks by period</caption><thead><tr><th>Period</th><th>Games</th><th>Ranks alone</th><th>Market alone</th><th>Aityx rule</th><th>Rule vs. market</th></tr></thead><tbody>
+    {% for p in rule.periods %}<tr><th>{{ p.label }}</th><td>{{ p.n }}</td><td>{{ p.ranks }}</td><td>{{ p.market }}</td><td><strong>{{ p.rule }}</strong></td><td>{{ delta(p.rule-p.market) }}</td></tr>{% endfor %}</tbody></table></div>
+    <p class="rank-note">Counts are correct winner picks. Both teams had played ten games. Rankings use the most recent export dated before each game. The later period starts November 13 and was also part of earlier season analyses.</p>
+    <div class="rank-toolbar"><h3>Changed picks</h3><label>Show <select id="rank-outcome"><option value="all">All changes ({{ total.flips }})</option><option value="gain">Gained winners ({{ total.gains }})</option><option value="loss">Lost winners ({{ total.flips-total.gains }})</option></select></label></div>
+    <div class="rank-games">{% for g in rule.flips|reverse %}<article class="rank-game" data-outcome="{{ 'gain' if g.correct else 'loss' }}">
+      <div class="fixture"><small>{{ g.day }} · Final{{ ' / ' ~ g.ending if g.ending in ['OT','SO'] }}</small><a href="{{ g.box }}" aria-label="NHL box score for {{ g.away }} at {{ g.home }}">{{ g.away }} <b>{{ g.away_final if g.away_final is not none else '—' }}</b> <span>at</span> {{ g.home }} <b>{{ g.home_final if g.home_final is not none else '—' }}</b></a></div>
+      <div><small>Your rule pick</small><strong>{{ g.decision }}</strong><small>#{{ [g.ar,g.hr]|min }} vs. #{{ [g.ar,g.hr]|max }} · {{ g.date[5:] }} export</small></div>
+      <div><small>Market pick</small><a href="{{ g.odds }}">{{ g.market }} · {{ '%.1f'|format(g.market_pct) }}%</a></div>
+      <div><span class="result-tag {{ 'gain' if g.correct else 'loss' }}">{{ '✓ Gained' if g.correct else '− Lost' }}</span><small>{{ g.winner }} won</small></div>
+    </article>{% else %}<p>No changed picks for this selection.</p>{% endfor %}</div>
+    <p id="rank-empty" hidden>No games with this outcome.</p>
+    {% if rule.demo %}{% set d=rule.demo %}
+    <details class="rank-panel"><summary>Pregame picks · {{ d.day }} <small>{{ d.games|length }} games</small></summary>
+      <p>Ranking export {{ d.export }} · saved {{ d.captured[:19] }} UTC.</p>
+      <div class="rank-scroll"><table><thead><tr><th>Game</th><th>Market</th><th>Rule pick</th><th>Result</th></tr></thead><tbody>{% for g in d.games %}<tr><th>{{ g.away }} at {{ g.home }}</th><td>{{ g.market }}</td><td>{{ g.decision }}{{ ' · flipped' if g.flip }}</td><td>{% if g.winner %}{{ g.away_final }}–{{ g.home_final }} · {{ g.winner }} won · {{ 'Hit' if g.winner==g.decision else 'Miss' }}{% else %}{{ g.status }}{% endif %}</td></tr>{% endfor %}</tbody></table></div></details>
+    {% for r in d.receipts %}<details class="rank-panel"><summary>{{ r.label }} · {{ r.game }} <small>Aityx receipt</small></summary><pre>{{ r|tojson(indent=2) }}</pre></details>{% endfor %}{% endif %}
+  </div>
+</section>
+<script src="{{ url_for('static',filename='rank-results.js') }}" defer></script>

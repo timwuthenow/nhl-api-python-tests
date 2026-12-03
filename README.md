@@ -336,3 +336,61 @@ Deploy with `gunicorn --config gunicorn.conf.py app:app` (the Dockerfile, Procfi
 Startup performs no NHL connectivity probe or synchronous rankings generation. Missing/outdated elite rankings initialize in one background job; `/health` responds while it runs and includes the job state. The elite page shows a loading/retry screen until current-model rankings are available. Manual refresh returns HTTP 202; clients poll `/api/rankings-refresh-status` for `running`, `complete` or `failed`. Existing valid rankings stay visible during manual refresh. External scripts that previously expected the completed rankings in the POST response must poll for completion instead.
 
 For the Railway worker-timeout loop, deploy these changes and remove any dashboard Start Command override or set it to the shared command above. A dashboard override or old deployed revision can bypass repository settings. Verify `/health` returns 200 during a cold start and that the background job eventually completes. Local changes do not update the deployed Railway service until pushed/deployed. Persistent storage is optional for boot safety but avoids rebuilding rankings after ephemeral storage is replaced; configure storage separately if needed.
+
+### Nightly matchup forecasts
+
+Open `/matchups` for today's official NHL regular-season slate in Eastern time. Select a date to review results or a game to inspect its probabilities and inputs. The production Gunicorn worker checks the schedule on startup and every 15 minutes. Visiting the page also checks today's slate. A fresh schedule can record each game's first forecast before its scheduled start. Rescheduled fixtures get a new forecast identity. Final scores from the NHL settle the recorded picks on the next schedule refresh.
+
+Forecasts default to `output/matchup_forecasts.sqlite3`. Set `MATCHUP_FORECAST_DB` to a file on a persistent Railway volume to keep the season record across deployments. Historical estimates for games missed before startup or during downtime are displayed separately and excluded from recorded accuracy, Brier score and log loss.
+
+The slate and game detail show each team's projected regulation goals. Forecast History reads saved predictions and settled scores without contacting the NHL. It grades goal error against the regulation score, removing the deciding overtime or shootout goal. The history includes only genuine pregame records.
+
+For PostgreSQL on Railway, set the **web service** variable `MATCHUP_DATABASE_URL` to the existing Postgres service's `DATABASE_URL` reference (for a service named Postgres, `${{Postgres.DATABASE_URL}}`). The app also recognizes `DATABASE_URL`. When neither is set, local development uses SQLite. The foreground app and Gunicorn's capture job use the same store. The database role needs permission to create and update the two matchup tables. To transfer an existing SQLite archive, run `python forecast_store.py output/matchup_forecasts.sqlite3` in an environment with that file and the destination Postgres connection configured. Imports are repeatable and preserve already-saved forecasts.
+
+Forecast History also compares full-game model and market win probabilities. The capture job and Matchups page check ESPN's NHL scoreboard for DraftKings prices on fixtures with a recorded forecast. The first complete pair collected before scheduled puck drop is retained with its observation time. Both feeds must identify the same teams, venue assignment and start time, and both must still show a pregame fixture. The market home probability is the home implied probability divided by the sum of both implied probabilities. Nightly and season totals use the same settled fixtures for both predictors and separate model revisions. Source outages and missing lines leave a visible gap. Manually entered preview prices and reconstructed forecasts do not enter this benchmark.
+
+### Previous results and Aityx market review
+
+Select a completed slate from Forecast History. Games without a recorded pregame prediction appear as reconstructions using strictly earlier game dates. The December 2, 2026 example includes linked archived two-way moneylines for its three games. Replays are excluded from the forward season totals.
+
+Run one operator-initiated Aityx review of a saved forecast and its paired quote:
+
+```sh
+.venv/bin/python matchup_decision.py 2026-12-03 TOR
+```
+
+The local terminal prompts privately for the key when no server-side `AITYX_API_KEY` is configured. On Railway set that variable on the web service, seal it, and deploy the change. Run `python matchup_decision.py 2026-12-03 TOR` inside the deployed service. With a shared PostgreSQL archive the result appears in Forecast History. Use a service-specific key where available. Keep the key out of the repository, browser and command arguments.
+
+The command submits two win percentages and the checked-in market review policy to Aityx System One. The proposed v1 rule flags different favorites first, then same-favorite disagreements of at least five percentage points. This threshold is an editorial review choice. The archive retains the submitted definition, inputs, provider receipt and classification. Repeating a successful review reuses its stored result. A page view never initiates a paid Aityx call.
+
+The combined-call section on Aityx Reviews shows the exact Jev questions, decision, shared state, mode header, HTTP status and complete response. The goalie what-if form previews both possible readings locally. To execute a personalized draft once, use the command shown beneath the form with the desired note and deduction. Only the operator command calls Aityx. A partial response with Jev answers and a decision error is retained alongside successful attempts.
+
+### Goalie-aware forecasts
+
+The nightly slate and Forecast History compare the frozen goal-rate baseline with a separate Aityx policy (`decisions/goalie_aware_v1.json`). The December 3 run used the supplied MoneyPuck.com snapshot in `goalie_starters/2026-12-03.json`. “Likely” remains distinct from confirmed. A dated starter file can be supplied for subsequent slates in the same format using `GOALIE_STARTERS_DIR`. Otherwise the app checks NHL pregame boxscores for explicit starter flags. The source feed can lack those flags before puck drop.
+
+Gunicorn's existing 15-minute job evaluates upcoming games within an hour of puck drop when the service has its own `AITYX_API_KEY`. It waits until the final 20-minute window when starters are unconfirmed. Both teams are assessed in a single decision call per eligible fixture. Keep the worker running before puck drop and configure the shared forecast database for persistence. Opening a page does not execute a paid goalie decision. The first execution reserves a unique fixture/baseline/version record. Failed, late or interrupted executions are excluded from paired grades; the store retains the status for inspection.
+
+NHL goalie game logs are restricted to regular-season appearances for the current team strictly before the slate date. From team and individual saves and shots, the app shrinks the starter’s save percentage toward the team rate with 300 shots. The opponent's estimated goal change is (team SV% − smoothed starter SV%) × team shots per 60 goalie minutes. System One decides whether to apply this estimate (confirmed, matched stats, at least 150 shots) and caps it at ±0.5 goals. Both policy skips and adjustments retain their evidence, exact decision request, response and timestamp. These v1 assumptions are exploratory. Save percentage includes shot-quality and deployment effects. Season evaluation uses only matched pregame forecasts and identical final outcomes, including zero-adjustment games. MoneyPuck team win odds and the personal revenge scenario do not enter this policy.
+
+### Custom scoring scenarios
+
+In **Matchups**, select a game in the forecast comparison, then choose **Run a prompt**. Select one saved fixture or the entire saved slate and enter the size of the goal change. Each fixture sends one request to Aityx. Jev interprets the condition separately for each team's scoring. Aityx applies the selected change to the frozen PowerRankings goal rates, and PowerRankings converts the adjusted rates into full-game win probabilities.
+
+The result URL reopens the saved scenario, including the prompt and provider receipt. Anyone with that URL and access to the app can inspect them. These what-if runs are separate from season grading.
+
+For hosted runs, configure Railway service secrets `AITYX_API_KEY` and `MATCHUP_OPERATOR_TOKEN`. Enter the operator token in the form to authorize a run. The server uses the Aityx key directly. Localhost can also accept a one-run key through the form.
+
+#### Aityx limits and scoring permissions
+
+Paid runs from the custom form, scheduled goalie policy and review commands share the forecast database's call budget. Set `AITYX_CALLS_PER_15_MIN` (default 24) and `AITYX_CALLS_PER_DAY` (default 64) to whole numbers on the service. The windows roll continuously. Zero disables new calls. Point all replicas at the same persistent PostgreSQL database to share limits across restarts. A 12-game slate reserves 12 calls before dispatch. Failed attempts count, and reopening a saved run is free.
+
+For each custom run, select the allowed direction separately for away and home teams. The initial selections support the Florida–Toronto example (away decrease, home unchanged). Text supplies hockey context. The server constructs the rules, restricts the adjustment to the selected magnitude (up to three goals), and checks the returned directions, numbers and receipt before accepting a scenario projection. Jev can still misinterpret free text within the permitted directions. Saved official forecasts and season grading are independent of custom results.
+
+When v4 (at least 6.5 projected regulation goals) is published, the Gunicorn forecast scheduler checks the current Eastern-date slate on startup and every 15 minutes. It captures matching saved Aityx receipts before the scheduled start, or executes v4 using the service's AITYX_API_KEY and shared call budget. Rolling back v4 stops new captures. Forecast history compares each frozen flag to the official regulation total once the game is final. Before moving the local demo to a fresh PostgreSQL store, import the local forecast archive with forecast_store.py so the v4 definition, publication and receipts move together.
+
+After saving the moneylines and goalie forecasts, each fresh pregame scheduler refresh checks for three-way split picks. With the service's AITYX_API_KEY it executes the 25/25/50 tie-break on eligible splits, reuses saved receipts and shares the existing call budget. Forecast History compares the four sources on the same settled games with a timely fourth pick, including overtime and shootouts.
+
+The Season Replay in Forecast History compares the two split-pick blends through December 2, 2026. Each team must have finished ten regular-season games before the game date. The matchup model rebuilds team scoring and defensive rates from prior dates for every slate. It does not use weekly editorial ranking positions. Actual starters are identified retrospectively, and their goalie logs use the same prior-date cutoff. Moneylines are archived prices without a guaranteed pregame observation time.
+
+To reproduce the archived cohort, run `python matchup_season_replay.py` with the 2026–27 NHL schedule cache available. The report lists changed picks, matched-split accuracy and Brier score, overall accuracy with baseline picks on non-splits, and the comparison excluding the week used to choose the heavier weights. Replay results remain separate from the prospective ledger.

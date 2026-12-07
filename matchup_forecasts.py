@@ -120,5 +120,8 @@ def start_scheduler():
     scheduler = BackgroundScheduler(timezone="UTC")
     scheduler.add_job(refresh_forecasts, "interval", minutes=15,
                                       next_run_time=datetime.now(timezone.utc), max_instances=1)
+    from rankings_jobs import refresh_daily_rankings
+    scheduler.add_job(refresh_daily_rankings, "cron", minute="*/15", timezone=EASTERN,
+                      next_run_time=datetime.now(timezone.utc), coalesce=True, max_instances=1)
     scheduler.start()
     return scheduler

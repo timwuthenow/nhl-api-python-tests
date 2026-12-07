@@ -33,3 +33,19 @@ class RankingsJob:
 
 
 rankings_job = RankingsJob()
+
+
+def refresh_daily_rankings():
+    """Catch up once after 6 a.m. Eastern, including on process restart."""
+    from datetime import datetime
+    from database_manager import DatabaseManager, EASTERN, snapshot_time
+    from elite_rankings_calculator import get_ultimate_rankings
+
+    now = datetime.now(EASTERN)
+    cutoff = now.replace(hour=6, minute=0, second=0, microsecond=0)
+    if now < cutoff or rankings_job.status()["state"] == "running":
+        return
+    saved = DatabaseManager().get_rankings_metadata("ultimate")
+    if saved and saved["team_count"] == 32 and snapshot_time(saved["last_updated"]) >= cutoff:
+        return
+    rankings_job.start(get_ultimate_rankings)

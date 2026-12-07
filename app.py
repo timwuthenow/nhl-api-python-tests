@@ -28,7 +28,7 @@ from nhl_game_processor import GameProcessor
 from nhl_stats_fetcher import NHLStatsFetcher
 from elite_rankings_calculator import get_ultimate_rankings
 from rankings_jobs import rankings_job
-from database_manager import DatabaseManager
+from database_manager import DatabaseManager, snapshot_time
 from reddit_parser import RedditPowerRankingsParser
 from nhl_fine_tracker import NHLFineTracker
 from playwright.sync_api import sync_playwright
@@ -1052,7 +1052,7 @@ def create_app():
                 return render_template(
                     "elite_rankings.html",
                     rankings=rankings_data,
-                    last_update=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    last_update=snapshot_time(elite_df.iloc[0]["created_at"]).strftime("%Y-%m-%d %H:%M %Z"),
                     total_teams=len(rankings_data),
                 )
 
@@ -1344,45 +1344,16 @@ def create_app():
         def api_elite_rankings():
             """API endpoint for elite rankings."""
             try:
-                # Get latest rankings file
-                files = [
-                    f for f in os.listdir(".") if f.startswith("nhl_power_rankings_")
-                    and "improved" not in f and "elite" not in f
-                ]
-
-                if not files:
-                    return jsonify({"error": "No rankings files found"}), 404
-
-                latest_file = max(files)
-
-                # Read ultimate rankings CSV directly
-                ultimate_files = [f for f in os.listdir(".") if f.startswith("nhl_power_rankings_ultimate_")]
-                if ultimate_files:
-                    ultimate_file = max(ultimate_files)
-                    elite_df = pd.read_csv(ultimate_file)
-                    # Ensure proper sorting
-                    elite_df = elite_df.sort_values("ultimate_score", ascending=False).reset_index(drop=True)
-                    elite_df["ultimate_rank"] = elite_df.index + 1
-                else:
-                    # Fallback: Generate elite rankings
-                    elite_df = get_ultimate_rankings(latest_file)
-
-                if elite_df.empty:
-                    return jsonify(
-                        {"error": "Failed to get ultimate rankings"}
-                    ), 500
-
-                # Format for API response
-                elite_df["logo"] = elite_df["team"].map(TEAM_LOGOS)
-
-                # Return as JSON
-                return jsonify(
-                    {
-                        "rankings": elite_df.to_dict("records"),
-                        "timestamp": datetime.now().isoformat(),
-                        "source_file": latest_file,
-                    }
-                )
+                frame = DatabaseManager().get_latest_rankings("ultimate")
+                if frame.empty:
+                    return jsonify(error="Rankings are being prepared"), 503
+                saved = snapshot_time(frame.iloc[0]["created_at"])
+                frame = frame.drop(columns=["id", "ranking_type", "created_at"])
+                frame["logo"] = frame["team"].map(TEAM_LOGOS)
+                filename = f"nhl_power_rankings_ultimate_{saved:%Y%m%d}.csv"
+                return jsonify(rankings=json.loads(frame.to_json(orient="records")),
+                               timestamp=saved.isoformat(),
+                               source_file=filename if os.path.isfile(filename) else None)
             except Exception as e:
                 logger.error(f"API error: {str(e)}", exc_info=True)
                 return jsonify({"error": str(e)}), 500
@@ -1433,7 +1404,7 @@ logger.info("Flask app created and configured")
 
 # The local Flask reloader runs requests in its child. Gunicorn starts its own
 # scheduler from the worker hook.
-if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or __name__ == "__main__":
+if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or (__name__ == "__main__" and not app.debug):
     from matchup_forecasts import start_scheduler
     forecast_scheduler = start_scheduler()
 

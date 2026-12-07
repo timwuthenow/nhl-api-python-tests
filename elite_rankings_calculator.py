@@ -708,6 +708,9 @@ def get_ultimate_rankings(basic_rankings_file=None):
         ultimate_df = ultimate_df.sort_values("ultimate_score", ascending=False).reset_index(drop=True)
         ultimate_df["ultimate_rank"] = ultimate_df.index + 1
 
+        if len(ultimate_df) != 32 or ultimate_df["team"].nunique() != 32:
+            raise ValueError("Incomplete rankings; preserving previous snapshot")
+
         # Save to database
         db_manager = DatabaseManager()
         success = db_manager.save_rankings(ultimate_df, "ultimate")
@@ -718,7 +721,7 @@ def get_ultimate_rankings(basic_rankings_file=None):
             if output_file:
                 logger.info(f"Exported backup CSV to {output_file}")
         else:
-            logger.error("Failed to save ultimate rankings to database")
+            raise RuntimeError("Failed to save ultimate rankings to database")
 
         # Show top 10 teams
         logger.info("Top 10 teams in ULTIMATE rankings:")

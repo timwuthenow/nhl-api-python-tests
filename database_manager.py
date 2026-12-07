@@ -2,7 +2,16 @@ import sqlite3
 import pandas as pd
 import os
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import logging
+
+EASTERN = ZoneInfo("America/New_York")
+
+
+def snapshot_time(value):
+    # Older rows were written in the local time zone of the process.
+    return datetime.fromisoformat(str(value)).astimezone(EASTERN)
+
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +74,7 @@ class DatabaseManager:
             # Add metadata
             rankings_df = rankings_df.copy()
             rankings_df['ranking_type'] = ranking_type
-            rankings_df['created_at'] = datetime.now()
+            rankings_df['created_at'] = datetime.now(EASTERN).isoformat()
             
             with sqlite3.connect(self.db_path) as conn:
                 # Delete old rankings of this type (keep only latest)
@@ -157,7 +166,7 @@ class DatabaseManager:
                 return None
                 
             if not filename:
-                timestamp = datetime.now().strftime("%Y%m%d")
+                timestamp = snapshot_time(df.iloc[0]["created_at"]).strftime("%Y%m%d")
                 filename = f"nhl_power_rankings_{ranking_type}_{timestamp}.csv"
             
             # Remove database metadata columns for CSV export

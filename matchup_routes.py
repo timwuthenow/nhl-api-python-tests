@@ -384,3 +384,12 @@ def ranking_workshop():
     receipt = json.loads((ROOT / filename).read_text()) if filename else None
     return render_template("ranking_workshop.html", report=report, error=error,
                            receipt=receipt), 400 if error else 200
+
+
+@matchups.get("/matchups/moneyline")
+def season_moneyline():
+    from matchup_season_money import report, season_games
+    scope = request.args.get("scope", "all")
+    if scope not in ("all", "locked", "replay"):
+        scope = "all"
+    return render_template("season_moneyline.html", scope=scope, data=report(season_games(), scope))

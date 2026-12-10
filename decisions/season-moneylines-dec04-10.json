@@ -1,0 +1,869 @@
+[
+ {
+  "id": 2026020460,
+  "day": "2026-12-04",
+  "start": "2026-12-05T00:00:00Z",
+  "away": "SJS",
+  "home": "NYI",
+  "pick": "NYI",
+  "locked": null,
+  "odds": [
+   124,
+   -148
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ]
+ },
+ {
+  "id": 2026020461,
+  "day": "2026-12-04",
+  "start": "2026-12-05T01:00:00Z",
+  "away": "CHI",
+  "home": "STL",
+  "pick": "STL",
+  "locked": null,
+  "odds": [
+   240,
+   -298
+  ],
+  "price_type": "Archived",
+  "final": [
+   0,
+   3
+  ]
+ },
+ {
+  "id": 2026020462,
+  "day": "2026-12-04",
+  "start": "2026-12-05T02:00:00Z",
+  "away": "BUF",
+  "home": "VAN",
+  "pick": "BUF",
+  "locked": null,
+  "odds": [
+   -198,
+   164
+  ],
+  "price_type": "Archived",
+  "final": [
+   6,
+   4
+  ]
+ },
+ {
+  "id": 2026020463,
+  "day": "2026-12-04",
+  "start": "2026-12-05T03:00:00Z",
+  "away": "SEA",
+  "home": "ANA",
+  "pick": "ANA",
+  "locked": null,
+  "odds": [
+   180,
+   -218
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   7
+  ]
+ },
+ {
+  "id": 2026020464,
+  "day": "2026-12-05",
+  "start": "2026-12-05T18:00:00Z",
+  "away": "DET",
+  "home": "BOS",
+  "pick": "BOS",
+  "locked": null,
+  "odds": [
+   145,
+   -175
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   6
+  ]
+ },
+ {
+  "id": 2026020465,
+  "day": "2026-12-05",
+  "start": "2026-12-05T18:00:00Z",
+  "away": "FLA",
+  "home": "MTL",
+  "pick": "FLA",
+  "locked": null,
+  "odds": [
+   -112,
+   -108
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": 2026020466,
+  "day": "2026-12-05",
+  "start": "2026-12-05T19:00:00Z",
+  "away": "CBJ",
+  "home": "NSH",
+  "pick": "NSH",
+  "locked": null,
+  "odds": [
+   100,
+   -120
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   1
+  ]
+ },
+ {
+  "id": 2026020467,
+  "day": "2026-12-05",
+  "start": "2026-12-05T20:00:00Z",
+  "away": "NJD",
+  "home": "PIT",
+  "pick": "NJD",
+  "locked": null,
+  "odds": [
+   -125,
+   105
+  ],
+  "price_type": "Archived",
+  "final": [
+   7,
+   4
+  ]
+ },
+ {
+  "id": 2026020468,
+  "day": "2026-12-05",
+  "start": "2026-12-05T20:30:00Z",
+  "away": "WSH",
+  "home": "CGY",
+  "pick": "WSH",
+  "locked": null,
+  "odds": [
+   -170,
+   142
+  ],
+  "price_type": "Archived",
+  "final": [
+   10,
+   3
+  ]
+ },
+ {
+  "id": 2026020469,
+  "day": "2026-12-05",
+  "start": "2026-12-06T00:00:00Z",
+  "away": "TBL",
+  "home": "OTT",
+  "pick": "OTT",
+  "locked": null,
+  "odds": [
+   142,
+   -170
+  ],
+  "price_type": "Archived",
+  "final": [
+   0,
+   4
+  ]
+ },
+ {
+  "id": 2026020470,
+  "day": "2026-12-05",
+  "start": "2026-12-06T00:00:00Z",
+  "away": "COL",
+  "home": "NYR",
+  "pick": "COL",
+  "locked": null,
+  "odds": [
+   -170,
+   142
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   3
+  ]
+ },
+ {
+  "id": 2026020471,
+  "day": "2026-12-05",
+  "start": "2026-12-06T00:00:00Z",
+  "away": "TOR",
+  "home": "CAR",
+  "pick": "CAR",
+  "locked": null,
+  "odds": [
+   210,
+   -258
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ]
+ },
+ {
+  "id": 2026020472,
+  "day": "2026-12-05",
+  "start": "2026-12-06T00:00:00Z",
+  "away": "WPG",
+  "home": "VGK",
+  "pick": "VGK",
+  "locked": null,
+  "odds": [
+   136,
+   -162
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   3
+  ]
+ },
+ {
+  "id": 2026020473,
+  "day": "2026-12-05",
+  "start": "2026-12-06T01:00:00Z",
+  "away": "PHI",
+  "home": "MIN",
+  "pick": "MIN",
+  "locked": null,
+  "odds": [
+   164,
+   -198
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   2
+  ]
+ },
+ {
+  "id": 2026020474,
+  "day": "2026-12-05",
+  "start": "2026-12-06T03:00:00Z",
+  "away": "UTA",
+  "home": "LAK",
+  "pick": "UTA",
+  "locked": null,
+  "odds": [
+   -115,
+   -105
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   4
+  ]
+ },
+ {
+  "id": 2026020475,
+  "day": "2026-12-05",
+  "start": "2026-12-06T03:00:00Z",
+  "away": "DAL",
+  "home": "VAN",
+  "pick": "DAL",
+  "locked": null,
+  "odds": [
+   -395,
+   310
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   2
+  ]
+ },
+ {
+  "id": 2026020476,
+  "day": "2026-12-06",
+  "start": "2026-12-06T20:00:00Z",
+  "away": "SJS",
+  "home": "PIT",
+  "pick": "SJS",
+  "locked": null,
+  "odds": [
+   114,
+   -135
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   3
+  ]
+ },
+ {
+  "id": 2026020477,
+  "day": "2026-12-06",
+  "start": "2026-12-06T22:00:00Z",
+  "away": "NSH",
+  "home": "STL",
+  "pick": "STL",
+  "locked": null,
+  "odds": [
+   110,
+   -130
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   5
+  ]
+ },
+ {
+  "id": 2026020478,
+  "day": "2026-12-06",
+  "start": "2026-12-07T00:00:00Z",
+  "away": "OTT",
+  "home": "MTL",
+  "pick": "OTT",
+  "locked": null,
+  "odds": [
+   102,
+   -122
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   1
+  ]
+ },
+ {
+  "id": 2026020479,
+  "day": "2026-12-06",
+  "start": "2026-12-07T00:00:00Z",
+  "away": "EDM",
+  "home": "CHI",
+  "pick": "EDM",
+  "locked": null,
+  "odds": [
+   -218,
+   180
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": 2026020480,
+  "day": "2026-12-06",
+  "start": "2026-12-07T01:00:00Z",
+  "away": "WPG",
+  "home": "ANA",
+  "pick": "WPG",
+  "locked": null,
+  "odds": [
+   130,
+   -155
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ]
+ },
+ {
+  "id": 2026020481,
+  "day": "2026-12-06",
+  "start": "2026-12-07T01:00:00Z",
+  "away": "BUF",
+  "home": "SEA",
+  "pick": "BUF",
+  "locked": null,
+  "odds": [
+   -166,
+   140
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   5
+  ]
+ },
+ {
+  "id": 2026020482,
+  "day": "2026-12-07",
+  "start": "2026-12-07T18:00:00Z",
+  "away": "COL",
+  "home": "NYI",
+  "pick": "COL",
+  "locked": "2026-12-07T12:03:22Z",
+  "odds": [
+   -162,
+   136
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   1
+  ]
+ },
+ {
+  "id": 2026020483,
+  "day": "2026-12-07",
+  "start": "2026-12-08T00:00:00Z",
+  "away": "CBJ",
+  "home": "TBL",
+  "pick": "TBL",
+  "locked": "2026-12-07T12:03:22Z",
+  "odds": [
+   114,
+   -135
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ]
+ },
+ {
+  "id": 2026020484,
+  "day": "2026-12-07",
+  "start": "2026-12-08T00:00:00Z",
+  "away": "NJD",
+  "home": "NYR",
+  "pick": "NJD",
+  "locked": "2026-12-07T12:03:22Z",
+  "odds": [
+   -142,
+   120
+  ],
+  "price_type": "Archived",
+  "final": [
+   9,
+   2
+  ]
+ },
+ {
+  "id": 2026020485,
+  "day": "2026-12-07",
+  "start": "2026-12-08T02:00:00Z",
+  "away": "WSH",
+  "home": "VAN",
+  "pick": "WSH",
+  "locked": "2026-12-07T12:03:22Z",
+  "odds": [
+   -298,
+   240
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": 2026020486,
+  "day": "2026-12-08",
+  "start": "2026-12-09T00:00:00Z",
+  "away": "VGK",
+  "home": "MTL",
+  "pick": "VGK",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   -112,
+   -108
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   3
+  ]
+ },
+ {
+  "id": 2026020487,
+  "day": "2026-12-08",
+  "start": "2026-12-09T00:00:00Z",
+  "away": "ANA",
+  "home": "OTT",
+  "pick": "OTT",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   154,
+   -185
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   6
+  ]
+ },
+ {
+  "id": 2026020488,
+  "day": "2026-12-08",
+  "start": "2026-12-09T00:00:00Z",
+  "away": "BOS",
+  "home": "FLA",
+  "pick": "FLA",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   120,
+   -142
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   7
+  ]
+ },
+ {
+  "id": 2026020489,
+  "day": "2026-12-08",
+  "start": "2026-12-09T00:30:00Z",
+  "away": "CHI",
+  "home": "PIT",
+  "pick": "PIT",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   205,
+   -250
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   5
+  ]
+ },
+ {
+  "id": 2026020490,
+  "day": "2026-12-08",
+  "start": "2026-12-09T00:00:00Z",
+  "away": "NYR",
+  "home": "CAR",
+  "pick": "CAR",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   370,
+   -485
+  ],
+  "price_type": "Archived",
+  "final": [
+   0,
+   6
+  ]
+ },
+ {
+  "id": 2026020491,
+  "day": "2026-12-08",
+  "start": "2026-12-09T01:00:00Z",
+  "away": "COL",
+  "home": "STL",
+  "pick": "COL",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   -112,
+   -108
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   5
+  ]
+ },
+ {
+  "id": 2026020492,
+  "day": "2026-12-08",
+  "start": "2026-12-09T00:00:00Z",
+  "away": "PHI",
+  "home": "WPG",
+  "pick": "WPG",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   105,
+   -125
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ]
+ },
+ {
+  "id": 2026020493,
+  "day": "2026-12-08",
+  "start": "2026-12-09T01:00:00Z",
+  "away": "NSH",
+  "home": "CGY",
+  "pick": "NSH",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   -142,
+   120
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   6
+  ]
+ },
+ {
+  "id": 2026020494,
+  "day": "2026-12-08",
+  "start": "2026-12-09T01:00:00Z",
+  "away": "EDM",
+  "home": "MIN",
+  "pick": "MIN",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   136,
+   -162
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   1
+  ]
+ },
+ {
+  "id": 2026020495,
+  "day": "2026-12-08",
+  "start": "2026-12-09T03:00:00Z",
+  "away": "SEA",
+  "home": "SJS",
+  "pick": "SEA",
+  "locked": "2026-12-08T12:03:22Z",
+  "odds": [
+   136,
+   -162
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   5
+  ]
+ },
+ {
+  "id": 2026020496,
+  "day": "2026-12-09",
+  "start": "2026-12-10T00:00:00Z",
+  "away": "DET",
+  "home": "NJD",
+  "pick": "NJD",
+  "locked": "2026-12-09T12:03:25Z",
+  "odds": [
+   154,
+   -185
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   7
+  ]
+ },
+ {
+  "id": 2026020497,
+  "day": "2026-12-09",
+  "start": "2026-12-10T00:30:00Z",
+  "away": "TOR",
+  "home": "DAL",
+  "pick": "DAL",
+  "locked": "2026-12-09T12:03:25Z",
+  "odds": [
+   154,
+   -185
+  ],
+  "price_type": "Archived",
+  "final": [
+   0,
+   3
+  ]
+ },
+ {
+  "id": 2026020498,
+  "day": "2026-12-09",
+  "start": "2026-12-10T02:30:00Z",
+  "away": "SJS",
+  "home": "LAK",
+  "pick": "LAK",
+  "locked": "2026-12-09T12:03:25Z",
+  "odds": [
+   160,
+   -192
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   6
+  ]
+ },
+ {
+  "id": 2026020499,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "EDM",
+  "home": "BUF",
+  "pick": "EDM",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   -118,
+   -102
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020500,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "ANA",
+  "home": "MTL",
+  "pick": "ANA",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   136,
+   -162
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020501,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "VGK",
+  "home": "OTT",
+  "pick": "VGK",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   110,
+   -130
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020502,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "BOS",
+  "home": "TBL",
+  "pick": "TBL",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   130,
+   -155
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020503,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "PIT",
+  "home": "FLA",
+  "pick": "FLA",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   154,
+   -185
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020504,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "CGY",
+  "home": "NYI",
+  "pick": "NYI",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   145,
+   -175
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020505,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "MIN",
+  "home": "CBJ",
+  "pick": "MIN",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   -148,
+   124
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020506,
+  "day": "2026-12-10",
+  "start": "2026-12-11T00:00:00Z",
+  "away": "CHI",
+  "home": "WPG",
+  "pick": "WPG",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   190,
+   -230
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020507,
+  "day": "2026-12-10",
+  "start": "2026-12-11T02:00:00Z",
+  "away": "STL",
+  "home": "UTA",
+  "pick": "STL",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   120,
+   -142
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020508,
+  "day": "2026-12-10",
+  "start": "2026-12-11T02:00:00Z",
+  "away": "NSH",
+  "home": "VAN",
+  "pick": "NSH",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   -285,
+   230
+  ],
+  "price_type": "Pregame",
+  "final": null
+ },
+ {
+  "id": 2026020509,
+  "day": "2026-12-10",
+  "start": "2026-12-11T02:30:00Z",
+  "away": "WSH",
+  "home": "SEA",
+  "pick": "WSH",
+  "locked": "2026-12-10T12:03:23Z",
+  "odds": [
+   -180,
+   150
+  ],
+  "price_type": "Pregame",
+  "final": null
+ }
+]

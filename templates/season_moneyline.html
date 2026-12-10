@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='forecast-history.css') }}">
+{% set s=data.stats %}
+{% macro cash(n) %}{{ ('−' if n<0 else '+') ~ '$%.2f'|format(n|abs) }}{% endmacro %}
+<main class="forecast-history"><section class="rank-report">
+<header class="rank-hero"><div><h1>Season moneyline returns</h1><p>2026–27 · $10 risked on each eligible game · 35% expected-goals model</p></div>
+<div class="hero-score"><strong>{{ cash(s.model_net-s.market_net) }}</strong><span>model vs. betting every favorite</span></div></header>
+<div class="rank-body">
+<nav class="history-links" aria-label="Pick sample">{% for key,label in [('all','Full season'),('locked','Pregame locks'),('replay','Historical replay')] %}<a href="?scope={{ key }}" {% if scope==key %}aria-current="page" style="background:#153753;color:white"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<p>Both teams must have played ten games before game day. Full season combines replayed picks and recorded pregame picks. Returns use the same two-way prices for both strategies and include only priced finals.</p>
+<div class="rank-scroll"><table><thead><tr><th>Strategy</th><th>Record</th><th>Staked</th><th>Net profit</th><th>ROI</th></tr></thead><tbody>
+{% for key,label in [('model','Your model'),('market','Moneyline favorite')] %}<tr><th>{{ label }}</th><td>{{ s[key ~ '_hits'] }}–{{ s.games-s[key ~ '_hits'] }}</td><td>${{ '{:,}'.format(s.games*data.stake) }}</td><td><strong>{{ cash(s[key ~ '_net']) }}</strong></td><td>{{ '%.2f%%'|format(100*s[key ~ '_net']/(s.games*data.stake)) if s.games else '—' }}</td></tr>{% endfor %}</tbody></table></div>
+<p>{{ s.games }} settled and priced · {{ s.pending }} priced picks awaiting finals · {{ s.unpriced }} picks without paired prices.</p>
+{% if data.days %}<figure><h2>Cumulative net profit</h2><p><strong style="color:#007563">━ Your model</strong> &emsp; <strong style="color:#99530b">┄ Moneyline favorite</strong></p>
+<svg viewBox="0 0 600 148" width="740" style="max-width:100%" role="img" aria-label="Cumulative profit by settled game night"><line x1="12" x2="588" y1="{{ data.zero }}" y2="{{ data.zero }}" stroke="#9aaeb7"/>{% for line in data.lines %}<polyline points="{{ line }}" fill="none" stroke="{{ '#007563' if loop.first else '#99530b' }}" stroke-width="3" {% if loop.last %}stroke-dasharray="6 3"{% endif %}/>{% endfor %}</svg>
+<figcaption>{{ data.days[0] }} through {{ data.days[-1] }} · one point per settled night · chart range {{ cash(data.low) }} to {{ cash(data.high) }}.</figcaption></figure>{% endif %}
+<details class="rank-panel"><summary>Nightly records and returns</summary><div class="rank-scroll"><table><thead><tr><th>Night</th><th>Your record</th><th>Your net</th><th>Favorite record</th><th>Favorite net</th></tr></thead><tbody>{% for day,d in data.daily %}<tr><th>{{ day }}</th><td>{{ d.model_hits }}–{{ d.games-d.model_hits }}</td><td>{{ cash(d.model_net) }}</td><td>{{ d.market_hits }}–{{ d.games-d.market_hits }}</td><td>{{ cash(d.market_net) }}</td></tr>{% endfor %}</tbody></table></div></details>
+<h2>Game ledger</h2><p>Pregame and replay describe when the pick was made. Archived prices were retrieved after the game. Equal prices use the home team as the benchmark.</p>
+<div class="rank-scroll"><table><thead><tr><th>Date / matchup</th><th>Pick source</th><th>Your pick</th><th>Favorite</th><th>Final (away–home)</th><th>Model net</th><th>Favorite net</th></tr></thead><tbody>
+{% for g in data.rows %}<tr><th>{{ g.day }}<br>{{ g.away }} at {{ g.home }}</th><td>{{ 'Pregame lock' if g.locked else 'Replay' }}<br><small>{{ g.price_type ~ ' prices' if g.price_type else 'Awaiting prices' }}</small></td><td>{{ g.pick }} {{ '%+d'|format(g.model_price) if g.model_price }}</td><td>{{ g.favorite or '—' }} {{ '%+d'|format(g.market_price) if g.market_price }}</td><td>{{ g.final|join('–') if g.final is not none else 'Pending' }}</td><td>{{ cash(g.model_net) if g.model_net is not none else '—' }}</td><td>{{ cash(g.market_net) if g.market_net is not none else '—' }}</td></tr>{% else %}<tr><td colspan="7">No picks for this selection.</td></tr>{% endfor %}</tbody></table></div>
+</div></section></main>{% endblock %}

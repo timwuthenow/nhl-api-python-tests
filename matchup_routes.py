@@ -393,3 +393,21 @@ def season_moneyline():
     if scope not in ("all", "locked", "replay"):
         scope = "all"
     return render_template("season_moneyline.html", scope=scope, data=report(season_games(), scope))
+
+
+@matchups.get("/matchups/moneyline/weights")
+def moneyline_weights():
+    from matchup_weight_sweep import experiment
+    from matchup_rank_trial import RETURN_WEIGHTS
+    try:
+        source=int(request.args.get("source",2))
+        target=int(request.args.get("target",5))
+        shift=int(request.args.get("shift",0))
+        metric=request.args.get("metric","net")
+        if metric not in ("net","hits"):
+            raise ValueError("Choose return or correct picks.")
+        report=experiment(source,target,shift,metric)
+    except ValueError:
+        return ("Invalid weight transfer. Choose distinct components and keep weights nonnegative.",400)
+    return render_template("moneyline_weights.html",r=report,source=source,target=target,shift=shift,
+                           metric=metric,weights=RETURN_WEIGHTS)

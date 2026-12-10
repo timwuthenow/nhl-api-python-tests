@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='forecast-history.css') }}">
+{% macro cash(v) %}{{ ('−' if v<0 else '+') ~ '$%.2f'|format(v|abs) }}{% endmacro %}
+{% set trial=r.selected %}
+<main class="forecast-history"><a href="{{ url_for('matchups.season_moneyline') }}">← Season moneyline returns</a>
+<section class="rank-report"><header class="rank-hero"><div><h1>Test a weight shift</h1><p>{{ r.n }} settled games through {{ r.through or '—' }} · $10 per pick · {{ r.missing }} priced finals missing ranking inputs</p></div></header>
+<div class="rank-body">
+<form method="get" id="shift-form">
+<div class="flex flex-wrap gap-4">{% for key,value in [('source',source),('target',target)] %}<label>{{ 'Move weight from' if loop.first else 'To' }}<br><select class="border p-2 rounded" name="{{ key }}">{% for label in r.labels %}<option value="{{ loop.index0 }}" {{ 'selected' if loop.index0==value }}>{{ label }}</option>{% endfor %}</select></label>{% endfor %}</div>
+<p><label for="shift">Shift in percentage points</label> · <output id="shift-value" for="shift">{{ '%+d'|format(shift) }}</output></p>
+<input type="range" id="shift" name="shift" min="{{ -([10,weights[target]]|min) }}" max="{{ [10,weights[source]]|min }}" value="{{ shift }}" step="1" style="width:min(28rem,95%)">
+<input type="hidden" name="metric" value="{{ metric }}"><button class="border rounded px-3 py-1" type="submit">Run replay</button>
+<p class="rank-note">Positive values transfer weight from the first component to the second. Negative values reverse it. Each replay starts with your current formula and keeps the total at 100%.</p>
+</form>
+<div class="rank-scroll"><table><thead><tr><th>Formula</th>{% for f in r.labels %}<th>{{ f }}</th>{% endfor %}</tr></thead><tbody><tr><th>Current</th>{% for n in weights %}<td data-weight="{{ n }}">{{ n }}%</td>{% endfor %}</tr><tr><th>Slider</th>{% for n in trial.weights %}<td><strong>{{ n }}%</strong></td>{% endfor %}</tr></tbody></table></div>
+<h2>Historical result</h2>
+<div class="rank-cards"><div class="rank-card"><span>Correct picks</span><b>{{ trial.hits }}–{{ r.n-trial.hits }}</b><small>{{ trial.flips }} picks changed</small></div><div class="rank-card"><span>Net return</span><b>{{ cash(trial.net) }}</b><small>{{ '%.2f'|format(10*trial.net/r.n) if r.n else '—' }}% ROI</small></div><div class="rank-card"><span>Versus current</span><b>{{ cash(trial.net-r.baseline.net) }}</b><small>{{ '%+d'|format(trial.hits-r.baseline.hits) }} correct picks</small></div></div>
+<details class="rank-panel"><summary>Changed games ({{ trial.flips }})</summary><div class="rank-scroll"><table><tr><th>Game and final</th><th>Current</th><th>Slider</th><th>Effect</th></tr>{% for c in trial.changes %}<tr><th>{{ c.game.day }} · {{ c.game.away }} {{ c.game.final[0] }} – {{ c.game.home }} {{ c.game.final[1] }}</th><td>{{ c.game.pick }}</td><td>{{ c.pick }}</td><td>{{ 'Gained' if c.won else 'Lost' }}</td></tr>{% endfor %}</table></div></details>
+<h2>Ten-point leaderboard</h2><p>Every valid ten-point transfer and your current formula, compared on the same games. Select a row to load it into the slider.</p>
+<nav class="history-links" aria-label="Order trials">{% for k,label in [('net','Highest return'),('hits','Most winners')] %}<a href="{{ url_for('matchups.moneyline_weights',source=source,target=target,shift=shift,metric=k) }}#leaderboard" {{ 'aria-current=page' if metric==k }}>{{ label }}</a>{% endfor %}</nav>
+<div class="rank-scroll" id="leaderboard"><table><thead><tr><th>Transfer</th><th>Winners / {{ r.n }}</th><th>Net profit</th><th>Through Nov 12<br>{{ r.early }} games</th><th>Since Nov 13<br>{{ r.late }} games</th></tr></thead><tbody>
+{% for p in r.runs %}<tr><th><a href="{{ url_for('matchups.moneyline_weights',source=p.source,target=p.target,shift=p.shift,metric=metric) }}">{{ p.name }}</a></th><td>{{ p.hits }}</td><td>{{ cash(p.net) }}</td><td>{{ cash(p.early_net) }}</td><td>{{ cash(p.late_net) }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="rank-note">All slider results are retrospective. Each team uses inputs from before game day. Rankings choose the winner, and archived or pregame moneylines determine the payout. These experiments do not publish weights or change saved picks.</p>
+</div></section></main>
+<script src="{{ url_for('static',filename='season-weight-slider.js') }}" defer></script>{% endblock %}

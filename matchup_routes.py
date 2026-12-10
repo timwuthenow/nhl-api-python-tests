@@ -401,8 +401,8 @@ def moneyline_weights():
     from matchup_rank_trial import RETURN_WEIGHTS
     try:
         source=int(request.args.get("source",2))
-        target=int(request.args.get("target",5))
-        shift=int(request.args.get("shift",0))
+        target=int(request.args.get("target",0))
+        shift=int(request.args.get("shift",10))
         metric=request.args.get("metric","net")
         if metric not in ("net","hits"):
             raise ValueError("Choose return or correct picks.")

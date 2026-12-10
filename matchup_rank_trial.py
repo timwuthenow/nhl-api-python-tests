@@ -22,6 +22,13 @@ FROZEN = (15, 20, 25, 10, 10, 20)
 CHALLENGER = (15, 15, 30, 10, 10, 20)
 QUALITY = (15, 20, 15, 10, 10, 30)
 RETURN_WEIGHTS = (15, 20, 15, 5, 10, 35)
+PROMOTED_WEIGHTS = (25, 20, 5, 5, 10, 35)
+PROMOTION_DAY = "2026-12-11"
+
+def active_return_weights(day):
+    return PROMOTED_WEIGHTS if day >= PROMOTION_DAY else RETURN_WEIGHTS
+
+
 FIRST_DAY = "2026-12-03"
 MP_SOURCE = "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
 
@@ -238,7 +245,8 @@ def capture(snapshot, records, key=None):
         logging.warning("Rank trial totals unavailable (%s)",type(exc).__name__)
     table=morning_table(snapshot["games"],day)
     quality = quality_table(table)
-    leader = quality_table(table, RETURN_WEIGHTS)
+    active_weights = active_return_weights(day)
+    leader = quality_table(table, active_weights)
     for (start,home,away),identity in targets.items():
         stamp=now()
         if stamp>=start or min(table[home]["gp"],table[away]["gp"])<10:
@@ -249,7 +257,7 @@ def capture(snapshot, records, key=None):
             evidence = dict(weights=QUALITY, teams={t:quality[t] for t in (home,away)})
             if now() < start:
                 leader_pick = home if leader[home]["rank"] < leader[away]["rank"] else away
-                proof = dict(weights=RETURN_WEIGHTS, teams={t:leader[t] for t in (home,away)})
+                proof = dict(weights=active_weights, teams={t:leader[t] for t in (home,away)})
                 db("INSERT INTO rank_return_picks VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING",
                    (*identity,stamp.isoformat(),leader_pick,json.dumps(proof)))
                 db("INSERT INTO rank_quality_picks VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING",

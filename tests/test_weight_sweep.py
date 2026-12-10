@@ -21,3 +21,12 @@ class WeightSweepTests(unittest.TestCase):
             self.assertEqual(page.status_code,200)
             self.assertIn(b'Ten-point leaderboard',page.data)
             self.assertEqual(client.get("/matchups/moneyline/weights?source=3&target=2&shift=10").status_code,400)
+
+    def test_promotion_preserves_earlier_locks_and_audit_is_paired(self):
+        from matchup_rank_trial import RETURN_WEIGHTS, active_return_weights
+        self.assertEqual(active_return_weights("2026-12-10"), RETURN_WEIGHTS)
+        self.assertEqual(active_return_weights("2026-12-11"), transfer(2,0,10))
+        selected=experiment(2,0,10,"net")["selected"]
+        for row in selected["audit"]:
+            self.assertEqual(row["rule_hits"]-row["hits"],row["gains"]-row["losses"])
+        self.assertTrue(all(m["profit"]==-10 for m in selected["big_misses"]))

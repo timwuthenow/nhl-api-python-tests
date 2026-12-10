@@ -7,9 +7,9 @@
 <header class="rank-hero"><div><h1>Season moneyline returns</h1><p>2026–27 · $10 risked on each eligible game · 35% expected-goals model</p></div>
 <div class="hero-score"><strong>{{ cash(s.model_net-s.market_net) }}</strong><span>model vs. betting every favorite</span></div></header>
 <div class="rank-body">
-<p><a href="{{ url_for('matchups.moneyline_weights') }}">Try a weight shift and compare season returns →</a></p>
+<p><a href="{{ url_for('matchups.moneyline_weights') }}">Explore formula returns, biggest wins and misses, and the Aityx tie-break →</a></p>
 <nav class="history-links" aria-label="Pick sample">{% for key,label in [('all','Full season'),('locked','Pregame locks'),('replay','Historical replay')] %}<a href="?scope={{ key }}" {% if scope==key %}aria-current="page" style="background:#153753;color:white"{% endif %}>{{ label }}</a>{% endfor %}</nav>
-<p>Both teams must have played ten games before game day. Full season combines replayed picks and recorded pregame picks. Returns use the same two-way prices for both strategies and include only priced finals.</p>
+<p>The Dec 11 formula moves ten points from goal margin to season record (25 / 20 / 5 / 5 / 10 / 35). Earlier picks retain their original weights. Both teams must have played ten games before game day. Full season combines replayed picks and recorded pregame picks. Returns use the same two-way prices for both strategies and include only priced finals.</p>
 <div class="rank-scroll"><table><thead><tr><th>Strategy</th><th>Record</th><th>Staked</th><th>Net profit</th><th>ROI</th></tr></thead><tbody>
 {% for key,label in [('model','Your model'),('market','Moneyline favorite')] %}<tr><th>{{ label }}</th><td>{{ s[key ~ '_hits'] }}–{{ s.games-s[key ~ '_hits'] }}</td><td>${{ '{:,}'.format(s.games*data.stake) }}</td><td><strong>{{ cash(s[key ~ '_net']) }}</strong></td><td>{{ '%.2f%%'|format(100*s[key ~ '_net']/(s.games*data.stake)) if s.games else '—' }}</td></tr>{% endfor %}</tbody></table></div>
 <p>{{ s.games }} settled and priced · {{ s.pending }} priced picks awaiting finals · {{ s.unpriced }} picks without paired prices.</p>

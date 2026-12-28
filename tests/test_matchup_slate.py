@@ -124,20 +124,6 @@ class NightlySlateTests(unittest.TestCase):
             self.assertAlmostEqual(summary["market_brier"], (q-1)**2)
             self.assertAlmostEqual(summary["model_brier"], (report["games"][0]["model_p"]-1)**2)
 
-    def test_aityx_run_stores_and_reuses_verified_receipt(self):
-        from matchup_decision import evaluate, LABELS
-        row = dict(game_id=1, recorded="t1", observed="t2", model_p=.48, market_p=.41)
-        with patch("matchup_decision.requests.post") as post:
-            post.return_value.status_code = 200
-            post.return_value.json.return_value = {"receipt": {"id":"test"},
-                "answers":{"gap":{"number":7},"review_code":{"number":1}}}
-            self.assertEqual(evaluate(row, "test-key"), LABELS[1])
-            self.assertEqual(evaluate(row, "test-key"), LABELS[1])
-            self.assertEqual(post.call_count, 1)
-            row["model_p"] = .6
-            with self.assertRaises(ValueError):
-                evaluate(row, "test-key")
-
     def test_replay_keeps_archived_prices_out_of_forward_scores(self):
         from matchup_recap import replay_recap
         g = dict(id=2026020446, homeTeam={"score":2}, awayTeam={"score":3})
@@ -148,19 +134,3 @@ class NightlySlateTests(unittest.TestCase):
         self.assertAlmostEqual(summary["model_brier"], .636**2)
         row["recorded"] = "before-game"
         self.assertFalse(replay_recap([row])["rows"])
-
-    def test_combined_request_preserves_base_and_declares_jev_inputs(self):
-        import json
-        from matchup_decision import POLICY
-        from matchup_scenario import combined_request, DEFAULT_NOTE
-        review = {"decision": json.loads(POLICY.read_text()), "state": {"model_home_pct":48.5, "market_home_pct":41.7}}
-        questions = {"market_review": {"type": "choice"}}
-        draft = combined_request(review, questions, 3.11, DEFAULT_NOTE, 1)
-        self.assertEqual(draft["state"]["goal_deduction"], 1)
-        self.assertNotIn("goalie_signal", draft["state"])
-        self.assertIn("goalie_signal", draft["questions"])
-        self.assertTrue(all(field.get("desc") for field in draft["decision"]["inputs"].values()))
-        self.assertNotIn("goalie_signal", questions)
-        self.assertNotIn("applied_deduction", review["decision"]["decisions"])
-        with self.assertRaises(ValueError):
-            combined_request(review, questions, 3.11, DEFAULT_NOTE, float('nan'))

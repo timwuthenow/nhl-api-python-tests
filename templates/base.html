@@ -21,7 +21,6 @@
       <a href="/" class="hover:text-gray-300 flex items-center">
         Power Rankings
       </a>
-      <a href="/matchups/reviews" class="hover:text-gray-300">Aityx reviews</a>
       <a href="/matchups" class="hover:text-gray-300">Matchups</a>
       <a href="{{ url_for('matchups.season_moneyline') }}" class="hover:text-gray-300">Moneyline</a>
       <a href="/original-rankings" class="hover:text-gray-300 flex items-center">
@@ -91,7 +90,7 @@
           class="mt-4 text-gray-700"
         >
           {% if request.endpoint == 'elite_rankings' %}
-          <p>Performance uses 45% blended record (60% full-season points percentage / 40% last-ten points percentage), 25% capped goal margin per game, 20% observed five-on-five shot share, and 10% combined net PP/PK. Schedule strength does not affect scores. Preseason odds do not affect scores. PDO is shown for context only.</p>
+          <p>Performance uses 45% blended record (60% full-season points percentage / 40% last-ten points percentage), 23% capped goal margin per game, 22% observed five-on-five shot share, and 10% combined net PP/PK. Schedule strength does not affect scores. Preseason odds do not affect scores. PDO is shown for context only.</p>
           <p class="mt-2">Use Refresh Rankings to fetch the latest completed games. Expand a team to see its score contributions and verified data coverage.</p>
           {% else %}
           <div class="space-y-4">

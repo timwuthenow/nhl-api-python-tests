@@ -2,7 +2,7 @@
 {% set total = cadence.periods[0] %}
 <section id="rank-cadence" class="rank-report">
   <header class="rank-hero"><div><h2>Weekly vs. daily PowerRankings</h2>
-    <p>Same v7 formula, moneyline and Aityx rule. The weekly table updates Monday morning. The daily table includes games through the previous night.</p></div>
+    <p>Same v7 formula, moneyline and ranking rule. The weekly table updates Monday morning. The daily table includes games through the previous night.</p></div>
     <div class="hero-score"><strong>{{ '%+d'|format(total.daily-total.weekly) }}</strong><span>net correct picks with daily rankings</span><small>{{ total.games }} games after Game 10</small></div>
   </header>
   <div class="rank-body">
@@ -17,8 +17,5 @@
     <td>{{ g.market }} · {{ '%.1f'|format(g.market_pct) }}%</td>
     {% for kind in ['weekly','daily'] %}<td><strong>{{ g[kind] }}</strong><br><small>{{ g.away }} #{{ g[kind ~ '_ranks'][0] }} ({{ g[kind ~ '_scores'][0] }})<br>{{ g.home }} #{{ g[kind ~ '_ranks'][1] }} ({{ g[kind ~ '_scores'][1] }})</small></td>{% endfor %}
     <td><span class="result-tag {{ 'gain' if g.daily==g.winner else 'loss' }}">{{ 'Gained' if g.daily==g.winner else 'Lost' }}</span><br>{{ g.winner }} won</td></tr>{% else %}<tr><td colspan="5">The two rules made identical picks for this selection.</td></tr>{% endfor %}</tbody></table></div>
-    {% if cadence.receipt %}<details class="rank-panel"><summary>{{ cadence.receipt.away }} at {{ cadence.receipt.home }} · two live Aityx receipts</summary>
-    <p>Each call used the same decision and archived market price. Only the rank inputs changed. The remaining games were evaluated locally using the same rule.</p>
-    {% for label, run in cadence.receipt.runs.items() %}<details><summary>{{ label|title }} v7 · request and response</summary><pre>{{ run|tojson(indent=2) }}</pre></details>{% endfor %}</details>{% endif %}
   </div>
 </section>

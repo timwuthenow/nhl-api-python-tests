@@ -1,6 +1,6 @@
 import unittest
 
-from matchup_conditional import evaluate, note_request
+from matchup_conditional import evaluate
 from matchup_recap import season_tiebreaks
 
 
@@ -10,9 +10,6 @@ class ConditionalTests(unittest.TestCase):
         self.assertEqual(evaluate(state)["p"],.54)
         for updates in [dict(market=.55),dict(market=.45),dict(goalie=.49),dict(contrary_note=1)]:
             self.assertFalse(evaluate(dict(state,**updates))["use_model"])
-        a,b = (note_request(state,note) for note in ("example one","example two"))
-        self.assertEqual(a["decision"],b["decision"])
-        self.assertEqual(a["questions"],b["questions"])
 
     def test_separate_cohorts_no_hypothetical_grades(self):
         report = season_tiebreaks()

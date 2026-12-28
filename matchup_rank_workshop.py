@@ -22,15 +22,6 @@ def score(inputs, weights):
     return sum(value * weight for value, weight in zip(inputs, weights)) / 100
 
 
-def request_body(inputs, weights):
-    terms = {field: f"{field} * {weight} / 100" for field, weight in zip(FIELDS, weights)}
-    return dict(state=dict(zip(FIELDS, inputs)), decision=dict(
-        name="Daily team performance score " + "-".join(map(str, weights)),
-        inputs={f: dict(type="number", desc=f.replace("_", " ")) for f in FIELDS},
-        decisions={**{f"{f}_points": dict(type="number", expr=expr) for f, expr in terms.items()},
-                   "team_score": dict(type="number", expr=" + ".join(f"{f}_points" for f in terms))}))
-
-
 def daily_features(history, observed, xg):
     teams = {}
     for team, p in team_components(history, observed).items():
@@ -106,5 +97,4 @@ def evaluate(custom=None):
     summaries = [dict(label=n, weights=profiles[n], early=counts(rows, True), late=counts(rows, False))
                  for n,rows in results.items()]
     return dict(selected=selected, active=active, weights=profiles[active], changes=changes,
-                profiles=summaries, fields=FIELDS,
-                decision=request_body([0]*len(FIELDS), profiles[active])["decision"])
+                profiles=summaries, fields=FIELDS)

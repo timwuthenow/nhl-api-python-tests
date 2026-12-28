@@ -1,0 +1,21 @@
+{% macro pick(p, row) -%}
+  {% if p == 0.5 %}<strong>Even · 50.0%</strong>{% else %}<strong>{{ row.home if p > 0.5 else row.away }} · {{ '%.1f'|format(100 * [p,1-p]|max) }}%</strong>{% endif %}
+{%- endmacro %}
+<p class="text-sm my-2">Each percentage is the favorite’s estimated full-game win chance, including overtime. Scores are regulation projections, away team first. Market probabilities remove the sportsbook margin.</p>
+<form action="#forecast-comparison" method="get" class="flex flex-wrap items-end gap-2 my-4">
+  {% for key in ['date','game','home','away','team','season','home_odds','away_odds'] if request.args.get(key) %}<input type="hidden" name="{{ key }}" value="{{ request.args[key] }}">{% endfor %}
+  <label>Sort games by <select name="sort" class="border rounded p-2">{% for key,label in comparison.sorts.items() %}<option value="{{ key }}" {{ 'selected' if comparison.field == key }}>{{ label }}</option>{% endfor %}</select></label>
+  <label>Order <select name="order" class="border rounded p-2"><option value="desc" {{ 'selected' if comparison.direction == 'desc' }}>Highest / latest first</option><option value="asc" {{ 'selected' if comparison.direction == 'asc' }}>Lowest / earliest first</option></select></label>
+  <button type="submit" class="bg-blue-800 text-white rounded px-4 py-2">Sort</button>
+</form>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+  <thead><tr>{% for title in ['Game','PowerRankings','Moneyline','Difference'] %}<th class="p-2">{{ title }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for entry in comparison.rows %}{% set row = entry.row %}
+  <tr class="border-t align-top" {% if row.fixture %}data-game-row{% endif %}><td class="p-2"><small>{{ row.fixture.start.astimezone(eastern).strftime('%I:%M %p ET').lstrip('0') if row.fixture and row.fixture.start else row.day }}{% if row.fixture %} · {{ {'FUT':'Scheduled','PRE':'Pregame','LIVE':'In progress','CRIT':'In progress','OFF':'Final'}.get(row.fixture.status,row.fixture.status) }}{% endif %}</small><br><a data-game-link class="underline text-blue-800 font-semibold" href="{{ url_for('matchups.index',date=row.day,game=row.game_id,sort=comparison.field,order=comparison.direction,_anchor='game-detail') }}">{{ row.away }} @ {{ row.home }}</a>
+  {% if row.graded %}<br>Reg. {{ row.away_reg }}–{{ row.home_reg }} · Final {{ row.away_final }}–{{ row.home_final }}{% endif %}
+  {% if row.superseded %}<br>Fixture changed{% endif %}</td>
+  <td class="p-2">{{ pick(row.model_p,row) }}<br>{{ '%.2f – %.2f'|format(row.away_mean,row.home_mean) }}</td>
+  <td class="p-2">{% if row.market_p is not none %}{{ pick(row.market_p,row) }}<br><small>{{ row.away }} {{ '%+d'|format(row.away_ml) }} / {{ row.home }} {{ '%+d'|format(row.home_ml) }}<br>{{ row.book }} · {{ row.observed[:16]|replace('T',' ') }} UTC</small>{% else %}No pregame quote{% endif %}</td>
+  <td class="p-2">{% if entry.spread is not none %}<strong>{{ '%.1f'|format(100*entry.spread) }} pts</strong> between forecasts{% else %}—{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>

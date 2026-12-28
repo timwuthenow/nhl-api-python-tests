@@ -23,4 +23,3 @@ class SeasonReplayTests(unittest.TestCase):
         self.assertIsNone(season_tiebreaks(season="20252026"))
         report = season_tiebreaks(team="TBL")
         self.assertTrue(all("TBL" in (r["away"],r["home"]) for r in report["splits"]))
-        self.assertIsNone(report["verification"])

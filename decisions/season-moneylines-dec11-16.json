@@ -1,0 +1,1601 @@
+[
+ {
+  "id": 2026020510,
+  "day": "2026-12-11",
+  "start": "2026-12-12T00:00:00Z",
+  "away": "NYR",
+  "home": "DET",
+  "pick": "NYR",
+  "locked": "2026-12-11T12:07:20Z",
+  "odds": [
+   114,
+   -135
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   4
+  ],
+  "espn_event": "401892905",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.756716+00:00",
+  "inputs": {
+   "DET": {
+    "expected_goal_share": 40.845552966972704,
+    "goal_margin": 35.0,
+    "recent_record": 30.0,
+    "season_record": 38.3333,
+    "shot_share": 55.092592592592595,
+    "special_teams": 35.567010309278345
+   },
+   "NYR": {
+    "expected_goal_share": 42.416141175342275,
+    "goal_margin": 31.666666666666664,
+    "recent_record": 35.0,
+    "season_record": 51.612899999999996,
+    "shot_share": 45.31017369727047,
+    "special_teams": 60.14628073451604
+   }
+  }
+ },
+ {
+  "id": 2026020511,
+  "day": "2026-12-11",
+  "start": "2026-12-12T00:00:00Z",
+  "away": "CGY",
+  "home": "PHI",
+  "pick": "PHI",
+  "locked": "2026-12-11T12:07:20Z",
+  "odds": [
+   180,
+   -218
+  ],
+  "price_type": "Archived",
+  "final": [
+   0,
+   4
+  ],
+  "espn_event": "401892906",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.581113+00:00",
+  "inputs": {
+   "CGY": {
+    "expected_goal_share": 37.68048490096328,
+    "goal_margin": 43.33333333333333,
+    "recent_record": 45.0,
+    "season_record": 45.454499999999996,
+    "shot_share": 49.148936170212764,
+    "special_teams": 46.921619701633915
+   },
+   "PHI": {
+    "expected_goal_share": 52.31183312506009,
+    "goal_margin": 46.666666666666664,
+    "recent_record": 40.0,
+    "season_record": 39.393899999999995,
+    "shot_share": 47.474747474747474,
+    "special_teams": 45.82869855394881
+   }
+  }
+ },
+ {
+  "id": 2026020512,
+  "day": "2026-12-11",
+  "start": "2026-12-12T00:00:00Z",
+  "away": "NYI",
+  "home": "CAR",
+  "pick": "CAR",
+  "locked": "2026-12-11T12:07:20Z",
+  "odds": [
+   310,
+   -395
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   3
+  ],
+  "espn_event": "401892907",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.569917+00:00",
+  "inputs": {
+   "CAR": {
+    "expected_goal_share": 72.21214868540345,
+    "goal_margin": 78.33333333333334,
+    "recent_record": 85.0,
+    "season_record": 81.6667,
+    "shot_share": 65.7002457002457,
+    "special_teams": 71.29596185797874
+   },
+   "NYI": {
+    "expected_goal_share": 44.41365950353648,
+    "goal_margin": 40.0,
+    "recent_record": 45.0,
+    "season_record": 54.838699999999996,
+    "shot_share": 44.90022172949003,
+    "special_teams": 56.993887090974454
+   }
+  }
+ },
+ {
+  "id": 2026020513,
+  "day": "2026-12-11",
+  "start": "2026-12-12T03:00:00Z",
+  "away": "LAK",
+  "home": "SJS",
+  "pick": "LAK",
+  "locked": "2026-12-11T12:07:20Z",
+  "odds": [
+   -120,
+   100
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   5
+  ],
+  "espn_event": "401892908",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.396697+00:00",
+  "inputs": {
+   "LAK": {
+    "expected_goal_share": 52.4893780832074,
+    "goal_margin": 65.0,
+    "recent_record": 80.0,
+    "season_record": 50.0,
+    "shot_share": 40.0990099009901,
+    "special_teams": 45.845845845845844
+   },
+   "SJS": {
+    "expected_goal_share": 58.0276476222527,
+    "goal_margin": 26.666666666666668,
+    "recent_record": 35.0,
+    "season_record": 44.2857,
+    "shot_share": 55.19187358916479,
+    "special_teams": 38.983214354620884
+   }
+  }
+ },
+ {
+  "id": 2026020514,
+  "day": "2026-12-12",
+  "start": "2026-12-12T18:00:00Z",
+  "away": "NJD",
+  "home": "BOS",
+  "pick": "NJD",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   -162,
+   136
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   3
+  ],
+  "espn_event": "401892909",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.504460+00:00",
+  "inputs": {
+   "BOS": {
+    "expected_goal_share": 41.74213391266139,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 50.0,
+    "season_record": 61.6667,
+    "shot_share": 48.01104972375691,
+    "special_teams": 49.67741935483872
+   },
+   "NJD": {
+    "expected_goal_share": 59.46441672780631,
+    "goal_margin": 76.66666666666667,
+    "recent_record": 90.0,
+    "season_record": 75.0,
+    "shot_share": 57.18954248366014,
+    "special_teams": 43.86945546339706
+   }
+  }
+ },
+ {
+  "id": 2026020515,
+  "day": "2026-12-12",
+  "start": "2026-12-12T18:00:00Z",
+  "away": "MTL",
+  "home": "CBJ",
+  "pick": "CBJ",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   -135,
+   114
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   2
+  ],
+  "espn_event": "401892910",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.378452+00:00",
+  "inputs": {
+   "CBJ": {
+    "expected_goal_share": 44.192550820864966,
+    "goal_margin": 61.666666666666664,
+    "recent_record": 75.0,
+    "season_record": 50.0,
+    "shot_share": 47.652582159624416,
+    "special_teams": 41.510611735330855
+   },
+   "MTL": {
+    "expected_goal_share": 59.4063009915903,
+    "goal_margin": 30.0,
+    "recent_record": 20.0,
+    "season_record": 54.545500000000004,
+    "shot_share": 64.0,
+    "special_teams": 33.981693363844386
+   }
+  }
+ },
+ {
+  "id": 2026020516,
+  "day": "2026-12-12",
+  "start": "2026-12-12T20:30:00Z",
+  "away": "PIT",
+  "home": "TBL",
+  "pick": "TBL",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   120,
+   -142
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   1
+  ],
+  "espn_event": "401892911",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.201417+00:00",
+  "inputs": {
+   "PIT": {
+    "expected_goal_share": 58.007332014857,
+    "goal_margin": 45.0,
+    "recent_record": 50.0,
+    "season_record": 40.625,
+    "shot_share": 57.38255033557047,
+    "special_teams": 46.53846153846155
+   },
+   "TBL": {
+    "expected_goal_share": 58.33291876026068,
+    "goal_margin": 38.333333333333336,
+    "recent_record": 45.0,
+    "season_record": 61.6667,
+    "shot_share": 57.22741433021807,
+    "special_teams": 38.108407079646014
+   }
+  }
+ },
+ {
+  "id": 2026020517,
+  "day": "2026-12-12",
+  "start": "2026-12-12T20:30:00Z",
+  "away": "WPG",
+  "home": "MIN",
+  "pick": "MIN",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   154,
+   -185
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   3
+  ],
+  "espn_event": "401892912",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.182278+00:00",
+  "inputs": {
+   "MIN": {
+    "expected_goal_share": 63.43139755689711,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 50.0,
+    "season_record": 70.5882,
+    "shot_share": 57.769423558897245,
+    "special_teams": 44.903943377148636
+   },
+   "WPG": {
+    "expected_goal_share": 42.069392812887244,
+    "goal_margin": 60.0,
+    "recent_record": 55.0,
+    "season_record": 54.4118,
+    "shot_share": 39.57871396895787,
+    "special_teams": 44.782608695652186
+   }
+  }
+ },
+ {
+  "id": 2026020518,
+  "day": "2026-12-12",
+  "start": "2026-12-13T00:00:00Z",
+  "away": "ANA",
+  "home": "BUF",
+  "pick": "ANA",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   110,
+   -130
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   3
+  ],
+  "espn_event": "401892913",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.134242+00:00",
+  "inputs": {
+   "ANA": {
+    "expected_goal_share": 50.01000250062515,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 45.0,
+    "season_record": 48.4848,
+    "shot_share": 62.26415094339623,
+    "special_teams": 64.04958677685948
+   },
+   "BUF": {
+    "expected_goal_share": 45.29734337918481,
+    "goal_margin": 60.0,
+    "recent_record": 55.0,
+    "season_record": 50.0,
+    "shot_share": 40.02320185614849,
+    "special_teams": 28.02829354553495
+   }
+  }
+ },
+ {
+  "id": 2026020519,
+  "day": "2026-12-12",
+  "start": "2026-12-13T00:00:00Z",
+  "away": "VGK",
+  "home": "TOR",
+  "pick": "VGK",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   -135,
+   114
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ],
+  "espn_event": "401892914",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.021456+00:00",
+  "inputs": {
+   "TOR": {
+    "expected_goal_share": 46.20306716023268,
+    "goal_margin": 41.666666666666664,
+    "recent_record": 45.0,
+    "season_record": 42.1875,
+    "shot_share": 46.74418604651163,
+    "special_teams": 61.09730848861284
+   },
+   "VGK": {
+    "expected_goal_share": 50.964113551151584,
+    "goal_margin": 58.333333333333336,
+    "recent_record": 70.0,
+    "season_record": 66.6667,
+    "shot_share": 54.88431876606684,
+    "special_teams": 71.13893858079905
+   }
+  }
+ },
+ {
+  "id": 2026020520,
+  "day": "2026-12-12",
+  "start": "2026-12-13T00:00:00Z",
+  "away": "EDM",
+  "home": "OTT",
+  "pick": "EDM",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   124,
+   -148
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   0
+  ],
+  "espn_event": "401892915",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.981970+00:00",
+  "inputs": {
+   "EDM": {
+    "expected_goal_share": 48.82190265486726,
+    "goal_margin": 55.0,
+    "recent_record": 65.0,
+    "season_record": 73.5294,
+    "shot_share": 50.0,
+    "special_teams": 73.04939155332852
+   },
+   "OTT": {
+    "expected_goal_share": 57.40815198271096,
+    "goal_margin": 65.0,
+    "recent_record": 70.0,
+    "season_record": 69.1176,
+    "shot_share": 47.59615384615384,
+    "special_teams": 33.32175925925927
+   }
+  }
+ },
+ {
+  "id": 2026020521,
+  "day": "2026-12-12",
+  "start": "2026-12-13T00:00:00Z",
+  "away": "FLA",
+  "home": "DET",
+  "pick": "FLA",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   -180,
+   150
+  ],
+  "price_type": "Archived",
+  "final": [
+   5,
+   4
+  ],
+  "espn_event": "401892916",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.923737+00:00",
+  "inputs": {
+   "DET": {
+    "expected_goal_share": 44.05505331740197,
+    "goal_margin": 30.0,
+    "recent_record": 25.0,
+    "season_record": 38.709700000000005,
+    "shot_share": 57.72833723653396,
+    "special_teams": 34.404040404040416
+   },
+   "FLA": {
+    "expected_goal_share": 42.012827579295504,
+    "goal_margin": 61.666666666666664,
+    "recent_record": 70.0,
+    "season_record": 64.0625,
+    "shot_share": 53.03030303030303,
+    "special_teams": 57.02422511372049
+   }
+  }
+ },
+ {
+  "id": 2026020522,
+  "day": "2026-12-12",
+  "start": "2026-12-13T00:00:00Z",
+  "away": "UTA",
+  "home": "CHI",
+  "pick": "UTA",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   -218,
+   180
+  ],
+  "price_type": "Archived",
+  "final": [
+   7,
+   1
+  ],
+  "espn_event": "401892917",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:30.962812+00:00",
+  "inputs": {
+   "CHI": {
+    "expected_goal_share": 41.69793621013133,
+    "goal_margin": 41.666666666666664,
+    "recent_record": 50.0,
+    "season_record": 39.393899999999995,
+    "shot_share": 34.029484029484024,
+    "special_teams": 54.826106940401445
+   },
+   "UTA": {
+    "expected_goal_share": 53.55127322780456,
+    "goal_margin": 40.0,
+    "recent_record": 60.0,
+    "season_record": 56.06060000000001,
+    "shot_share": 50.22883295194508,
+    "special_teams": 52.78745644599303
+   }
+  }
+ },
+ {
+  "id": 2026020523,
+  "day": "2026-12-12",
+  "start": "2026-12-13T01:00:00Z",
+  "away": "STL",
+  "home": "DAL",
+  "pick": "DAL",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   160,
+   -192
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   8
+  ],
+  "espn_event": "401892918",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.847180+00:00",
+  "inputs": {
+   "DAL": {
+    "expected_goal_share": 47.70093606639972,
+    "goal_margin": 63.333333333333336,
+    "recent_record": 70.0,
+    "season_record": 66.6667,
+    "shot_share": 48.9795918367347,
+    "special_teams": 70.409604519774
+   },
+   "STL": {
+    "expected_goal_share": 36.15971436808374,
+    "goal_margin": 60.0,
+    "recent_record": 65.0,
+    "season_record": 57.8125,
+    "shot_share": 44.2159383033419,
+    "special_teams": 51.923076923076906
+   }
+  }
+ },
+ {
+  "id": 2026020524,
+  "day": "2026-12-12",
+  "start": "2026-12-13T02:00:00Z",
+  "away": "WSH",
+  "home": "COL",
+  "pick": "COL",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   114,
+   -135
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   0
+  ],
+  "espn_event": "401892919",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.790915+00:00",
+  "inputs": {
+   "COL": {
+    "expected_goal_share": 72.13020473890042,
+    "goal_margin": 66.66666666666667,
+    "recent_record": 80.0,
+    "season_record": 69.35480000000001,
+    "shot_share": 60.92233009708739,
+    "special_teams": 55.95552791167782
+   },
+   "WSH": {
+    "expected_goal_share": 72.7595005029317,
+    "goal_margin": 65.0,
+    "recent_record": 60.0,
+    "season_record": 55.172399999999996,
+    "shot_share": 70.60301507537689,
+    "special_teams": 63.51724137931035
+   }
+  }
+ },
+ {
+  "id": 2026020525,
+  "day": "2026-12-12",
+  "start": "2026-12-13T03:00:00Z",
+  "away": "VAN",
+  "home": "LAK",
+  "pick": "LAK",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   210,
+   -258
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ],
+  "espn_event": "401892920",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.738185+00:00",
+  "inputs": {
+   "LAK": {
+    "expected_goal_share": 50.9392792115835,
+    "goal_margin": 55.0,
+    "recent_record": 70.0,
+    "season_record": 48.2759,
+    "shot_share": 40.521327014218016,
+    "special_teams": 45.89702333065162
+   },
+   "VAN": {
+    "expected_goal_share": 34.24520412559235,
+    "goal_margin": 11.666666666666664,
+    "recent_record": 15.0,
+    "season_record": 20.5882,
+    "shot_share": 40.66666666666667,
+    "special_teams": 10.30769230769232
+   }
+  }
+ },
+ {
+  "id": 2026020526,
+  "day": "2026-12-12",
+  "start": "2026-12-13T03:00:00Z",
+  "away": "NSH",
+  "home": "SEA",
+  "pick": "NSH",
+  "locked": "2026-12-12T12:07:21Z",
+  "odds": [
+   -198,
+   164
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ],
+  "espn_event": "401892921",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.725612+00:00",
+  "inputs": {
+   "NSH": {
+    "expected_goal_share": 50.82625500497609,
+    "goal_margin": 60.0,
+    "recent_record": 60.0,
+    "season_record": 60.9375,
+    "shot_share": 45.73033707865169,
+    "special_teams": 78.25458052073287
+   },
+   "SEA": {
+    "expected_goal_share": 30.148876916269742,
+    "goal_margin": 40.0,
+    "recent_record": 50.0,
+    "season_record": 51.6667,
+    "shot_share": 28.149100257069406,
+    "special_teams": 30.333611342785645
+   }
+  }
+ },
+ {
+  "id": 2026020527,
+  "day": "2026-12-13",
+  "start": "2026-12-13T18:00:00Z",
+  "away": "BOS",
+  "home": "CAR",
+  "pick": "CAR",
+  "locked": "2026-12-13T12:07:20Z",
+  "odds": [
+   360,
+   -470
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   4
+  ],
+  "espn_event": "401892922",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.571172+00:00",
+  "inputs": {
+   "BOS": {
+    "expected_goal_share": 40.864258414498806,
+    "goal_margin": 50.0,
+    "recent_record": 50.0,
+    "season_record": 59.677400000000006,
+    "shot_share": 45.39772727272728,
+    "special_teams": 48.02325581395351
+   },
+   "CAR": {
+    "expected_goal_share": 67.35054491588193,
+    "goal_margin": 75.0,
+    "recent_record": 85.0,
+    "season_record": 82.2581,
+    "shot_share": 60.61320754716981,
+    "special_teams": 72.46708246708249
+   }
+  }
+ },
+ {
+  "id": 2026020528,
+  "day": "2026-12-13",
+  "start": "2026-12-13T23:00:00Z",
+  "away": "CBJ",
+  "home": "NYR",
+  "pick": "CBJ",
+  "locked": "2026-12-13T12:07:20Z",
+  "odds": [
+   110,
+   -130
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   2
+  ],
+  "espn_event": "401892923",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.577844+00:00",
+  "inputs": {
+   "CBJ": {
+    "expected_goal_share": 44.34090445888721,
+    "goal_margin": 53.333333333333336,
+    "recent_record": 65.0,
+    "season_record": 48.3333,
+    "shot_share": 45.192307692307686,
+    "special_teams": 40.50464099007792
+   },
+   "NYR": {
+    "expected_goal_share": 41.23507826652421,
+    "goal_margin": 30.0,
+    "recent_record": 35.0,
+    "season_record": 53.125,
+    "shot_share": 42.42574257425743,
+    "special_teams": 61.54046608592063
+   }
+  }
+ },
+ {
+  "id": 2026020529,
+  "day": "2026-12-13",
+  "start": "2026-12-14T00:00:00Z",
+  "away": "ANA",
+  "home": "TOR",
+  "pick": "ANA",
+  "locked": "2026-12-13T12:07:20Z",
+  "odds": [
+   114,
+   -135
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   3
+  ],
+  "espn_event": "401892924",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.556233+00:00",
+  "inputs": {
+   "ANA": {
+    "expected_goal_share": 45.813772469655305,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 50.0,
+    "season_record": 48.5294,
+    "shot_share": 55.773672055427255,
+    "special_teams": 64.24027403963785
+   },
+   "TOR": {
+    "expected_goal_share": 46.94444444444444,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 55.0,
+    "season_record": 43.9394,
+    "shot_share": 43.5251798561151,
+    "special_teams": 55.381235062832474
+   }
+  }
+ },
+ {
+  "id": 2026020530,
+  "day": "2026-12-13",
+  "start": "2026-12-14T01:00:00Z",
+  "away": "TBL",
+  "home": "STL",
+  "pick": "TBL",
+  "locked": "2026-12-13T12:07:20Z",
+  "odds": [
+   -135,
+   114
+  ],
+  "price_type": "Archived",
+  "final": [
+   7,
+   2
+  ],
+  "espn_event": "401892925",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.491532+00:00",
+  "inputs": {
+   "STL": {
+    "expected_goal_share": 39.48456387902755,
+    "goal_margin": 50.0,
+    "recent_record": 55.0,
+    "season_record": 56.06060000000001,
+    "shot_share": 45.53524804177546,
+    "special_teams": 52.55508874217611
+   },
+   "TBL": {
+    "expected_goal_share": 56.202299786303044,
+    "goal_margin": 33.33333333333333,
+    "recent_record": 40.0,
+    "season_record": 61.290299999999995,
+    "shot_share": 58.59934853420196,
+    "special_teams": 37.0344827586207
+   }
+  }
+ },
+ {
+  "id": 2026020531,
+  "day": "2026-12-14",
+  "start": "2026-12-14T19:00:00Z",
+  "away": "BUF",
+  "home": "OTT",
+  "pick": "OTT",
+  "locked": "2026-12-14T12:07:20Z",
+  "odds": [
+   124,
+   -148
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   3
+  ],
+  "espn_event": "401892926",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.363678+00:00",
+  "inputs": {
+   "BUF": {
+    "expected_goal_share": 52.73192306833158,
+    "goal_margin": 56.66666666666667,
+    "recent_record": 55.0,
+    "season_record": 51.5625,
+    "shot_share": 45.94594594594595,
+    "special_teams": 27.966101694915267
+   },
+   "OTT": {
+    "expected_goal_share": 54.7086368366285,
+    "goal_margin": 61.666666666666664,
+    "recent_record": 65.0,
+    "season_record": 68.57140000000001,
+    "shot_share": 47.02970297029702,
+    "special_teams": 33.31918746109886
+   }
+  }
+ },
+ {
+  "id": 2026020532,
+  "day": "2026-12-14",
+  "start": "2026-12-15T00:00:00Z",
+  "away": "FLA",
+  "home": "PHI",
+  "pick": "FLA",
+  "locked": "2026-12-14T12:07:20Z",
+  "odds": [
+   -122,
+   102
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ],
+  "espn_event": "401892927",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.344494+00:00",
+  "inputs": {
+   "FLA": {
+    "expected_goal_share": 42.94725176259759,
+    "goal_margin": 66.66666666666667,
+    "recent_record": 80.0,
+    "season_record": 65.1515,
+    "shot_share": 50.48780487804878,
+    "special_teams": 57.62283789989286
+   },
+   "PHI": {
+    "expected_goal_share": 53.86974562511273,
+    "goal_margin": 50.0,
+    "recent_record": 40.0,
+    "season_record": 41.1765,
+    "shot_share": 44.71153846153847,
+    "special_teams": 45.88376068376067
+   }
+  }
+ },
+ {
+  "id": 2026020533,
+  "day": "2026-12-14",
+  "start": "2026-12-15T00:30:00Z",
+  "away": "EDM",
+  "home": "MTL",
+  "pick": "EDM",
+  "locked": "2026-12-14T12:07:20Z",
+  "odds": [
+   100,
+   -120
+  ],
+  "price_type": "Archived",
+  "final": [
+   1,
+   4
+  ],
+  "espn_event": "401892928",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.267584+00:00",
+  "inputs": {
+   "EDM": {
+    "expected_goal_share": 52.0635185494188,
+    "goal_margin": 61.666666666666664,
+    "recent_record": 75.0,
+    "season_record": 74.2857,
+    "shot_share": 53.1941031941032,
+    "special_teams": 73.12758640788016
+   },
+   "MTL": {
+    "expected_goal_share": 60.51527860994605,
+    "goal_margin": 36.666666666666664,
+    "recent_record": 30.0,
+    "season_record": 55.8824,
+    "shot_share": 63.85390428211586,
+    "special_teams": 35.42372881355931
+   }
+  }
+ },
+ {
+  "id": 2026020534,
+  "day": "2026-12-14",
+  "start": "2026-12-15T02:00:00Z",
+  "away": "UTA",
+  "home": "COL",
+  "pick": "COL",
+  "locked": "2026-12-14T12:07:20Z",
+  "odds": [
+   130,
+   -155
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ],
+  "espn_event": "401892929",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.373852+00:00",
+  "inputs": {
+   "COL": {
+    "expected_goal_share": 68.46910432129683,
+    "goal_margin": 68.33333333333334,
+    "recent_record": 80.0,
+    "season_record": 67.1875,
+    "shot_share": 57.36972704714642,
+    "special_teams": 55.02714360080316
+   },
+   "UTA": {
+    "expected_goal_share": 54.498996593083504,
+    "goal_margin": 43.33333333333333,
+    "recent_record": 60.0,
+    "season_record": 57.3529,
+    "shot_share": 56.57276995305165,
+    "special_teams": 59.484609878310664
+   }
+  }
+ },
+ {
+  "id": 2026020535,
+  "day": "2026-12-14",
+  "start": "2026-12-15T03:00:00Z",
+  "away": "VAN",
+  "home": "SJS",
+  "pick": "SJS",
+  "locked": "2026-12-14T12:07:20Z",
+  "odds": [
+   180,
+   -218
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   5
+  ],
+  "espn_event": "401892930",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.196903+00:00",
+  "inputs": {
+   "SJS": {
+    "expected_goal_share": 57.27286234306517,
+    "goal_margin": 36.666666666666664,
+    "recent_record": 45.0,
+    "season_record": 45.8333,
+    "shot_share": 56.926406926406926,
+    "special_teams": 39.15165165165166
+   },
+   "VAN": {
+    "expected_goal_share": 39.020889020889015,
+    "goal_margin": 13.333333333333329,
+    "recent_record": 15.0,
+    "season_record": 22.8571,
+    "shot_share": 43.78238341968912,
+    "special_teams": 11.194926970006605
+   }
+  }
+ },
+ {
+  "id": 2026020536,
+  "day": "2026-12-15",
+  "start": "2026-12-16T00:00:00Z",
+  "away": "FLA",
+  "home": "BOS",
+  "pick": "FLA",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -125,
+   105
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ],
+  "espn_event": "401892931",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.059689+00:00",
+  "inputs": {
+   "BOS": {
+    "expected_goal_share": 35.63232245311221,
+    "goal_margin": 40.0,
+    "recent_record": 40.0,
+    "season_record": 57.8125,
+    "shot_share": 39.036827195467424,
+    "special_teams": 48.31097863884747
+   },
+   "FLA": {
+    "expected_goal_share": 47.16095785168902,
+    "goal_margin": 65.0,
+    "recent_record": 75.0,
+    "season_record": 64.7059,
+    "shot_share": 51.44927536231884,
+    "special_teams": 57.95304475421864
+   }
+  }
+ },
+ {
+  "id": 2026020537,
+  "day": "2026-12-15",
+  "start": "2026-12-16T00:00:00Z",
+  "away": "CGY",
+  "home": "BUF",
+  "pick": "BUF",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   124,
+   -148
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   4
+  ],
+  "espn_event": "401892932",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.053962+00:00",
+  "inputs": {
+   "BUF": {
+    "expected_goal_share": 50.14999318212807,
+    "goal_margin": 60.0,
+    "recent_record": 65.0,
+    "season_record": 53.0303,
+    "shot_share": 46.29629629629628,
+    "special_teams": 30.264883293994217
+   },
+   "CGY": {
+    "expected_goal_share": 36.1674477621104,
+    "goal_margin": 40.0,
+    "recent_record": 40.0,
+    "season_record": 44.1176,
+    "shot_share": 49.59016393442623,
+    "special_teams": 46.898263027295286
+   }
+  }
+ },
+ {
+  "id": 2026020538,
+  "day": "2026-12-15",
+  "start": "2026-12-16T00:30:00Z",
+  "away": "LAK",
+  "home": "DET",
+  "pick": "LAK",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -108,
+   -112
+  ],
+  "price_type": "Archived",
+  "final": [
+   0,
+   3
+  ],
+  "espn_event": "401892933",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.996935+00:00",
+  "inputs": {
+   "DET": {
+    "expected_goal_share": 44.929050709492884,
+    "goal_margin": 35.0,
+    "recent_record": 30.0,
+    "season_record": 39.0625,
+    "shot_share": 60.84905660377359,
+    "special_teams": 33.38940690185524
+   },
+   "LAK": {
+    "expected_goal_share": 46.59737479578614,
+    "goal_margin": 53.333333333333336,
+    "recent_record": 60.0,
+    "season_record": 46.6667,
+    "shot_share": 38.787185354691076,
+    "special_teams": 45.520050125313276
+   }
+  }
+ },
+ {
+  "id": 2026020539,
+  "day": "2026-12-15",
+  "start": "2026-12-16T00:00:00Z",
+  "away": "NYR",
+  "home": "NJD",
+  "pick": "NJD",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   205,
+   -250
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ],
+  "espn_event": "401892934",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.828806+00:00",
+  "inputs": {
+   "NJD": {
+    "expected_goal_share": 58.322744599745874,
+    "goal_margin": 85.0,
+    "recent_record": 100.0,
+    "season_record": 75.7576,
+    "shot_share": 55.72082379862701,
+    "special_teams": 46.20596205962062
+   },
+   "NYR": {
+    "expected_goal_share": 45.0312914849232,
+    "goal_margin": 36.666666666666664,
+    "recent_record": 45.0,
+    "season_record": 54.545500000000004,
+    "shot_share": 49.33002481389579,
+    "special_teams": 59.90579503282902
+   }
+  }
+ },
+ {
+  "id": 2026020540,
+  "day": "2026-12-15",
+  "start": "2026-12-16T00:00:00Z",
+  "away": "TBL",
+  "home": "PIT",
+  "pick": "PIT",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -142,
+   120
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   6
+  ],
+  "espn_event": "401892935",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.848303+00:00",
+  "inputs": {
+   "PIT": {
+    "expected_goal_share": 56.560645851570854,
+    "goal_margin": 46.666666666666664,
+    "recent_record": 60.0,
+    "season_record": 42.4242,
+    "shot_share": 55.504587155963314,
+    "special_teams": 48.20208558072636
+   },
+   "TBL": {
+    "expected_goal_share": 52.093654310537985,
+    "goal_margin": 35.0,
+    "recent_record": 40.0,
+    "season_record": 62.5,
+    "shot_share": 58.59934853420196,
+    "special_teams": 42.15686274509804
+   }
+  }
+ },
+ {
+  "id": 2026020541,
+  "day": "2026-12-15",
+  "start": "2026-12-16T00:00:00Z",
+  "away": "CAR",
+  "home": "CBJ",
+  "pick": "CAR",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -278,
+   225
+  ],
+  "price_type": "Archived",
+  "final": [
+   8,
+   2
+  ],
+  "espn_event": "401892936",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.816153+00:00",
+  "inputs": {
+   "CAR": {
+    "expected_goal_share": 71.80634662327094,
+    "goal_margin": 81.66666666666667,
+    "recent_record": 90.0,
+    "season_record": 82.8125,
+    "shot_share": 64.12177985948477,
+    "special_teams": 71.83778029143656
+   },
+   "CBJ": {
+    "expected_goal_share": 40.72895837120524,
+    "goal_margin": 50.0,
+    "recent_record": 55.0,
+    "season_record": 46.7742,
+    "shot_share": 39.83451536643027,
+    "special_teams": 42.36068895643365
+   }
+  }
+ },
+ {
+  "id": 2026020542,
+  "day": "2026-12-15",
+  "start": "2026-12-16T01:00:00Z",
+  "away": "WPG",
+  "home": "STL",
+  "pick": "STL",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -105,
+   -115
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   1
+  ],
+  "espn_event": "401892937",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:29.121404+00:00",
+  "inputs": {
+   "STL": {
+    "expected_goal_share": 42.63947491795592,
+    "goal_margin": 45.0,
+    "recent_record": 45.0,
+    "season_record": 54.4118,
+    "shot_share": 46.3963963963964,
+    "special_teams": 47.7591946090769
+   },
+   "WPG": {
+    "expected_goal_share": 41.68293963254594,
+    "goal_margin": 53.333333333333336,
+    "recent_record": 45.0,
+    "season_record": 52.8571,
+    "shot_share": 41.26637554585153,
+    "special_teams": 45.558153126826426
+   }
+  }
+ },
+ {
+  "id": 2026020543,
+  "day": "2026-12-15",
+  "start": "2026-12-16T01:00:00Z",
+  "away": "SEA",
+  "home": "NSH",
+  "pick": "NSH",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   190,
+   -230
+  ],
+  "price_type": "Archived",
+  "final": [
+   8,
+   2
+  ],
+  "espn_event": "401892938",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.635832+00:00",
+  "inputs": {
+   "NSH": {
+    "expected_goal_share": 47.91906449979284,
+    "goal_margin": 60.0,
+    "recent_record": 60.0,
+    "season_record": 62.1212,
+    "shot_share": 45.78713968957871,
+    "special_teams": 76.1109795563975
+   },
+   "SEA": {
+    "expected_goal_share": 32.81035776185426,
+    "goal_margin": 36.666666666666664,
+    "recent_record": 45.0,
+    "season_record": 51.612899999999996,
+    "shot_share": 28.391959798994975,
+    "special_teams": 32.32596232596231
+   }
+  }
+ },
+ {
+  "id": 2026020544,
+  "day": "2026-12-15",
+  "start": "2026-12-16T01:00:00Z",
+  "away": "TOR",
+  "home": "MIN",
+  "pick": "MIN",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   136,
+   -162
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   3
+  ],
+  "espn_event": "401892939",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.590535+00:00",
+  "inputs": {
+   "MIN": {
+    "expected_goal_share": 61.8452948386218,
+    "goal_margin": 51.666666666666664,
+    "recent_record": 55.0,
+    "season_record": 71.4286,
+    "shot_share": 59.756097560975604,
+    "special_teams": 44.35736677115986
+   },
+   "TOR": {
+    "expected_goal_share": 50.89514764477923,
+    "goal_margin": 46.666666666666664,
+    "recent_record": 50.0,
+    "season_record": 42.6471,
+    "shot_share": 44.31578947368422,
+    "special_teams": 54.53356582388841
+   }
+  }
+ },
+ {
+  "id": 2026020545,
+  "day": "2026-12-15",
+  "start": "2026-12-16T02:00:00Z",
+  "away": "NYI",
+  "home": "UTA",
+  "pick": "UTA",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -112,
+   -108
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   2
+  ],
+  "espn_event": "401892940",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.532079+00:00",
+  "inputs": {
+   "NYI": {
+    "expected_goal_share": 41.00630047031679,
+    "goal_margin": 36.666666666666664,
+    "recent_record": 40.0,
+    "season_record": 54.6875,
+    "shot_share": 45.503211991434696,
+    "special_teams": 55.148005148005154
+   },
+   "UTA": {
+    "expected_goal_share": 53.39270979954375,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 70.0,
+    "season_record": 58.5714,
+    "shot_share": 51.22850122850123,
+    "special_teams": 60.96562099515239
+   }
+  }
+ },
+ {
+  "id": 2026020546,
+  "day": "2026-12-15",
+  "start": "2026-12-16T02:30:00Z",
+  "away": "WSH",
+  "home": "DAL",
+  "pick": "WSH",
+  "locked": "2026-12-15T12:07:18Z",
+  "odds": [
+   -102,
+   -118
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   1
+  ],
+  "espn_event": "401892941",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.602939+00:00",
+  "inputs": {
+   "DAL": {
+    "expected_goal_share": 48.285246990876786,
+    "goal_margin": 66.66666666666667,
+    "recent_record": 70.0,
+    "season_record": 67.7419,
+    "shot_share": 51.477832512315274,
+    "special_teams": 69.09827346371
+   },
+   "WSH": {
+    "expected_goal_share": 72.21836744808445,
+    "goal_margin": 73.33333333333333,
+    "recent_record": 70.0,
+    "season_record": 56.666700000000006,
+    "shot_share": 68.68686868686869,
+    "special_teams": 63.888888888888914
+   }
+  }
+ },
+ {
+  "id": 2026020547,
+  "day": "2026-12-16",
+  "start": "2026-12-17T00:30:00Z",
+  "away": "NYR",
+  "home": "PHI",
+  "pick": "NYR",
+  "locked": "2026-12-16T12:08:08Z",
+  "odds": [
+   130,
+   -155
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   4
+  ],
+  "espn_event": "401892942",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.320969+00:00",
+  "inputs": {
+   "NYR": {
+    "expected_goal_share": 48.235460191981915,
+    "goal_margin": 43.33333333333333,
+    "recent_record": 55.0,
+    "season_record": 55.8824,
+    "shot_share": 51.133501259445836,
+    "special_teams": 59.35960591133005
+   },
+   "PHI": {
+    "expected_goal_share": 54.63001880322973,
+    "goal_margin": 48.333333333333336,
+    "recent_record": 40.0,
+    "season_record": 42.857099999999996,
+    "shot_share": 44.339622641509436,
+    "special_teams": 45.32278027490065
+   }
+  }
+ },
+ {
+  "id": 2026020548,
+  "day": "2026-12-16",
+  "start": "2026-12-17T02:00:00Z",
+  "away": "NYI",
+  "home": "COL",
+  "pick": "COL",
+  "locked": "2026-12-16T12:08:08Z",
+  "odds": [
+   225,
+   -278
+  ],
+  "price_type": "Archived",
+  "final": [
+   3,
+   5
+  ],
+  "espn_event": "401892943",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.345237+00:00",
+  "inputs": {
+   "COL": {
+    "expected_goal_share": 70.00679100676676,
+    "goal_margin": 61.666666666666664,
+    "recent_record": 75.0,
+    "season_record": 66.6667,
+    "shot_share": 58.952879581151834,
+    "special_teams": 52.908740005514204
+   },
+   "NYI": {
+    "expected_goal_share": 41.591782928704816,
+    "goal_margin": 41.666666666666664,
+    "recent_record": 50.0,
+    "season_record": 56.06060000000001,
+    "shot_share": 46.76025917926566,
+    "special_teams": 55.494869248593176
+   }
+  }
+ },
+ {
+  "id": 2026020549,
+  "day": "2026-12-16",
+  "start": "2026-12-17T02:00:00Z",
+  "away": "VAN",
+  "home": "ANA",
+  "pick": "ANA",
+  "locked": "2026-12-16T12:08:08Z",
+  "odds": [
+   200,
+   -245
+  ],
+  "price_type": "Archived",
+  "final": [
+   2,
+   4
+  ],
+  "espn_event": "401892944",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.336355+00:00",
+  "inputs": {
+   "ANA": {
+    "expected_goal_share": 43.0146528945472,
+    "goal_margin": 51.666666666666664,
+    "recent_record": 60.0,
+    "season_record": 50.0,
+    "shot_share": 54.80916030534351,
+    "special_teams": 64.15006947660953
+   },
+   "VAN": {
+    "expected_goal_share": 41.04893318001787,
+    "goal_margin": 13.333333333333329,
+    "recent_record": 15.0,
+    "season_record": 22.2222,
+    "shot_share": 45.811518324607334,
+    "special_teams": 11.517991438158049
+   }
+  }
+ },
+ {
+  "id": 2026020550,
+  "day": "2026-12-16",
+  "start": "2026-12-17T03:00:00Z",
+  "away": "SJS",
+  "home": "VGK",
+  "pick": "VGK",
+  "locked": "2026-12-16T12:08:08Z",
+  "odds": [
+   205,
+   -250
+  ],
+  "price_type": "Archived",
+  "final": [
+   4,
+   3
+  ],
+  "espn_event": "401892945",
+  "book": "DraftKings via ESPN",
+  "retrieved": "2026-12-21T01:35:28.351556+00:00",
+  "inputs": {
+   "SJS": {
+    "expected_goal_share": 56.4184370542752,
+    "goal_margin": 46.666666666666664,
+    "recent_record": 55.0,
+    "season_record": 47.2973,
+    "shot_share": 57.89473684210526,
+    "special_teams": 39.63265306122449
+   },
+   "VGK": {
+    "expected_goal_share": 46.64673913043478,
+    "goal_margin": 56.66666666666667,
+    "recent_record": 70.0,
+    "season_record": 66.1765,
+    "shot_share": 53.93700787401575,
+    "special_teams": 75.54998607630188
+   }
+  }
+ }
+]

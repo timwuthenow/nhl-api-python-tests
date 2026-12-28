@@ -17,8 +17,6 @@
 <button class="bg-blue-800 text-white rounded px-4 py-2">Replay weights</button></form>
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 <p class="rank-note">Use whole percentages totaling 100. The xG input measures the share of five-on-five expected goals a team generated over its previous ten games. It uses the same scale as shot share. Game-level xG from <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a>.</p>
-<details class="rank-panel"><summary>{{ report.active }} · Aityx scoring decision</summary><pre>{{ report.decision|tojson(indent=2) }}</pre></details>
-{% if receipt %}<details class="rank-panel"><summary>Live receipt · {{ receipt.team }} · {{ receipt.day }} · {{ receipt.profile }}</summary><p>Aityx evaluated this saved example. The interactive replay calculates the weighted scores locally.</p><pre>{{ receipt|tojson(indent=2) }}</pre></details>{% endif %}
 <h2>{{ report.active }} versus daily v7</h2><p>{{ report.changes|length }} games changed a rank pick or a rule pick. Each cell shows v7 first and the trial formula second.</p>
 <div class="rank-scroll"><table><thead><tr><th>Game and final</th><th>Rank pick</th><th>Moneyline rule pick</th><th>Trial ranks<br>away / home</th></tr></thead><tbody>
 {% for c in report.changes|reverse %}{% set g=c.trial.game %}<tr><th>{{ g.day }}<br>{{ g.away }} {{ g.away_final }} · {{ g.home }} {{ g.home_final }}</th>{% for k in ['rank','rule'] %}<td>{{ c.base[k] }} → {{ c.trial[k] }}{% if c.base[k]!=c.trial[k] %}<br><span class="result-tag {{ 'gain' if c.trial[k]==g.winner else 'loss' }}">{{ 'Gained' if c.trial[k]==g.winner else 'Lost' }}</span>{% endif %}</td>{% endfor %}<td>#{{ c.trial.ar }} / #{{ c.trial.hr }}</td></tr>{% endfor %}

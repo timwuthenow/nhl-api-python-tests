@@ -15,3 +15,4 @@ output/matchup_forecasts.sqlite3*
 *.sqlite3*
 *.db
 output/observed-games/
+output/retired-reviews/

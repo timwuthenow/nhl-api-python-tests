@@ -71,23 +71,15 @@ def refresh_forecasts():
     snapshot, stale = load_games()
     records = forecast_records(snapshot, stale)
     if not stale:
-        import os
-        from matchup_goalies import run_slate
-        key = os.getenv("AITYX_API_KEY")
-        from matchup_nightly_totals import capture
-        capture(snapshot, records, key)
         capture_market(snapshot, records)
         from matchup_rank_trial import capture as capture_rank_trial
         import requests
         import logging
         try:
-            capture_rank_trial(snapshot, records, key)
+            capture_rank_trial(snapshot, records)
         except (requests.RequestException, KeyError, ValueError, OSError) as exc:
-            logging.warning("Daily ranking trial deferred (%s)", type(exc).__name__)
-        if key:
-            run_slate(snapshot, records, key)
-            from matchup_tiebreak import capture_splits
-            capture_splits(snapshot, records, key)
+            logging.warning("Daily ranking trial deferred (%s, HTTP %s)", type(exc).__name__,
+                            getattr(getattr(exc, "response", None), "status_code", None))
 
 
 def slate_report(snapshot, records, day):

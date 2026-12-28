@@ -58,8 +58,15 @@ def capture_market(snapshot, records):
         logging.getLogger(__name__).warning("Moneyline capture unavailable: %s", exc)
         return
     observed = datetime.now(timezone.utc)
+    quotes = dict(paired_quotes(events, observed))
+    unmatched = pending.keys() - quotes.keys()
+    if unmatched:
+        logging.getLogger(__name__).warning(
+            "Missing pregame DraftKings matches for %s: %d pending, %d ESPN events, "
+            "%d valid pairs, unmatched NHL game IDs %s", day, len(pending), len(events),
+            len(quotes), sorted(pending[k][0] for k in unmatched))
     with open_store() as execute:
-        for identity, quote in paired_quotes(events, observed):
+        for identity, quote in quotes.items():
             if identity in pending:
                 execute("""INSERT INTO matchup_moneylines VALUES (?,?,?,?,?,?,?,?,?,?)
                            ON CONFLICT DO NOTHING""",

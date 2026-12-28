@@ -7,3 +7,4 @@ venv
 *.sqlite3*
 __pycache__
 output/observed-games
+output/retired-reviews/

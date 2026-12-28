@@ -14,7 +14,7 @@
       <div class="rank-card negative"><span>Winners lost</span><b>−{{ total.flips-total.gains }}</b><small>The market favorite won</small></div>
     </div>
     <h3>Did the improvement hold up?</h3>
-    <div class="rank-scroll"><table class="periods"><caption class="sr-only">Correct winner picks by period</caption><thead><tr><th>Period</th><th>Games</th><th>Ranks alone</th><th>Market alone</th><th>Aityx rule</th><th>Rule vs. market</th></tr></thead><tbody>
+    <div class="rank-scroll"><table class="periods"><caption class="sr-only">Correct winner picks by period</caption><thead><tr><th>Period</th><th>Games</th><th>Ranks alone</th><th>Market alone</th><th>Ranking rule</th><th>Rule vs. market</th></tr></thead><tbody>
     {% for p in rule.periods %}<tr><th>{{ p.label }}</th><td>{{ p.n }}</td><td>{{ p.ranks }}</td><td>{{ p.market }}</td><td><strong>{{ p.rule }}</strong></td><td>{{ delta(p.rule-p.market) }}</td></tr>{% endfor %}</tbody></table></div>
     <p class="rank-note">Counts are correct winner picks. Both teams had played ten games. Rankings use the most recent export dated before each game. The later period starts November 13 and was also part of earlier season analyses.</p>
     <div class="rank-toolbar"><h3>Changed picks</h3><label>Show <select id="rank-outcome"><option value="all">All changes ({{ total.flips }})</option><option value="gain">Gained winners ({{ total.gains }})</option><option value="loss">Lost winners ({{ total.flips-total.gains }})</option></select></label></div>
@@ -25,11 +25,6 @@
       <div><span class="result-tag {{ 'gain' if g.correct else 'loss' }}">{{ '✓ Gained' if g.correct else '− Lost' }}</span><small>{{ g.winner }} won</small></div>
     </article>{% else %}<p>No changed picks for this selection.</p>{% endfor %}</div>
     <p id="rank-empty" hidden>No games with this outcome.</p>
-    {% if rule.demo %}{% set d=rule.demo %}
-    <details class="rank-panel"><summary>Pregame picks · {{ d.day }} <small>{{ d.games|length }} games</small></summary>
-      <p>Ranking export {{ d.export }} · saved {{ d.captured[:19] }} UTC.</p>
-      <div class="rank-scroll"><table><thead><tr><th>Game</th><th>Market</th><th>Rule pick</th><th>Result</th></tr></thead><tbody>{% for g in d.games %}<tr><th>{{ g.away }} at {{ g.home }}</th><td>{{ g.market }}</td><td>{{ g.decision }}{{ ' · flipped' if g.flip }}</td><td>{% if g.winner %}{{ g.away_final }}–{{ g.home_final }} · {{ g.winner }} won · {{ 'Hit' if g.winner==g.decision else 'Miss' }}{% else %}{{ g.status }}{% endif %}</td></tr>{% endfor %}</tbody></table></div></details>
-    {% for r in d.receipts %}<details class="rank-panel"><summary>{{ r.label }} · {{ r.game }} <small>Aityx receipt</small></summary><pre>{{ r|tojson(indent=2) }}</pre></details>{% endfor %}{% endif %}
   </div>
 </section>
 <script src="{{ url_for('static',filename='rank-results.js') }}" defer></script>

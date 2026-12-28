@@ -1,6 +1,6 @@
 import unittest
 from app import app
-from matchup_rank_workshop import V7, evaluate, request_body
+from matchup_rank_workshop import V7, evaluate
 
 
 class RankWorkshopTest(unittest.TestCase):
@@ -9,7 +9,6 @@ class RankWorkshopTest(unittest.TestCase):
         self.assertEqual(report["changes"], [])
         self.assertEqual(report["profiles"][0]["late"]["rule"], 79)
         self.assertEqual(report["selected"], max(report["profiles"][:-1], key=lambda p: p["early"]["rank"])["label"])
-        self.assertEqual(report["decision"], request_body([50]*6, V7)["decision"])
 
     def test_invalid_weights(self):
         with app.test_client() as client:

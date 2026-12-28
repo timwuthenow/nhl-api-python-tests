@@ -3,7 +3,7 @@ import json
 from collections import Counter, defaultdict
 
 from forecast_store import open_store
-from matchup_rank_trial import ROOT, quality_replay
+from matchup_rank_trial import PROMOTION_DAY, ROOT, quality_replay
 from matchup_market import instant
 
 STAKE = 10
@@ -16,8 +16,9 @@ def season_games():
         games[g["id"]] = dict(id=g["id"], day=g["day"], away=g["away"], home=g["home"],
                               pick=r["leader"], locked=None, odds=g["odds"], price_type="Archived",
                               final=[g["away_final"],g["home_final"]])
-    for g in json.loads((ROOT/"season-moneylines-dec04-10.json").read_text()):
-        games[g["id"]] = g
+    for filename in ("season-moneylines-dec04-10.json", "season-moneylines-dec11-16.json"):
+        for g in json.loads((ROOT / filename).read_text()):
+            games[g["id"]] = g
     with open_store() as db:
         rows = db("""SELECT f.game_id,f.start_utc,f.away,f.home,p.pick,p.captured,
                             q.away_ml,q.home_ml,q.observed,r.away_final,r.home_final,
@@ -52,7 +53,10 @@ def season_games():
 
 
 def report(games, scope):
-    rows = [dict(g) for g in games if scope=="all" or bool(g["locked"])==(scope=="locked")]
+    if scope == "promoted":
+        rows = [dict(g) for g in games if g["locked"] and g["day"] >= PROMOTION_DAY]
+    else:
+        rows = [dict(g) for g in games if scope=="all" or bool(g["locked"])==(scope=="locked")]
     daily = defaultdict(Counter)
     overall = Counter()
     for g in rows:

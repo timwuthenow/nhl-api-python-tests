@@ -26,7 +26,7 @@ from functools import partial
 from nhl_rankings_calculator import RankingsCalculator
 from nhl_game_processor import GameProcessor
 from nhl_stats_fetcher import NHLStatsFetcher
-from elite_rankings_calculator import get_ultimate_rankings
+from elite_rankings_calculator import ELITE_MODEL_VERSION, get_ultimate_rankings
 from rankings_jobs import rankings_job
 from database_manager import DatabaseManager, snapshot_time
 from reddit_parser import RedditPowerRankingsParser
@@ -1030,7 +1030,7 @@ def create_app():
                 db_manager = DatabaseManager()
                 elite_df = db_manager.get_latest_rankings("ultimate")
                 
-                if elite_df.empty or "model_version" not in elite_df or not elite_df["model_version"].eq("v7").all():
+                if elite_df.empty or "model_version" not in elite_df or not elite_df["model_version"].eq(ELITE_MODEL_VERSION).all():
                     if rankings_job.status()['state'] == 'idle':
                         rankings_job.start(get_ultimate_rankings)
                     return render_template('rankings_loading.html')
@@ -1388,7 +1388,7 @@ def create_app():
 
         # Local database inspection only; never block worker boot on NHL requests.
         existing = DatabaseManager().get_latest_rankings('ultimate')
-        if existing.empty or 'model_version' not in existing or not existing['model_version'].eq('v7').all():
+        if existing.empty or 'model_version' not in existing or not existing['model_version'].eq(ELITE_MODEL_VERSION).all():
             if rankings_job.status()['state'] == 'idle':
                 rankings_job.start(get_ultimate_rankings)
 

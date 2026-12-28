@@ -34,6 +34,9 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+ELITE_MODEL_VERSION = 'v7.1'
+
+
 class UltimateRankingsCalculator:
     def __init__(self):
         """Initialize the Elite Rankings Calculator."""
@@ -51,7 +54,7 @@ class UltimateRankingsCalculator:
         self.special_teams = {}
         self.recent_games = {}
         self.prefetched_games = {}
-        self.weights = {'record': .45, 'goal_margin': .25, 'shot_share': .20, 'special_teams': .10}
+        self.weights = {'record': .45, 'goal_margin': .23, 'shot_share': .22, 'special_teams': .10}
 
     def get_nhl_standings(self):
         """Fetch current NHL standings from NHL API."""
@@ -532,10 +535,11 @@ class UltimateRankingsCalculator:
         self.recent_games[team_code] = games
         observed = self.observed_metrics.team(team_code, games)
         components = performance_components(team_code, games, team_strength, observed, self.special_teams.get(team_code, {}),
-                                            season_points_pct=standing["p_pct"] if standing["gp"] else 50)
+                                            season_points_pct=standing["p_pct"] if standing["gp"] else 50,
+                                            margin_weight=self.weights["goal_margin"], shot_weight=self.weights["shot_share"])
         self.score_details[team_code] = {**observed, **components,
-                                      'season_games_played': standing['gp'], 'model_version': 'v7'}
-        return round(blend_preseason_score(team_code, components['performance_score'], standing['gp']), 1)
+                                      'season_games_played': standing['gp'], 'model_version': ELITE_MODEL_VERSION}
+        return blend_preseason_score(team_code, components['performance_score'], standing['gp'])
 
     def calculate_streak_bonus(self, streak):
         """Calculate bonus/penalty for current streak."""
@@ -705,7 +709,7 @@ def get_ultimate_rankings(basic_rankings_file=None):
 
         # Create DataFrame and sort by ultimate score
         ultimate_df = pd.DataFrame(ultimate_rankings)
-        ultimate_df = ultimate_df.sort_values("ultimate_score", ascending=False).reset_index(drop=True)
+        ultimate_df = ultimate_df.sort_values(["ultimate_score", "team"], ascending=[False, True]).reset_index(drop=True)
         ultimate_df["ultimate_rank"] = ultimate_df.index + 1
 
         if len(ultimate_df) != 32 or ultimate_df["team"].nunique() != 32:

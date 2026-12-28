@@ -55,13 +55,9 @@ def replay_recap(slate):
             p = hi/(hi+ai)
             item.update(away_ml=away_ml, home_ml=home_ml, source=url, market_brier=(p-outcome)**2,
                         market_pick=r["home"] if p >= .5 else r["away"], market_correct=(p >= .5) == outcome)
-            evidence = GOALIE_ARCHIVE["games"].get(str(g["id"]))
-            if (evidence and g.get("gameDate") == GOALIE_ARCHIVE["stats_before"]
-                    and all(evidence[side]["team"] == r[side] for side in ("away", "home"))):
-                item["replay"] = goalie_replay(r, evidence, p, row["winner"])
         results.append(item)
     paired = [r for r in results if "source" in r]
-    return dict(rows=results, has_goalies=any("replay" in game for game in results), hits=sum(r["correct"] for r in results), paired=len(paired),
+    return dict(rows=results, hits=sum(r["correct"] for r in results), paired=len(paired),
                 model_hits=sum(r["correct"] for r in paired), market_hits=sum(r["market_correct"] for r in paired),
                 model_brier=sum(r["brier"] for r in paired)/len(paired) if paired else None,
                 market_brier=sum(r["market_brier"] for r in paired)/len(paired) if paired else None)
@@ -97,29 +93,32 @@ def summarize_tiebreaks(rows):
                            brier=loss/len(splits) if splits else None))
     return dict(games=len(rows), covered=sum("skip" not in r for r in rows), splits=splits, scores=scores)
 
-def season_tiebreaks(team="", season=""):
+def season_replay(team="", season="", *, include_splits=False):
     path = Path(__file__).parent / "decisions/replay-season-2026-12-02.json"
     if not path.exists() or (season and season != "20262027"):
         return None
     archive = json.loads(path.read_text())
     rows = [r for r in archive["rows"] if not team or team in (r["away"], r["home"])]
-    report = summarize_tiebreaks(rows)
-    flips = [r for r in report["splits"] if r["heavy"]["team"] != r["current"]["team"]]
-    earlier = summarize_tiebreaks([r for r in rows if r["day"] < "2026-11-26"])
-    receipt_path = path.with_name("replay-season-2026-12-02-receipt.json")
-    receipt = json.loads(receipt_path.read_text()) if not team and receipt_path.exists() else None
-    missing = sorted({r["skip"] for r in rows if "skip" in r})
-    from matchup_conditional import experiment, scoreboard, weekly_rank_comparison
-    conditional = experiment(report["splits"])
-    conditional["receipts"] = json.loads(path.with_name("conditional-routing-v1-receipts.json").read_text()) if not team else {}
+    from matchup_conditional import weekly_rank_comparison
     from matchup_rank_market import compare
     ranks = weekly_rank_comparison(rows)
     rank_rule = compare(rows, ranks["rows"])
     from matchup_rank_cadence import report as cadence_report
     rank_rule["cadence"] = cadence_report(rank_rule["games"])
-    demo_path = path.with_name("weekly-rank-market-demo.json")
-    rank_rule["demo"] = json.loads(demo_path.read_text()) if demo_path.exists() and not team else None
+    if not include_splits:
+        return dict(rank_rule=rank_rule)
+    report = summarize_tiebreaks(rows)
+    flips = [r for r in report["splits"] if r["heavy"]["team"] != r["current"]["team"]]
+    earlier = summarize_tiebreaks([r for r in rows if r["day"] < "2026-11-26"])
+    missing = sorted({r["skip"] for r in rows if "skip" in r})
+    from matchup_conditional import experiment, scoreboard
+    conditional = experiment(report["splits"])
     report.update(weekly_ranks=ranks, rank_rule=rank_rule, conditional=conditional, scoreboard=scoreboard(rows), missing=missing, flips=flips, gained=sum(r["heavy"]["correct"] for r in flips),
                   lost=sum(r["current"]["correct"] for r in flips), earlier=earlier,
-                  through=archive["through"], finals=archive["finals"], verification=receipt)
+                  through=archive["through"], finals=archive["finals"])
     return report
+
+
+
+def season_tiebreaks(team="", season=""):
+    return season_replay(team, season, include_splits=True)

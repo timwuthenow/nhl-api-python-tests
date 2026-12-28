@@ -5,7 +5,7 @@ import json
 import logging
 import math
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from functools import lru_cache
 
 import requests
@@ -15,7 +15,6 @@ from matchup_forecasts import EASTERN, fixture_key
 from matchup_market import SCOREBOARD, ESPN_CODES, instant
 from matchup_rank_cadence import SOURCE
 from matchup_rank_workshop import FIELDS, ROOT, counts, daily_features, picks, score
-from matchup_usage import lock_budget, reserve_locked
 from ranking_metrics import ObservedMetrics
 
 FROZEN = (15, 20, 25, 10, 10, 20)
@@ -40,6 +39,10 @@ def restore_opening_slate():
         for name in ("matchup_forecasts", "matchup_moneylines", "rank_trial_picks",
                      "rank_quality_picks", "rank_trial_lines", "rank_return_picks"):
             for row in archive[name]:
+                if name == "rank_trial_picks":
+                    db("""INSERT INTO rank_trial_picks (game_id,recorded,captured,evidence)
+                          VALUES (?,?,?,?) ON CONFLICT DO NOTHING""", row[:4])
+                    continue
                 placeholders = ",".join("?" for _ in row)
                 db(f"INSERT INTO {name} VALUES ({placeholders}) ON CONFLICT DO NOTHING", row)
 
@@ -62,15 +65,25 @@ def trials():
     return results
 
 
-def stats_report(report, day, n):
+def stats_report(report, day):
     rows = {}
-    for start in range(0, n*2, 100):
-        response = requests.get("https://api.nhle.com/stats/rest/en/team/"+report, params={
-            "isGame":"true", "limit":100, "start":start, "sort":'[{"property":"gameId"},{"property":"teamId"}]',
-            "cayenneExp":f'seasonId=20262027 and gameTypeId=2 and gameDate>="{FIRST_DAY}" and gameDate<"{day}"'}, timeout=25)
+    start = 0
+    while True:
+        response = requests.get("https://api.nhle.com/stats/rest/en/team/" + report, params={
+            "isGame": "true", "isAggregate": "false", "limit": 100, "start": start,
+            "sort": '[{"property":"gameId","direction":"ASC"},{"property":"teamId","direction":"ASC"}]',
+            "cayenneExp": "gameTypeId=2 and seasonId<=20262027 and seasonId>=20262027",
+        }, timeout=25)
         response.raise_for_status()
-        rows.update({(r["gameId"],r["teamId"]):r for r in response.json()["data"]})
-    return rows
+        page = response.json()
+        for row in page["data"]:
+            if FIRST_DAY <= row["gameDate"] < day:
+                rows[row["gameId"], row["teamId"]] = row
+        start += len(page["data"])
+        if start >= page["total"]:
+            return rows
+        if not page["data"]:
+            raise ValueError("Incomplete NHL special-teams report")
 
 
 def morning_table(games, day):
@@ -84,7 +97,7 @@ def morning_table(games, day):
     extra = [g for g in games if FIRST_DAY <= g["gameDate"] < day and g.get("gameType")==2
              and g.get("gameState") in ("OFF","FINAL")]
     if extra:
-        pp, pk = (stats_report(report, day, len(extra)) for report in ("powerplay","penaltykill"))
+        pp, pk = (stats_report(report, day) for report in ("powerplay","penaltykill"))
         needed = {str(g["id"]):g for g in extra}
         with requests.get(MP_SOURCE, stream=True, timeout=(8,90)) as response:
             response.raise_for_status()
@@ -129,39 +142,8 @@ def side(row, label):
     return row["home"] if row["teams"][row["home"]][label]["rank"] < row["teams"][row["away"]][label]["rank"] else row["away"]
 
 
-def audit_body(row):
-    state = {f"{label}_{s}_rank":row["teams"][row[s]][label]["rank"]
-             for label in ("frozen","challenger") for s in ("home","away")}
-    return dict(state=state,decision=dict(name="Frozen and challenger rank picks v1",
-        inputs={k:dict(type="number",desc=k.replace("_"," ")) for k in state},
-        decisions={label+"_home":dict(type="number",expr=f"if {label}_home_rank < {label}_away_rank then 1 else 0")
-                   for label in ("frozen","challenger")}))
-
-
 def now():
     return datetime.now(timezone.utc)
-
-
-def audit(identity, row, start, key):
-    body = audit_body(row)
-    with open_store() as db:
-        lock_budget(db)
-        prior = db("SELECT receipt,attempts,attempted FROM rank_trial_picks WHERE game_id=? AND recorded=?",identity).fetchone()
-        if (now() >= start or prior[0] or prior[1]>=3 or
-                (prior[2] and now()-instant(prior[2]) < timedelta(minutes=5))):
-            return
-        reserve_locked(db,1)
-        db("UPDATE rank_trial_picks SET attempts=attempts+1,attempted=? WHERE game_id=? AND recorded=?",(now().isoformat(),*identity))
-    response = requests.post("https://api.aityx.ai/v1/systemone",json=body,headers={"Authorization":"Bearer "+key},
-                             timeout=(5,25),allow_redirects=False)
-    response.raise_for_status()
-    raw = response.json()
-    if (key in response.text or raw.get("decision_error") or any(raw["receipt"]["decisions"][label+"_home"]["value"]
-            != int(side(row,label)==row["home"]) for label in ("frozen","challenger"))):
-        raise ValueError("Rank comparison receipt mismatch")
-    with open_store() as db:
-        db("UPDATE rank_trial_picks SET receipt=? WHERE game_id=? AND recorded=?",
-           (json.dumps(dict(request=body,response=raw,returned=now().isoformat())),*identity))
 
 
 def capture_lines(day, pending):
@@ -226,7 +208,7 @@ def quality_summary(team, season):
     return totals, [r for r in rows if r["quality"] != r["frozen"]]
 
 
-def capture(snapshot, records, key=None):
+def capture(snapshot, records):
     day=now().astimezone(EASTERN).date().isoformat()
     if snapshot["season"]!="20262027" or day<FIRST_DAY:
         return
@@ -264,12 +246,6 @@ def capture(snapshot, records, key=None):
                    (*identity,stamp.isoformat(),quality_pick,json.dumps(evidence)))
             db("INSERT INTO rank_trial_picks (game_id,recorded,captured,evidence) VALUES (?,?,?,?) ON CONFLICT DO NOTHING",
                (*identity,stamp.isoformat(),json.dumps(row)))
-            row=json.loads(db("SELECT evidence FROM rank_trial_picks WHERE game_id=? AND recorded=?",identity).fetchone()[0])
-        if key and side(row,"frozen")!=side(row,"challenger"):
-            try:
-                audit(identity,row,start,key)
-            except (requests.RequestException,ValueError,KeyError) as exc:
-                logging.warning("Rank trial receipt deferred for %s (%s)",identity[0],type(exc).__name__)
 
 
 def total_result(projected, line, actual):
@@ -294,8 +270,8 @@ def total_summary(rows):
 
 def history(games, team="", season=""):
     with open_store() as db:
-        picks_by_id={(gid,stamp):(json.loads(e),json.loads(r) if r else None,c) for gid,stamp,e,r,c in
-                     db("SELECT game_id,recorded,evidence,receipt,captured FROM rank_trial_picks")}
+        picks_by_id={(gid,stamp):(json.loads(e),c) for gid,stamp,e,c in
+                     db("SELECT game_id,recorded,evidence,captured FROM rank_trial_picks")}
         leaders={(gid,stamp):(pick,captured) for gid,stamp,pick,captured in db("SELECT game_id,recorded,pick,captured FROM rank_return_picks")}
         quality={(gid,stamp):pick for gid,stamp,pick in db("SELECT game_id,recorded,pick FROM rank_quality_picks")}
         lines={(gid,stamp):line for gid,stamp,line in db("SELECT game_id,recorded,line FROM rank_trial_lines")}
@@ -313,7 +289,7 @@ def history(games, team="", season=""):
             forward_totals.append(dict(day=g["day"],home=g["home"],away=g["away"],line=line,projected=projected,
                                        actual=actual,result=total_result(projected,line,actual)))
         if identity in picks_by_id:
-            row,receipt,stamp=picks_by_id[identity]
+            row,stamp=picks_by_id[identity]
             winner=(g["home"] if g["home_final"]>g["away_final"] else g["away"]) if g["graded"] else None
             leader, locked = leaders.get(identity,(None,None))
             price = (g["home_ml"] if leader==g["home"] else g["away_ml"]) if leader else None
@@ -321,7 +297,7 @@ def history(games, team="", season=""):
             if winner and price:
                 profit = (price/10 if price>0 else 1000/-price) if leader==winner else -10
             live.append(dict(game=g,leader=leader,locked=locked,price=price,profit=profit,quality=quality.get(identity),frozen=side(row,"frozen"),challenger=side(row,"challenger"),
-                             winner=winner,receipt=receipt,evidence=row,stamp=stamp))
+                             winner=winner,evidence=row,stamp=stamp))
     totals=json.loads((ROOT/"rank-trial-market-totals.json").read_text())
     totals=[dict(r,result=total_result(r["projected"],r["line"],r["actual"])) for r in totals
             if (not team or team in (r["away"],r["home"])) and season in ("","20262027")]
@@ -336,5 +312,4 @@ def history(games, team="", season=""):
                 split_hits=[sum(r[k]==r["winner"] for r in splits) for k in ("frozen","challenger")],
                 trials=trials(),challenger=CHALLENGER,totals=total_summary(totals),observations=totals,forward=forward_totals,
                 forward_summary=total_summary(forward_totals),
-                misses=sorted(totals,key=lambda r:abs(r["actual"]-r["projected"]),reverse=True)[:10],
-                example=json.loads((ROOT/"rank-trial-replay-receipt.json").read_text()))
+                misses=sorted(totals,key=lambda r:abs(r["actual"]-r["projected"]),reverse=True)[:10])

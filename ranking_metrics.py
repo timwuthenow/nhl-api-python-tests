@@ -138,7 +138,8 @@ def scoring_shot_share(observed):
     return 50 + (share - 50) * coverage
 
 
-def performance_components(team, games, strengths, observed, special_teams=None, season_points_pct=None):
+def performance_components(team, games, strengths, observed, special_teams=None, season_points_pct=None, *,
+                           margin_weight=.25, shot_weight=.20):
     margins = []
     points = 0
     for game in games:
@@ -165,10 +166,10 @@ def performance_components(team, games, strengths, observed, special_teams=None,
     shot_score = max(0, min(100, 50 + (share - 50) * 2)) if share is not None else 50
     schedule = 0.0  # Schedule remains descriptive and never changes rank.
     special = combined_special_teams(special_teams or {})
-    performance = max(0, min(100, .45 * record + .25 * margin_score + .20 * shot_score + .10 * special["special_teams_score"]))
+    performance = max(0, min(100, .45 * record + margin_weight * margin_score + shot_weight * shot_score + .10 * special["special_teams_score"]))
     return dict(**special, season_points_percentage=season_record, recent_points_percentage=recent_record,
                 season_record_component=.27 * season_record, recent_record_component=.18 * recent_record,
                 special_teams_component=.10 * special["special_teams_score"],
                 performance_score=performance, scoring_shot_share_5v5=share, capped_goal_diff_per_game=margin,
                 schedule_adjustment=schedule, record_component=.45 * record,
-                margin_component=.25 * margin_score, shot_component=.20 * shot_score)
+                margin_component=margin_weight * margin_score, shot_component=shot_weight * shot_score)

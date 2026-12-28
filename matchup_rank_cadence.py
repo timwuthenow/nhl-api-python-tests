@@ -85,7 +85,4 @@ def report(fixtures):
         changes = [g for g in group if g["daily"] != g["weekly"]]
         gains = sum(g["daily"] == g["winner"] for g in changes)
         periods.append(dict(name=name, games=len(group), **hits, gains=gains, losses=len(changes)-gains))
-    receipt = json.loads((ROOT / "rank-cadence-receipts-2026-12-02.json").read_text())
-    if not any(g["id"] == receipt["game_id"] for g in rows):
-        receipt = None
-    return dict(periods=periods, receipt=receipt, changes=[g for g in reversed(rows) if g["daily"] != g["weekly"]])
+    return dict(periods=periods, changes=[g for g in reversed(rows) if g["daily"] != g["weekly"]])

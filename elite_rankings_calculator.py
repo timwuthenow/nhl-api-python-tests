@@ -34,7 +34,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-ELITE_MODEL_VERSION = 'v7.1'
+ELITE_MODEL_VERSION = 'v7.2'
 
 
 class UltimateRankingsCalculator:
@@ -536,7 +536,8 @@ class UltimateRankingsCalculator:
         observed = self.observed_metrics.team(team_code, games)
         components = performance_components(team_code, games, team_strength, observed, self.special_teams.get(team_code, {}),
                                             season_points_pct=standing["p_pct"] if standing["gp"] else 50,
-                                            margin_weight=self.weights["goal_margin"], shot_weight=self.weights["shot_share"])
+                                            margin_weight=self.weights["goal_margin"], shot_weight=self.weights["shot_share"],
+                                            margin_cap=5)
         self.score_details[team_code] = {**observed, **components,
                                       'season_games_played': standing['gp'], 'model_version': ELITE_MODEL_VERSION}
         return blend_preseason_score(team_code, components['performance_score'], standing['gp'])
@@ -619,8 +620,11 @@ def get_ultimate_rankings(basic_rankings_file=None):
         # Calculate team strengths
         team_strength = calculator.calculate_opponent_strength(standings)
 
-        special_teams = fetch_special_teams() if any(t["gp"] for t in standings) else {}
-
+        active = {t["team"] for t in standings if t["gp"]}
+        special_teams = fetch_special_teams() if active else {}
+        missing = active.difference(special_teams)
+        if missing:
+            raise ValueError(f"Incomplete special-teams reports for {sorted(missing)}. Preserving previous rankings.")
         calculator.special_teams = special_teams
 
         # Fetch schedules once, then overlap independent play-by-play I/O.

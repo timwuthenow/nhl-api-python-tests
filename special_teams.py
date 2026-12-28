@@ -1,4 +1,4 @@
-"""Official season-to-date special teams, displayed as context only."""
+"""Official season-to-date special teams, for the live rankings."""
 import logging
 import requests
 from season_config import CURRENT_SEASON
@@ -31,7 +31,8 @@ def fetch_special_teams():
         for report in ('powerplay','penaltykill'):
             response=session.get('https://api.nhle.com/stats/rest/en/team/'+report,params={
                 'isAggregate':'false','isGame':'false','start':0,'limit':100,
-                'cayenneExp':f'seasonId={CURRENT_SEASON} and gameTypeId=2'},timeout=20)
+                'sort': '[{"property":"teamId","direction":"ASC"}]',
+                'cayenneExp': f'gameTypeId=2 and seasonId<={CURRENT_SEASON} and seasonId>={CURRENT_SEASON}'},timeout=20)
             response.raise_for_status();reports.append(response.json()['data'])
         return parse_reports(*reports)
     except (requests.RequestException,ValueError,KeyError,TypeError) as exc:

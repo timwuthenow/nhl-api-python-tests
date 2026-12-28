@@ -51,6 +51,16 @@ class ObservedTests(unittest.TestCase):
         self.assertEqual(so['record_component'], 45)
         self.assertEqual(performance_components('CAR', [game(-1, 'OT')], {}, observed)['record_component'], 22.5)
 
+    def test_live_margin_cap_clips_each_game_and_rescales_component(self):
+        for diff, capped, contribution in [(8, 5, 23), (4, 4, 20.7), (-7, -5, 0)]:
+            with self.subTest(diff=diff):
+                result = performance_components('CAR', [game(diff)], {}, {},
+                                                margin_cap=5, margin_weight=.23, shot_weight=.22)
+                self.assertEqual(result['capped_goal_diff_per_game'], capped)
+                self.assertAlmostEqual(result['margin_component'], contribution)
+        mixed = performance_components('CAR', [game(8), game(-3)], {}, {}, margin_cap=5)
+        self.assertEqual(mixed['capped_goal_diff_per_game'], 1)
+
     def test_schedule_bounded_shots_independent_and_pdo_not_scored(self):
         missing = performance_components('CAR', [game()], {'BOS': 1}, {'shot_share_5v5': None})
         self.assertEqual(missing['shot_component'], 10)

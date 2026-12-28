@@ -139,7 +139,7 @@ def scoring_shot_share(observed):
 
 
 def performance_components(team, games, strengths, observed, special_teams=None, season_points_pct=None, *,
-                           margin_weight=.25, shot_weight=.20):
+                           margin_weight=.25, shot_weight=.20, margin_cap=3):
     margins = []
     points = 0
     for game in games:
@@ -151,7 +151,7 @@ def performance_components(team, games, strengths, observed, special_teams=None,
         # The shootout winner's synthetic goal is not a scoring-margin advantage.
         if outcome == 'SO':
             diff = 0
-        margins.append(max(-3, min(3, diff)))
+        margins.append(max(-margin_cap, min(margin_cap, diff)))
     record = 100 * points / (2 * len(games)) if games else 50
     recent_record = record
     # Standalone callers may omit season data; production supplies official standings.
@@ -160,7 +160,7 @@ def performance_components(team, games, strengths, observed, special_teams=None,
         raise ValueError('Season points percentage must be between 0 and 100')
     record = .60 * season_record + .40 * recent_record
     margin = sum(margins) / len(margins) if margins else 0
-    margin_score = 50 + margin * (50 / 3)
+    margin_score = 50 + margin * (50 / margin_cap)
     share = scoring_shot_share(observed)
     # Neutral when missing; do not fabricate shots or treat unavailable data as zero.
     shot_score = max(0, min(100, 50 + (share - 50) * 2)) if share is not None else 50

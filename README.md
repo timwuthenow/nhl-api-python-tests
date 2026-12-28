@@ -323,9 +323,9 @@ Historical checks predict each game using strictly earlier dates and require thr
 
 Elite refreshes collect team schedules once, deduplicate their game IDs and prefetch play-by-play with four reusable worker threads. Initial request starts are paced at two per second across the pool, with existing retry/backoff behavior. Each worker owns its HTTP session. Both teams reuse the same parsed game. Validated completed-game payloads are cached in `output/observed-games/` for six hours, then refetched for stat corrections; invalid or failed responses are never persisted. Scoring and database writes remain sequential, with unchanged v6 weights. The previous implementation already deduplicated games within a refresh; disk caching now also avoids repeated downloads across refreshes.
 
-### Ranking model v7 (current)
+### Ranking model v7.2 (current)
 
-The 45% record component now blends 60% official full-season points percentage and 40% last-ten points percentage: 27% season record + 18% recent record in the overall score. Last-ten capped margin (25%), observed shot share (20%), and season net special teams (10%) are unchanged. Unplayed teams use neutral 50% record. Team details expose both percentages and their separate contributions. Season record includes the recent games; this intentionally emphasizes recent performance, rather than treating the windows as independent samples.
+Elite rankings use 27% season points percentage, 18% last-ten points percentage, 23% last-ten goal margin, 22% five-on-five shot share and 10% season net special teams. Each game’s scoring margin is capped at ±5 before averaging, with shootout bonus goals excluded. A missing team in either NHL special-teams report prevents an incomplete refresh from replacing the previous rankings. Historical v7 replays retain the original three-goal cap.
 
 Schedule requests now run in a bounded four-worker pool, each with its own session, before the existing deduplicated, rate-paced game-log pool. Score calculation and database writes remain sequential. The six-hour validated game cache remains in effect.
 

@@ -13,8 +13,9 @@ preload_app = False
 def post_worker_init(worker):
     """Capture the nightly slate even when nobody visits the site."""
     from matchup_forecasts import start_scheduler
-    from matchup_rank_trial import restore_opening_slate
+    from matchup_rank_trial import restore_opening_slate, restore_public_history
     restore_opening_slate()
+    restore_public_history()
     worker.forecast_scheduler = start_scheduler()
 
 

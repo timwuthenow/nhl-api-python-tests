@@ -47,6 +47,41 @@ def restore_opening_slate():
                 db(f"INSERT INTO {name} VALUES ({placeholders}) ON CONFLICT DO NOTHING", row)
 
 
+def restore_public_history():
+    """Recover the public ledger at display precision on fresh Railway instances."""
+    archive = json.loads((ROOT / "forecast-history-dec10-27.json").read_text())
+    with open_store() as db:
+        existing = {row[0] for row in db("SELECT DISTINCT game_id FROM matchup_forecasts")}
+        for game in archive["games"]:
+            gid = game["id"]
+            if gid in existing:
+                continue
+            start, home, away = game["start"], game["home"], game["away"]
+            saved = game["saved"]
+            fixture = (gid, start, home, away, game["neutral"])
+            confidence = game["confidence"] / 100
+            prediction = dict(home_rate=game["home_rate"], away_rate=game["away_rate"],
+                              home_win=confidence if game["pick"] == home else 1 - confidence)
+            db("""INSERT INTO matchup_forecasts VALUES (?,?,?,?,?,?,?,?,?,?)
+                  ON CONFLICT DO NOTHING""",
+               (*fixture, "goal-rate-v1 (archived)", "20262027", saved,
+                archive["as_of"], json.dumps(prediction)))
+            if "result" in game:
+                db("INSERT INTO matchup_results VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING",
+                   (*fixture, *game["result"], archive["as_of"]))
+            trial = game.get("trial")
+            if trial:
+                identity = (gid, saved, trial["captured"])
+                db("""INSERT INTO rank_trial_picks (game_id,recorded,captured,evidence)
+                      VALUES (?,?,?,?) ON CONFLICT DO NOTHING""",
+                   (*identity, json.dumps(trial["evidence"])))
+                day = instant(start).astimezone(EASTERN).date().isoformat()
+                for table, pick, weights in (("rank_return_picks", trial["leader"], active_return_weights(day)),
+                                             ("rank_quality_picks", trial["quality"], QUALITY)):
+                    db(f"INSERT INTO {table} VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING",
+                       (*identity, pick, json.dumps(dict(weights=weights, source="Published forecast history"))))
+
+
 @lru_cache(maxsize=1)
 def trials():
     rows = []

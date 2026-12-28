@@ -5,6 +5,9 @@
   <a class="text-blue-800 underline" href="{{ url_for('matchups.index') }}">← Nightly matchups</a>
   <h1 class="text-3xl font-bold mt-4">Forecast history</h1>
   <p class="mt-2">Pregame projections alongside official regulation and final scores. All scores list the away team first.</p>
+  {% if report.games|selectattr('model', 'equalto', 'goal-rate-v1 (archived)')|first %}
+  <p class="text-sm mt-2">Archived forecasts use the published pregame values. Scores were saved to two decimals, probabilities to 0.1 percentage point and times to the minute.</p>
+  {% endif %}
   <nav class="history-links" aria-label="Forecast reports">{% if season_replay %}<a href="{{ url_for('matchups.ranking_workshop') }}">Try v8 weights</a><a href="#frozen-trial">Frozen vs. challenger</a><a href="#rank-cadence">Weekly vs. daily v7</a><a href="#weekly-rank-rule">Weekly rank results</a>{% endif %}<a href="#forecast-comparison">Model vs. market</a></nav>
   <form action="{{ url_for('matchups.index') }}" class="flex items-center gap-3 mt-4"><label>Review a previous slate <input class="border p-1" type="date" name="date" required></label><button class="text-blue-800 underline">View results</button></form>
   <form class="flex flex-wrap items-end gap-4 bg-white rounded-lg p-4 my-5" method="get">

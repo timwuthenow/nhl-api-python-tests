@@ -1,0 +1,5625 @@
+{
+ "as_of": "2026-12-28T01:44:37.877317+00:00",
+ "games": [
+  {
+   "id": 2026020618,
+   "start": "2026-12-28T01:00:00Z",
+   "home": "ANA",
+   "away": "COL",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 3.81,
+   "home_rate": 3.28,
+   "pick": "COL",
+   "confidence": 57.8
+  },
+  {
+   "id": 2026020615,
+   "start": "2026-12-28T00:00:00Z",
+   "home": "MTL",
+   "away": "DAL",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 2.66,
+   "home_rate": 2.55,
+   "pick": "DAL",
+   "confidence": 51.9
+  },
+  {
+   "id": 2026020616,
+   "start": "2026-12-28T00:00:00Z",
+   "home": "NJD",
+   "away": "BOS",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 2.76,
+   "home_rate": 3.72,
+   "pick": "NJD",
+   "confidence": 64.5
+  },
+  {
+   "id": 2026020617,
+   "start": "2026-12-28T00:00:00Z",
+   "home": "NYI",
+   "away": "OTT",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 2.72,
+   "home_rate": 2.55,
+   "pick": "OTT",
+   "confidence": 52.9
+  },
+  {
+   "id": 2026020613,
+   "start": "2026-12-27T23:00:00Z",
+   "home": "CBJ",
+   "away": "EDM",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 3.37,
+   "home_rate": 2.39,
+   "pick": "EDM",
+   "confidence": 65.5,
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020614,
+   "start": "2026-12-27T22:00:00Z",
+   "home": "STL",
+   "away": "NYR",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 2.76,
+   "home_rate": 3.39,
+   "pick": "STL",
+   "confidence": 59.8,
+   "result": [
+    2,
+    4,
+    2,
+    4
+   ]
+  },
+  {
+   "id": 2026020612,
+   "start": "2026-12-27T20:00:00Z",
+   "home": "CHI",
+   "away": "PHI",
+   "neutral": 0,
+   "saved": "2026-12-27T05:07Z",
+   "away_rate": 3.13,
+   "home_rate": 2.65,
+   "pick": "PHI",
+   "confidence": 57.7,
+   "result": [
+    3,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "id": 2026020609,
+   "start": "2026-12-27T03:00:00Z",
+   "home": "CGY",
+   "away": "VAN",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.82,
+   "home_rate": 3.49,
+   "pick": "CGY",
+   "confidence": 60.3,
+   "result": [
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "id": 2026020610,
+   "start": "2026-12-27T03:00:00Z",
+   "home": "LAK",
+   "away": "UTA",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 3.02,
+   "home_rate": 3.28,
+   "pick": "LAK",
+   "confidence": 54.1,
+   "result": [
+    4,
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "id": 2026020611,
+   "start": "2026-12-27T03:00:00Z",
+   "home": "SJS",
+   "away": "VGK",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 3.53,
+   "home_rate": 2.71,
+   "pick": "VGK",
+   "confidence": 62.7,
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020605,
+   "start": "2026-12-27T01:00:00Z",
+   "home": "WSH",
+   "away": "CBJ",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.67,
+   "home_rate": 3.7,
+   "pick": "WSH",
+   "confidence": 65.5,
+   "result": [
+    6,
+    4,
+    6,
+    4
+   ]
+  },
+  {
+   "id": 2026020602,
+   "start": "2026-12-27T00:00:00Z",
+   "home": "BOS",
+   "away": "NYI",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.82,
+   "home_rate": 3.0,
+   "pick": "BOS",
+   "confidence": 53.0,
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020603,
+   "start": "2026-12-27T00:00:00Z",
+   "home": "BUF",
+   "away": "NJD",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 3.54,
+   "home_rate": 3.03,
+   "pick": "NJD",
+   "confidence": 57.6,
+   "result": [
+    5,
+    1,
+    5,
+    1
+   ]
+  },
+  {
+   "id": 2026020604,
+   "start": "2026-12-27T00:00:00Z",
+   "home": "MTL",
+   "away": "TOR",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.5,
+   "home_rate": 3.12,
+   "pick": "MTL",
+   "confidence": 60.2,
+   "result": [
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020606,
+   "start": "2026-12-27T00:00:00Z",
+   "home": "CAR",
+   "away": "PIT",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.1,
+   "home_rate": 4.12,
+   "pick": "CAR",
+   "confidence": 78.9,
+   "result": [
+    8,
+    2,
+    8,
+    2
+   ]
+  },
+  {
+   "id": 2026020607,
+   "start": "2026-12-27T00:00:00Z",
+   "home": "NSH",
+   "away": "DET",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.45,
+   "home_rate": 3.2,
+   "pick": "NSH",
+   "confidence": 62.1,
+   "result": [
+    3,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "id": 2026020608,
+   "start": "2026-12-27T00:00:00Z",
+   "home": "MIN",
+   "away": "WPG",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.49,
+   "home_rate": 3.45,
+   "pick": "MIN",
+   "confidence": 64.9,
+   "result": [
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020601,
+   "start": "2026-12-26T23:00:00Z",
+   "home": "FLA",
+   "away": "TBL",
+   "neutral": 0,
+   "saved": "2026-12-26T05:07Z",
+   "away_rate": 2.71,
+   "home_rate": 3.22,
+   "pick": "FLA",
+   "confidence": 58.1,
+   "result": [
+    4,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 2026020599,
+   "start": "2026-12-23T02:40:00Z",
+   "home": "SEA",
+   "away": "SJS",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.86,
+   "home_rate": 3.96,
+   "pick": "SEA",
+   "confidence": 66.1,
+   "result": [
+    2,
+    5,
+    2,
+    5
+   ]
+  },
+  {
+   "id": 2026020600,
+   "start": "2026-12-23T02:30:00Z",
+   "home": "ANA",
+   "away": "VGK",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 3.55,
+   "home_rate": 3.38,
+   "pick": "VGK",
+   "confidence": 52.4,
+   "result": [
+    3,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "id": 2026020596,
+   "start": "2026-12-23T01:00:00Z",
+   "home": "NSH",
+   "away": "WPG",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.69,
+   "home_rate": 3.29,
+   "pick": "NSH",
+   "confidence": 59.6,
+   "result": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020597,
+   "start": "2026-12-23T01:00:00Z",
+   "home": "DAL",
+   "away": "CGY",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.24,
+   "home_rate": 3.43,
+   "pick": "DAL",
+   "confidence": 68.9,
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020598,
+   "start": "2026-12-23T01:00:00Z",
+   "home": "MIN",
+   "away": "LAK",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.29,
+   "home_rate": 3.66,
+   "pick": "MIN",
+   "confidence": 70.9,
+   "result": [
+    3,
+    9,
+    3,
+    9
+   ]
+  },
+  {
+   "id": 2026020590,
+   "start": "2026-12-23T00:00:00Z",
+   "home": "TBL",
+   "away": "STL",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.88,
+   "home_rate": 3.36,
+   "pick": "TBL",
+   "confidence": 57.3,
+   "result": [
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 2026020591,
+   "start": "2026-12-23T00:00:00Z",
+   "home": "NYI",
+   "away": "BOS",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.75,
+   "home_rate": 3.03,
+   "pick": "NYI",
+   "confidence": 54.4,
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020592,
+   "start": "2026-12-23T00:00:00Z",
+   "home": "NYR",
+   "away": "NJD",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 3.53,
+   "home_rate": 2.77,
+   "pick": "NJD",
+   "confidence": 61.6,
+   "result": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020593,
+   "start": "2026-12-23T00:00:00Z",
+   "home": "PIT",
+   "away": "BUF",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 3.12,
+   "home_rate": 3.14,
+   "pick": "PIT",
+   "confidence": 50.3,
+   "result": [
+    3,
+    4,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020594,
+   "start": "2026-12-23T00:00:00Z",
+   "home": "CBJ",
+   "away": "MTL",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.8,
+   "home_rate": 2.51,
+   "pick": "MTL",
+   "confidence": 54.9,
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020595,
+   "start": "2026-12-23T00:00:00Z",
+   "home": "DET",
+   "away": "TOR",
+   "neutral": 0,
+   "saved": "2026-12-22T05:07Z",
+   "away_rate": 2.5,
+   "home_rate": 2.93,
+   "pick": "DET",
+   "confidence": 57.2,
+   "result": [
+    6,
+    3,
+    6,
+    3
+   ]
+  },
+  {
+   "id": 2026020589,
+   "start": "2026-12-22T03:00:00Z",
+   "home": "VGK",
+   "away": "CAR",
+   "neutral": 0,
+   "saved": "2026-12-21T05:07Z",
+   "away_rate": 3.32,
+   "home_rate": 2.56,
+   "pick": "CAR",
+   "confidence": 62.0,
+   "result": [
+    4,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 2026020588,
+   "start": "2026-12-22T02:00:00Z",
+   "home": "VAN",
+   "away": "UTA",
+   "neutral": 0,
+   "saved": "2026-12-21T05:07Z",
+   "away_rate": 3.8,
+   "home_rate": 2.82,
+   "pick": "UTA",
+   "confidence": 64.7,
+   "result": [
+    5,
+    1,
+    5,
+    1
+   ]
+  },
+  {
+   "id": 2026020586,
+   "start": "2026-12-22T00:00:00Z",
+   "home": "FLA",
+   "away": "STL",
+   "neutral": 0,
+   "saved": "2026-12-21T05:07Z",
+   "away_rate": 2.77,
+   "home_rate": 3.43,
+   "pick": "FLA",
+   "confidence": 60.2,
+   "result": [
+    5,
+    7,
+    5,
+    7
+   ]
+  },
+  {
+   "id": 2026020587,
+   "start": "2026-12-22T00:00:00Z",
+   "home": "PHI",
+   "away": "CBJ",
+   "neutral": 0,
+   "saved": "2026-12-21T05:07Z",
+   "away_rate": 2.46,
+   "home_rate": 2.94,
+   "pick": "PHI",
+   "confidence": 57.9,
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020585,
+   "start": "2026-12-21T19:00:00Z",
+   "home": "TOR",
+   "away": "WSH",
+   "neutral": 0,
+   "saved": "2026-12-21T05:07Z",
+   "away_rate": 3.33,
+   "home_rate": 3.24,
+   "pick": "WSH",
+   "confidence": 51.4,
+   "result": [
+    0,
+    3,
+    0,
+    3
+   ]
+  },
+  {
+   "id": 2026020584,
+   "start": "2026-12-21T01:00:00Z",
+   "home": "COL",
+   "away": "SEA",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.79,
+   "home_rate": 4.1,
+   "pick": "COL",
+   "confidence": 68.8,
+   "result": [
+    4,
+    4,
+    5,
+    4
+   ]
+  },
+  {
+   "id": 2026020581,
+   "start": "2026-12-21T00:00:00Z",
+   "home": "NJD",
+   "away": "NSH",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.78,
+   "home_rate": 3.55,
+   "pick": "NJD",
+   "confidence": 61.7,
+   "result": [
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020582,
+   "start": "2026-12-21T00:00:00Z",
+   "home": "NYI",
+   "away": "NYR",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.44,
+   "home_rate": 2.98,
+   "pick": "NYI",
+   "confidence": 59.0,
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020583,
+   "start": "2026-12-21T00:00:00Z",
+   "home": "EDM",
+   "away": "ANA",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.92,
+   "home_rate": 3.85,
+   "pick": "EDM",
+   "confidence": 63.8,
+   "result": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020579,
+   "start": "2026-12-20T23:00:00Z",
+   "home": "BUF",
+   "away": "LAK",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.72,
+   "home_rate": 3.31,
+   "pick": "BUF",
+   "confidence": 59.2,
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020578,
+   "start": "2026-12-20T22:00:00Z",
+   "home": "DET",
+   "away": "TBL",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.83,
+   "home_rate": 2.69,
+   "pick": "TBL",
+   "confidence": 52.3,
+   "result": [
+    4,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 2026020580,
+   "start": "2026-12-20T22:00:00Z",
+   "home": "WPG",
+   "away": "DAL",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.61,
+   "home_rate": 2.74,
+   "pick": "WPG",
+   "confidence": 52.1,
+   "result": [
+    3,
+    5,
+    3,
+    5
+   ]
+  },
+  {
+   "id": 2026020576,
+   "start": "2026-12-20T18:00:00Z",
+   "home": "BOS",
+   "away": "PHI",
+   "neutral": 0,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 2.67,
+   "home_rate": 3.23,
+   "pick": "BOS",
+   "confidence": 59.0,
+   "result": [
+    1,
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "id": 2026020577,
+   "start": "2026-12-20T13:00:00Z",
+   "home": "CHI",
+   "away": "OTT",
+   "neutral": 1,
+   "saved": "2026-12-20T05:07Z",
+   "away_rate": 3.59,
+   "home_rate": 2.31,
+   "pick": "OTT",
+   "confidence": 69.8,
+   "result": [
+    2,
+    5,
+    2,
+    5
+   ]
+  },
+  {
+   "id": 2026020575,
+   "start": "2026-12-20T03:00:00Z",
+   "home": "VAN",
+   "away": "SJS",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 3.44,
+   "home_rate": 3.25,
+   "pick": "SJS",
+   "confidence": 52.8,
+   "result": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 2026020570,
+   "start": "2026-12-20T00:00:00Z",
+   "home": "TOR",
+   "away": "TBL",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.99,
+   "home_rate": 2.95,
+   "pick": "TBL",
+   "confidence": 50.6,
+   "result": [
+    1,
+    5,
+    1,
+    5
+   ]
+  },
+  {
+   "id": 2026020571,
+   "start": "2026-12-20T00:00:00Z",
+   "home": "WSH",
+   "away": "STL",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 3.21,
+   "home_rate": 3.72,
+   "pick": "WSH",
+   "confidence": 57.6,
+   "result": [
+    2,
+    5,
+    2,
+    5
+   ]
+  },
+  {
+   "id": 2026020572,
+   "start": "2026-12-20T00:00:00Z",
+   "home": "CBJ",
+   "away": "LAK",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.8,
+   "home_rate": 2.79,
+   "pick": "LAK",
+   "confidence": 50.1,
+   "result": [
+    5,
+    5,
+    6,
+    5
+   ]
+  },
+  {
+   "id": 2026020573,
+   "start": "2026-12-20T00:00:00Z",
+   "home": "MIN",
+   "away": "MTL",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.15,
+   "home_rate": 3.14,
+   "pick": "MIN",
+   "confidence": 66.4,
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020574,
+   "start": "2026-12-20T00:00:00Z",
+   "home": "WPG",
+   "away": "DAL",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.76,
+   "home_rate": 2.8,
+   "pick": "WPG",
+   "confidence": 50.7,
+   "result": [
+    4,
+    2,
+    4,
+    2
+   ]
+  },
+  {
+   "id": 2026020569,
+   "start": "2026-12-19T20:30:00Z",
+   "home": "EDM",
+   "away": "UTA",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.63,
+   "home_rate": 3.67,
+   "pick": "EDM",
+   "confidence": 65.8,
+   "result": [
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020568,
+   "start": "2026-12-19T18:00:00Z",
+   "home": "FLA",
+   "away": "CGY",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.32,
+   "home_rate": 3.66,
+   "pick": "FLA",
+   "confidence": 70.6,
+   "result": [
+    4,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 2026020567,
+   "start": "2026-12-19T17:00:00Z",
+   "home": "NJD",
+   "away": "BOS",
+   "neutral": 0,
+   "saved": "2026-12-19T05:07Z",
+   "away_rate": 2.9,
+   "home_rate": 3.88,
+   "pick": "NJD",
+   "confidence": 64.5,
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020566,
+   "start": "2026-12-19T03:00:00Z",
+   "home": "VGK",
+   "away": "NYI",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 2.55,
+   "home_rate": 3.18,
+   "pick": "VGK",
+   "confidence": 60.2,
+   "result": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020565,
+   "start": "2026-12-19T02:00:00Z",
+   "home": "COL",
+   "away": "CAR",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 3.07,
+   "home_rate": 2.77,
+   "pick": "CAR",
+   "confidence": 54.8,
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020564,
+   "start": "2026-12-19T01:00:00Z",
+   "home": "MIN",
+   "away": "ANA",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 2.78,
+   "home_rate": 3.99,
+   "pick": "MIN",
+   "confidence": 67.8,
+   "result": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020559,
+   "start": "2026-12-19T00:30:00Z",
+   "home": "BUF",
+   "away": "MTL",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 2.76,
+   "home_rate": 2.99,
+   "pick": "BUF",
+   "confidence": 53.7,
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020561,
+   "start": "2026-12-19T00:00:00Z",
+   "home": "NYR",
+   "away": "NSH",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 2.93,
+   "home_rate": 2.88,
+   "pick": "NSH",
+   "confidence": 50.7,
+   "result": [
+    1,
+    5,
+    1,
+    5
+   ]
+  },
+  {
+   "id": 2026020562,
+   "start": "2026-12-19T00:00:00Z",
+   "home": "PHI",
+   "away": "DET",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 2.45,
+   "home_rate": 2.8,
+   "pick": "PHI",
+   "confidence": 55.9,
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020563,
+   "start": "2026-12-19T00:00:00Z",
+   "home": "PIT",
+   "away": "SEA",
+   "neutral": 0,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 3.14,
+   "home_rate": 3.19,
+   "pick": "PIT",
+   "confidence": 50.8,
+   "result": [
+    4,
+    4,
+    5,
+    4
+   ]
+  },
+  {
+   "id": 2026020560,
+   "start": "2026-12-18T18:00:00Z",
+   "home": "OTT",
+   "away": "CHI",
+   "neutral": 1,
+   "saved": "2026-12-18T05:07Z",
+   "away_rate": 2.23,
+   "home_rate": 3.7,
+   "pick": "OTT",
+   "confidence": 72.5,
+   "result": [
+    1,
+    5,
+    1,
+    5
+   ]
+  },
+  {
+   "id": 2026020558,
+   "start": "2026-12-18T02:00:00Z",
+   "home": "UTA",
+   "away": "CAR",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 3.82,
+   "home_rate": 2.46,
+   "pick": "CAR",
+   "confidence": 70.3,
+   "result": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": 2026020557,
+   "start": "2026-12-18T01:00:00Z",
+   "home": "EDM",
+   "away": "DAL",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 2.55,
+   "home_rate": 3.07,
+   "pick": "EDM",
+   "confidence": 58.5,
+   "result": [
+    5,
+    1,
+    5,
+    1
+   ]
+  },
+  {
+   "id": 2026020553,
+   "start": "2026-12-18T00:30:00Z",
+   "home": "NJD",
+   "away": "TOR",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 2.64,
+   "home_rate": 4.02,
+   "pick": "NJD",
+   "confidence": 70.1,
+   "result": [
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "id": 2026020551,
+   "start": "2026-12-18T00:00:00Z",
+   "home": "BOS",
+   "away": "STL",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 2.92,
+   "home_rate": 3.54,
+   "pick": "BOS",
+   "confidence": 59.4,
+   "result": [
+    3,
+    5,
+    3,
+    5
+   ]
+  },
+  {
+   "id": 2026020552,
+   "start": "2026-12-18T00:00:00Z",
+   "home": "TBL",
+   "away": "CGY",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 2.43,
+   "home_rate": 3.57,
+   "pick": "TBL",
+   "confidence": 67.7,
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020554,
+   "start": "2026-12-18T00:00:00Z",
+   "home": "PIT",
+   "away": "LAK",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 2.93,
+   "home_rate": 3.17,
+   "pick": "PIT",
+   "confidence": 53.9,
+   "result": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020555,
+   "start": "2026-12-18T00:00:00Z",
+   "home": "WSH",
+   "away": "DET",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 2.68,
+   "home_rate": 3.63,
+   "pick": "WSH",
+   "confidence": 64.4,
+   "result": [
+    1,
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "id": 2026020556,
+   "start": "2026-12-18T00:00:00Z",
+   "home": "CBJ",
+   "away": "SEA",
+   "neutral": 0,
+   "saved": "2026-12-17T05:07Z",
+   "away_rate": 3.17,
+   "home_rate": 2.96,
+   "pick": "SEA",
+   "confidence": 53.4,
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020550,
+   "start": "2026-12-17T03:00:00Z",
+   "home": "VGK",
+   "away": "SJS",
+   "neutral": 0,
+   "saved": "2026-12-16T05:07Z",
+   "away_rate": 2.46,
+   "home_rate": 4.08,
+   "pick": "VGK",
+   "confidence": 73.4,
+   "trial": {
+    "captured": "2026-12-16T12:08:08.969295+00:00",
+    "evidence": {
+     "away": "SJS",
+     "home": "VGK",
+     "teams": {
+      "SJS": {
+       "challenger": {
+        "rank": 16,
+        "score": 50.4
+       },
+       "frozen": {
+        "rank": 17,
+        "score": 50.8
+       },
+       "gp": 37,
+       "inputs": {
+        "expected_goal_share": 56.4184370542752,
+        "goal_margin": 46.666666666666664,
+        "recent_record": 55.0,
+        "season_record": 47.2973,
+        "shot_share": 57.89473684210526,
+        "special_teams": 39.63265306122449
+       }
+      },
+      "VGK": {
+       "challenger": {
+        "rank": 7,
+        "score": 59.7
+       },
+       "frozen": {
+        "rank": 7,
+        "score": 60.4
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 46.64673913043478,
+        "goal_margin": 56.66666666666667,
+        "recent_record": 70.0,
+        "season_record": 66.1765,
+        "shot_share": 53.93700787401575,
+        "special_teams": 75.54998607630188
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "VGK",
+    "leader": "VGK"
+   },
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020548,
+   "start": "2026-12-17T02:00:00Z",
+   "home": "COL",
+   "away": "NYI",
+   "neutral": 0,
+   "saved": "2026-12-16T05:07Z",
+   "away_rate": 2.32,
+   "home_rate": 3.35,
+   "pick": "COL",
+   "confidence": 66.3,
+   "trial": {
+    "captured": "2026-12-16T12:08:08.628523+00:00",
+    "evidence": {
+     "away": "NYI",
+     "home": "COL",
+     "teams": {
+      "COL": {
+       "challenger": {
+        "rank": 4,
+        "score": 64.9
+       },
+       "frozen": {
+        "rank": 4,
+        "score": 65.6
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 70.00679100676676,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 75.0,
+        "season_record": 66.6667,
+        "shot_share": 58.952879581151834,
+        "special_teams": 52.908740005514204
+       }
+      },
+      "NYI": {
+       "challenger": {
+        "rank": 21,
+        "score": 47.0
+       },
+       "frozen": {
+        "rank": 21,
+        "score": 47.4
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 41.591782928704816,
+        "goal_margin": 41.666666666666664,
+        "recent_record": 50.0,
+        "season_record": 56.06060000000001,
+        "shot_share": 46.76025917926566,
+        "special_teams": 55.494869248593176
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "COL",
+    "leader": "COL"
+   },
+   "result": [
+    5,
+    3,
+    5,
+    3
+   ]
+  },
+  {
+   "id": 2026020549,
+   "start": "2026-12-17T02:00:00Z",
+   "home": "ANA",
+   "away": "VAN",
+   "neutral": 0,
+   "saved": "2026-12-16T05:07Z",
+   "away_rate": 2.91,
+   "home_rate": 4.8,
+   "pick": "ANA",
+   "confidence": 74.9,
+   "trial": {
+    "captured": "2026-12-16T12:08:08.760218+00:00",
+    "evidence": {
+     "away": "VAN",
+     "home": "ANA",
+     "teams": {
+      "ANA": {
+       "challenger": {
+        "rank": 15,
+        "score": 52.5
+       },
+       "frozen": {
+        "rank": 15,
+        "score": 52.9
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 43.0146528945472,
+        "goal_margin": 51.666666666666664,
+        "recent_record": 60.0,
+        "season_record": 50.0,
+        "shot_share": 54.80916030534351,
+        "special_teams": 64.15006947660953
+       }
+      },
+      "VAN": {
+       "challenger": {
+        "rank": 32,
+        "score": 23.5
+       },
+       "frozen": {
+        "rank": 32,
+        "score": 23.6
+       },
+       "gp": 36,
+       "inputs": {
+        "expected_goal_share": 41.04893318001787,
+        "goal_margin": 13.333333333333329,
+        "recent_record": 15.0,
+        "season_record": 22.2222,
+        "shot_share": 45.811518324607334,
+        "special_teams": 11.517991438158049
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "ANA",
+    "leader": "ANA"
+   },
+   "result": [
+    4,
+    2,
+    4,
+    2
+   ]
+  },
+  {
+   "id": 2026020547,
+   "start": "2026-12-17T00:30:00Z",
+   "home": "PHI",
+   "away": "NYR",
+   "neutral": 0,
+   "saved": "2026-12-16T05:07Z",
+   "away_rate": 2.65,
+   "home_rate": 2.79,
+   "pick": "PHI",
+   "confidence": 52.4,
+   "trial": {
+    "captured": "2026-12-16T12:08:08.614452+00:00",
+    "evidence": {
+     "away": "NYR",
+     "home": "PHI",
+     "teams": {
+      "NYR": {
+       "challenger": {
+        "rank": 17,
+        "score": 50.3
+       },
+       "frozen": {
+        "rank": 16,
+        "score": 50.9
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 48.235460191981915,
+        "goal_margin": 43.33333333333333,
+        "recent_record": 55.0,
+        "season_record": 55.8824,
+        "shot_share": 51.133501259445836,
+        "special_teams": 59.35960591133005
+       }
+      },
+      "PHI": {
+       "challenger": {
+        "rank": 22,
+        "score": 46.8
+       },
+       "frozen": {
+        "rank": 24,
+        "score": 46.4
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 54.63001880322973,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 40.0,
+        "season_record": 42.857099999999996,
+        "shot_share": 44.339622641509436,
+        "special_teams": 45.32278027490065
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NYR",
+    "leader": "NYR"
+   },
+   "result": [
+    4,
+    2,
+    4,
+    2
+   ]
+  },
+  {
+   "id": 2026020546,
+   "start": "2026-12-16T02:30:00Z",
+   "home": "DAL",
+   "away": "WSH",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.89,
+   "home_rate": 3.42,
+   "pick": "DAL",
+   "confidence": 58.1,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.856655+00:00",
+    "evidence": {
+     "away": "WSH",
+     "home": "DAL",
+     "teams": {
+      "DAL": {
+       "challenger": {
+        "rank": 5,
+        "score": 62.4
+       },
+       "frozen": {
+        "rank": 5,
+        "score": 62.5
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 48.285246990876786,
+        "goal_margin": 66.66666666666667,
+        "recent_record": 70.0,
+        "season_record": 67.7419,
+        "shot_share": 51.477832512315274,
+        "special_teams": 69.09827346371
+       }
+      },
+      "WSH": {
+       "challenger": {
+        "rank": 3,
+        "score": 68.7
+       },
+       "frozen": {
+        "rank": 3,
+        "score": 68.5
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 72.21836744808445,
+        "goal_margin": 73.33333333333333,
+        "recent_record": 70.0,
+        "season_record": 56.666700000000006,
+        "shot_share": 68.68686868686869,
+        "special_teams": 63.888888888888914
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "WSH",
+    "leader": "WSH"
+   },
+   "result": [
+    1,
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "id": 2026020545,
+   "start": "2026-12-16T02:00:00Z",
+   "home": "UTA",
+   "away": "NYI",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.88,
+   "home_rate": 2.88,
+   "pick": "UTA",
+   "confidence": 50.0,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.853616+00:00",
+    "evidence": {
+     "away": "NYI",
+     "home": "UTA",
+     "teams": {
+      "NYI": {
+       "challenger": {
+        "rank": 26,
+        "score": 43.5
+       },
+       "frozen": {
+        "rank": 26,
+        "score": 43.6
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 41.00630047031679,
+        "goal_margin": 36.666666666666664,
+        "recent_record": 40.0,
+        "season_record": 54.6875,
+        "shot_share": 45.503211991434696,
+        "special_teams": 55.148005148005154
+       }
+      },
+      "UTA": {
+       "challenger": {
+        "rank": 12,
+        "score": 55.7
+       },
+       "frozen": {
+        "rank": 12,
+        "score": 56.8
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 53.39270979954375,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 70.0,
+        "season_record": 58.5714,
+        "shot_share": 51.22850122850123,
+        "special_teams": 60.96562099515239
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "UTA",
+    "leader": "UTA"
+   },
+   "result": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020542,
+   "start": "2026-12-16T01:00:00Z",
+   "home": "STL",
+   "away": "WPG",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 3.03,
+   "home_rate": 3.34,
+   "pick": "STL",
+   "confidence": 54.9,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.843836+00:00",
+    "evidence": {
+     "away": "WPG",
+     "home": "STL",
+     "teams": {
+      "STL": {
+       "challenger": {
+        "rank": 23,
+        "score": 46.4
+       },
+       "frozen": {
+        "rank": 24,
+        "score": 46.4
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 42.63947491795592,
+        "goal_margin": 45.0,
+        "recent_record": 45.0,
+        "season_record": 54.4118,
+        "shot_share": 46.3963963963964,
+        "special_teams": 47.7591946090769
+       }
+      },
+      "WPG": {
+       "challenger": {
+        "rank": 20,
+        "score": 47.7
+       },
+       "frozen": {
+        "rank": 20,
+        "score": 47.3
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 41.68293963254594,
+        "goal_margin": 53.333333333333336,
+        "recent_record": 45.0,
+        "season_record": 52.8571,
+        "shot_share": 41.26637554585153,
+        "special_teams": 45.558153126826426
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "STL",
+    "leader": "STL"
+   },
+   "result": [
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 2026020543,
+   "start": "2026-12-16T01:00:00Z",
+   "home": "NSH",
+   "away": "SEA",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.74,
+   "home_rate": 3.61,
+   "pick": "NSH",
+   "confidence": 63.3,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.846971+00:00",
+    "evidence": {
+     "away": "SEA",
+     "home": "NSH",
+     "teams": {
+      "NSH": {
+       "challenger": {
+        "rank": 10,
+        "score": 58.1
+       },
+       "frozen": {
+        "rank": 10,
+        "score": 58.1
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 47.91906449979284,
+        "goal_margin": 60.0,
+        "recent_record": 60.0,
+        "season_record": 62.1212,
+        "shot_share": 45.78713968957871,
+        "special_teams": 76.1109795563975
+       }
+      },
+      "SEA": {
+       "challenger": {
+        "rank": 30,
+        "score": 38.1
+       },
+       "frozen": {
+        "rank": 30,
+        "score": 38.5
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 32.81035776185426,
+        "goal_margin": 36.666666666666664,
+        "recent_record": 45.0,
+        "season_record": 51.612899999999996,
+        "shot_share": 28.391959798994975,
+        "special_teams": 32.32596232596231
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NSH",
+    "leader": "NSH"
+   },
+   "result": [
+    2,
+    8,
+    2,
+    8
+   ]
+  },
+  {
+   "id": 2026020544,
+   "start": "2026-12-16T01:00:00Z",
+   "home": "MIN",
+   "away": "TOR",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.35,
+   "home_rate": 3.65,
+   "pick": "MIN",
+   "confidence": 69.8,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.850051+00:00",
+    "evidence": {
+     "away": "TOR",
+     "home": "MIN",
+     "teams": {
+      "MIN": {
+       "challenger": {
+        "rank": 11,
+        "score": 57.2
+       },
+       "frozen": {
+        "rank": 11,
+        "score": 57.4
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 61.8452948386218,
+        "goal_margin": 51.666666666666664,
+        "recent_record": 55.0,
+        "season_record": 71.4286,
+        "shot_share": 59.756097560975604,
+        "special_teams": 44.35736677115986
+       }
+      },
+      "TOR": {
+       "challenger": {
+        "rank": 19,
+        "score": 48.0
+       },
+       "frozen": {
+        "rank": 19,
+        "score": 48.1
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 50.89514764477923,
+        "goal_margin": 46.666666666666664,
+        "recent_record": 50.0,
+        "season_record": 42.6471,
+        "shot_share": 44.31578947368422,
+        "special_teams": 54.53356582388841
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "MIN",
+    "leader": "MIN"
+   },
+   "result": [
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020538,
+   "start": "2026-12-16T00:30:00Z",
+   "home": "DET",
+   "away": "LAK",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.84,
+   "home_rate": 2.87,
+   "pick": "DET",
+   "confidence": 50.6,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.831900+00:00",
+    "evidence": {
+     "away": "LAK",
+     "home": "DET",
+     "teams": {
+      "DET": {
+       "challenger": {
+        "rank": 29,
+        "score": 39.3
+       },
+       "frozen": {
+        "rank": 29,
+        "score": 39.0
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 44.929050709492884,
+        "goal_margin": 35.0,
+        "recent_record": 30.0,
+        "season_record": 39.0625,
+        "shot_share": 60.84905660377359,
+        "special_teams": 33.38940690185524
+       }
+      },
+      "LAK": {
+       "challenger": {
+        "rank": 17,
+        "score": 49.8
+       },
+       "frozen": {
+        "rank": 17,
+        "score": 50.1
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 46.59737479578614,
+        "goal_margin": 53.333333333333336,
+        "recent_record": 60.0,
+        "season_record": 46.6667,
+        "shot_share": 38.787185354691076,
+        "special_teams": 45.520050125313276
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "LAK",
+    "leader": "LAK"
+   },
+   "result": [
+    3,
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "id": 2026020536,
+   "start": "2026-12-16T00:00:00Z",
+   "home": "BOS",
+   "away": "FLA",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.85,
+   "home_rate": 3.16,
+   "pick": "BOS",
+   "confidence": 55.0,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.825331+00:00",
+    "evidence": {
+     "away": "FLA",
+     "home": "BOS",
+     "teams": {
+      "BOS": {
+       "challenger": {
+        "rank": 27,
+        "score": 42.5
+       },
+       "frozen": {
+        "rank": 27,
+        "score": 42.5
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 35.63232245311221,
+        "goal_margin": 40.0,
+        "recent_record": 40.0,
+        "season_record": 57.8125,
+        "shot_share": 39.036827195467424,
+        "special_teams": 48.31097863884747
+       }
+      },
+      "FLA": {
+       "challenger": {
+        "rank": 7,
+        "score": 60.8
+       },
+       "frozen": {
+        "rank": 7,
+        "score": 61.3
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 47.16095785168902,
+        "goal_margin": 65.0,
+        "recent_record": 75.0,
+        "season_record": 64.7059,
+        "shot_share": 51.44927536231884,
+        "special_teams": 57.95304475421864
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "FLA",
+    "leader": "FLA"
+   },
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020537,
+   "start": "2026-12-16T00:00:00Z",
+   "home": "BUF",
+   "away": "CGY",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.56,
+   "home_rate": 3.39,
+   "pick": "BUF",
+   "confidence": 62.9,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.828877+00:00",
+    "evidence": {
+     "away": "CGY",
+     "home": "BUF",
+     "teams": {
+      "BUF": {
+       "challenger": {
+        "rank": 13,
+        "score": 53.4
+       },
+       "frozen": {
+        "rank": 13,
+        "score": 53.6
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 50.14999318212807,
+        "goal_margin": 60.0,
+        "recent_record": 65.0,
+        "season_record": 53.0303,
+        "shot_share": 46.29629629629628,
+        "special_teams": 30.264883293994217
+       }
+      },
+      "CGY": {
+       "challenger": {
+        "rank": 28,
+        "score": 41.5
+       },
+       "frozen": {
+        "rank": 28,
+        "score": 41.5
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 36.1674477621104,
+        "goal_margin": 40.0,
+        "recent_record": 40.0,
+        "season_record": 44.1176,
+        "shot_share": 49.59016393442623,
+        "special_teams": 46.898263027295286
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "BUF",
+    "leader": "BUF"
+   },
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020539,
+   "start": "2026-12-16T00:00:00Z",
+   "home": "NJD",
+   "away": "NYR",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 2.6,
+   "home_rate": 3.93,
+   "pick": "NJD",
+   "confidence": 69.6,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.834771+00:00",
+    "evidence": {
+     "away": "NYR",
+     "home": "NJD",
+     "teams": {
+      "NJD": {
+       "challenger": {
+        "rank": 2,
+        "score": 73.7
+       },
+       "frozen": {
+        "rank": 2,
+        "score": 74.5
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 58.322744599745874,
+        "goal_margin": 85.0,
+        "recent_record": 100.0,
+        "season_record": 75.7576,
+        "shot_share": 55.72082379862701,
+        "special_teams": 46.20596205962062
+       }
+      },
+      "NYR": {
+       "challenger": {
+        "rank": 25,
+        "score": 45.9
+       },
+       "frozen": {
+        "rank": 25,
+        "score": 46.3
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 45.0312914849232,
+        "goal_margin": 36.666666666666664,
+        "recent_record": 45.0,
+        "season_record": 54.545500000000004,
+        "shot_share": 49.33002481389579,
+        "special_teams": 59.90579503282902
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NJD",
+    "leader": "NJD"
+   },
+   "result": [
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020540,
+   "start": "2026-12-16T00:00:00Z",
+   "home": "PIT",
+   "away": "TBL",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 3.19,
+   "home_rate": 2.85,
+   "pick": "TBL",
+   "confidence": 55.4,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.838015+00:00",
+    "evidence": {
+     "away": "TBL",
+     "home": "PIT",
+     "teams": {
+      "PIT": {
+       "challenger": {
+        "rank": 15,
+        "score": 51.0
+       },
+       "frozen": {
+        "rank": 15,
+        "score": 51.7
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 56.560645851570854,
+        "goal_margin": 46.666666666666664,
+        "recent_record": 60.0,
+        "season_record": 42.4242,
+        "shot_share": 55.504587155963314,
+        "special_teams": 48.20208558072636
+       }
+      },
+      "TBL": {
+       "challenger": {
+        "rank": 24,
+        "score": 46.4
+       },
+       "frozen": {
+        "rank": 22,
+        "score": 46.6
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 52.093654310537985,
+        "goal_margin": 35.0,
+        "recent_record": 40.0,
+        "season_record": 62.5,
+        "shot_share": 58.59934853420196,
+        "special_teams": 42.15686274509804
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "PIT",
+    "leader": "PIT"
+   },
+   "result": [
+    6,
+    2,
+    6,
+    2
+   ]
+  },
+  {
+   "id": 2026020541,
+   "start": "2026-12-16T00:00:00Z",
+   "home": "CBJ",
+   "away": "CAR",
+   "neutral": 0,
+   "saved": "2026-12-15T05:07Z",
+   "away_rate": 3.51,
+   "home_rate": 2.04,
+   "pick": "CAR",
+   "confidence": 73.0,
+   "trial": {
+    "captured": "2026-12-15T12:07:18.841026+00:00",
+    "evidence": {
+     "away": "CAR",
+     "home": "CBJ",
+     "teams": {
+      "CAR": {
+       "challenger": {
+        "rank": 1,
+        "score": 78.4
+       },
+       "frozen": {
+        "rank": 1,
+        "score": 78.8
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 71.80634662327094,
+        "goal_margin": 81.66666666666667,
+        "recent_record": 90.0,
+        "season_record": 82.8125,
+        "shot_share": 64.12177985948477,
+        "special_teams": 71.83778029143656
+       }
+      },
+      "CBJ": {
+       "challenger": {
+        "rank": 22,
+        "score": 46.6
+       },
+       "frozen": {
+        "rank": 21,
+        "score": 46.9
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 40.72895837120524,
+        "goal_margin": 50.0,
+        "recent_record": 55.0,
+        "season_record": 46.7742,
+        "shot_share": 39.83451536643027,
+        "special_teams": 42.36068895643365
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "CAR",
+    "leader": "CAR"
+   },
+   "result": [
+    2,
+    8,
+    2,
+    8
+   ]
+  },
+  {
+   "id": 2026020535,
+   "start": "2026-12-15T03:00:00Z",
+   "home": "SJS",
+   "away": "VAN",
+   "neutral": 0,
+   "saved": "2026-12-14T05:07Z",
+   "away_rate": 3.0,
+   "home_rate": 3.7,
+   "pick": "SJS",
+   "confidence": 60.4,
+   "trial": {
+    "captured": "2026-12-14T12:07:20.546510+00:00",
+    "evidence": {
+     "away": "VAN",
+     "home": "SJS",
+     "teams": {
+      "SJS": {
+       "challenger": {
+        "rank": 25,
+        "score": 45.7
+       },
+       "frozen": {
+        "rank": 24,
+        "score": 46.1
+       },
+       "gp": 36,
+       "inputs": {
+        "expected_goal_share": 57.27286234306517,
+        "goal_margin": 36.666666666666664,
+        "recent_record": 45.0,
+        "season_record": 45.8333,
+        "shot_share": 56.926406926406926,
+        "special_teams": 39.15165165165166
+       }
+      },
+      "VAN": {
+       "challenger": {
+        "rank": 32,
+        "score": 23.0
+       },
+       "frozen": {
+        "rank": 32,
+        "score": 23.1
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 39.020889020889015,
+        "goal_margin": 13.333333333333329,
+        "recent_record": 15.0,
+        "season_record": 22.8571,
+        "shot_share": 43.78238341968912,
+        "special_teams": 11.194926970006605
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "SJS",
+    "leader": "SJS"
+   },
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020534,
+   "start": "2026-12-15T02:00:00Z",
+   "home": "COL",
+   "away": "UTA",
+   "neutral": 0,
+   "saved": "2026-12-14T05:07Z",
+   "away_rate": 2.74,
+   "home_rate": 4.03,
+   "pick": "COL",
+   "confidence": 68.7,
+   "trial": {
+    "captured": "2026-12-14T12:07:20.539924+00:00",
+    "evidence": {
+     "away": "UTA",
+     "home": "COL",
+     "teams": {
+      "COL": {
+       "challenger": {
+        "rank": 4,
+        "score": 67.5
+       },
+       "frozen": {
+        "rank": 4,
+        "score": 68.1
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 68.46910432129683,
+        "goal_margin": 68.33333333333334,
+        "recent_record": 80.0,
+        "season_record": 67.1875,
+        "shot_share": 57.36972704714642,
+        "special_teams": 55.02714360080316
+       }
+      },
+      "UTA": {
+       "challenger": {
+        "rank": 12,
+        "score": 53.1
+       },
+       "frozen": {
+        "rank": 12,
+        "score": 53.9
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 54.498996593083504,
+        "goal_margin": 43.33333333333333,
+        "recent_record": 60.0,
+        "season_record": 57.3529,
+        "shot_share": 56.57276995305165,
+        "special_teams": 59.484609878310664
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "COL",
+    "leader": "COL"
+   },
+   "result": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020533,
+   "start": "2026-12-15T00:30:00Z",
+   "home": "MTL",
+   "away": "EDM",
+   "neutral": 0,
+   "saved": "2026-12-14T05:07Z",
+   "away_rate": 3.06,
+   "home_rate": 2.63,
+   "pick": "EDM",
+   "confidence": 57.1,
+   "trial": {
+    "captured": "2026-12-14T12:07:20.533397+00:00",
+    "evidence": {
+     "away": "EDM",
+     "home": "MTL",
+     "teams": {
+      "EDM": {
+       "challenger": {
+        "rank": 5,
+        "score": 63.9
+       },
+       "frozen": {
+        "rank": 5,
+        "score": 64.6
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 52.0635185494188,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 75.0,
+        "season_record": 74.2857,
+        "shot_share": 53.1941031941032,
+        "special_teams": 73.12758640788016
+       }
+      },
+      "MTL": {
+       "challenger": {
+        "rank": 23,
+        "score": 45.9
+       },
+       "frozen": {
+        "rank": 25,
+        "score": 45.6
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 60.51527860994605,
+        "goal_margin": 36.666666666666664,
+        "recent_record": 30.0,
+        "season_record": 55.8824,
+        "shot_share": 63.85390428211586,
+        "special_teams": 35.42372881355931
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "EDM",
+    "leader": "EDM"
+   },
+   "result": [
+    4,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 2026020532,
+   "start": "2026-12-15T00:00:00Z",
+   "home": "PHI",
+   "away": "FLA",
+   "neutral": 0,
+   "saved": "2026-12-14T05:07Z",
+   "away_rate": 3.03,
+   "home_rate": 2.6,
+   "pick": "FLA",
+   "confidence": 57.1,
+   "trial": {
+    "captured": "2026-12-14T12:07:20.528071+00:00",
+    "evidence": {
+     "away": "FLA",
+     "home": "PHI",
+     "teams": {
+      "FLA": {
+       "challenger": {
+        "rank": 7,
+        "score": 61.2
+       },
+       "frozen": {
+        "rank": 7,
+        "score": 61.8
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 42.94725176259759,
+        "goal_margin": 66.66666666666667,
+        "recent_record": 80.0,
+        "season_record": 65.1515,
+        "shot_share": 50.48780487804878,
+        "special_teams": 57.62283789989286
+       }
+      },
+      "PHI": {
+       "challenger": {
+        "rank": 19,
+        "score": 47.0
+       },
+       "frozen": {
+        "rank": 21,
+        "score": 46.5
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 53.86974562511273,
+        "goal_margin": 50.0,
+        "recent_record": 40.0,
+        "season_record": 41.1765,
+        "shot_share": 44.71153846153847,
+        "special_teams": 45.88376068376067
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "FLA",
+    "leader": "FLA"
+   },
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020531,
+   "start": "2026-12-14T19:00:00Z",
+   "home": "OTT",
+   "away": "BUF",
+   "neutral": 0,
+   "saved": "2026-12-14T05:07Z",
+   "away_rate": 2.52,
+   "home_rate": 3.37,
+   "pick": "OTT",
+   "confidence": 63.5,
+   "trial": {
+    "captured": "2026-12-14T12:07:20.520645+00:00",
+    "evidence": {
+     "away": "BUF",
+     "home": "OTT",
+     "teams": {
+      "BUF": {
+       "challenger": {
+        "rank": 15,
+        "score": 50.9
+       },
+       "frozen": {
+        "rank": 15,
+        "score": 50.8
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 52.73192306833158,
+        "goal_margin": 56.66666666666667,
+        "recent_record": 55.0,
+        "season_record": 51.5625,
+        "shot_share": 45.94594594594595,
+        "special_teams": 27.966101694915267
+       }
+      },
+      "OTT": {
+       "challenger": {
+        "rank": 10,
+        "score": 57.5
+       },
+       "frozen": {
+        "rank": 10,
+        "score": 57.7
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 54.7086368366285,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 65.0,
+        "season_record": 68.57140000000001,
+        "shot_share": 47.02970297029702,
+        "special_teams": 33.31918746109886
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "OTT",
+    "leader": "OTT"
+   },
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020530,
+   "start": "2026-12-14T01:00:00Z",
+   "home": "STL",
+   "away": "TBL",
+   "neutral": 0,
+   "saved": "2026-12-13T05:07Z",
+   "away_rate": 2.81,
+   "home_rate": 3.07,
+   "pick": "STL",
+   "confidence": 54.2,
+   "trial": {
+    "captured": "2026-12-13T12:07:20.621337+00:00",
+    "evidence": {
+     "away": "TBL",
+     "home": "STL",
+     "teams": {
+      "STL": {
+       "challenger": {
+        "rank": 18,
+        "score": 49.4
+       },
+       "frozen": {
+        "rank": 18,
+        "score": 49.6
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 39.48456387902755,
+        "goal_margin": 50.0,
+        "recent_record": 55.0,
+        "season_record": 56.06060000000001,
+        "shot_share": 45.53524804177546,
+        "special_teams": 52.55508874217611
+       }
+      },
+      "TBL": {
+       "challenger": {
+        "rank": 23,
+        "score": 46.0
+       },
+       "frozen": {
+        "rank": 23,
+        "score": 46.3
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 56.202299786303044,
+        "goal_margin": 33.33333333333333,
+        "recent_record": 40.0,
+        "season_record": 61.290299999999995,
+        "shot_share": 58.59934853420196,
+        "special_teams": 37.0344827586207
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "STL",
+    "leader": "TBL"
+   },
+   "result": [
+    2,
+    7,
+    2,
+    7
+   ]
+  },
+  {
+   "id": 2026020529,
+   "start": "2026-12-14T00:00:00Z",
+   "home": "TOR",
+   "away": "ANA",
+   "neutral": 0,
+   "saved": "2026-12-13T05:07Z",
+   "away_rate": 3.25,
+   "home_rate": 3.43,
+   "pick": "TOR",
+   "confidence": 52.7,
+   "trial": {
+    "captured": "2026-12-13T12:07:20.617476+00:00",
+    "evidence": {
+     "away": "ANA",
+     "home": "TOR",
+     "teams": {
+      "ANA": {
+       "challenger": {
+        "rank": 15,
+        "score": 50.4
+       },
+       "frozen": {
+        "rank": 16,
+        "score": 50.5
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 45.813772469655305,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 50.0,
+        "season_record": 48.5294,
+        "shot_share": 55.773672055427255,
+        "special_teams": 64.24027403963785
+       }
+      },
+      "TOR": {
+       "challenger": {
+        "rank": 20,
+        "score": 48.6
+       },
+       "frozen": {
+        "rank": 20,
+        "score": 49.0
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 46.94444444444444,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 55.0,
+        "season_record": 43.9394,
+        "shot_share": 43.5251798561151,
+        "special_teams": 55.381235062832474
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "ANA",
+    "leader": "ANA"
+   },
+   "result": [
+    3,
+    4,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020528,
+   "start": "2026-12-13T23:00:00Z",
+   "home": "NYR",
+   "away": "CBJ",
+   "neutral": 0,
+   "saved": "2026-12-13T05:07Z",
+   "away_rate": 2.42,
+   "home_rate": 3.05,
+   "pick": "NYR",
+   "confidence": 60.4,
+   "trial": {
+    "captured": "2026-12-13T12:07:20.613372+00:00",
+    "evidence": {
+     "away": "CBJ",
+     "home": "NYR",
+     "teams": {
+      "CBJ": {
+       "challenger": {
+        "rank": 16,
+        "score": 50.4
+       },
+       "frozen": {
+        "rank": 14,
+        "score": 51.0
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 44.34090445888721,
+        "goal_margin": 53.333333333333336,
+        "recent_record": 65.0,
+        "season_record": 48.3333,
+        "shot_share": 45.192307692307686,
+        "special_teams": 40.50464099007792
+       }
+      },
+      "NYR": {
+       "challenger": {
+        "rank": 28,
+        "score": 40.9
+       },
+       "frozen": {
+        "rank": 28,
+        "score": 41.1
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 41.23507826652421,
+        "goal_margin": 30.0,
+        "recent_record": 35.0,
+        "season_record": 53.125,
+        "shot_share": 42.42574257425743,
+        "special_teams": 61.54046608592063
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "CBJ",
+    "leader": "CBJ"
+   },
+   "result": [
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "id": 2026020527,
+   "start": "2026-12-13T18:00:00Z",
+   "home": "CAR",
+   "away": "BOS",
+   "neutral": 0,
+   "saved": "2026-12-13T05:07Z",
+   "away_rate": 2.29,
+   "home_rate": 3.81,
+   "pick": "CAR",
+   "confidence": 72.8,
+   "trial": {
+    "captured": "2026-12-13T12:07:20.608524+00:00",
+    "evidence": {
+     "away": "BOS",
+     "home": "CAR",
+     "teams": {
+      "BOS": {
+       "challenger": {
+        "rank": 19,
+        "score": 49.0
+       },
+       "frozen": {
+        "rank": 19,
+        "score": 49.0
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 40.864258414498806,
+        "goal_margin": 50.0,
+        "recent_record": 50.0,
+        "season_record": 59.677400000000006,
+        "shot_share": 45.39772727272728,
+        "special_teams": 48.02325581395351
+       }
+      },
+      "CAR": {
+       "challenger": {
+        "rank": 1,
+        "score": 74.4
+       },
+       "frozen": {
+        "rank": 1,
+        "score": 74.9
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 67.35054491588193,
+        "goal_margin": 75.0,
+        "recent_record": 85.0,
+        "season_record": 82.2581,
+        "shot_share": 60.61320754716981,
+        "special_teams": 72.46708246708249
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "CAR",
+    "leader": "CAR"
+   },
+   "result": [
+    4,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 2026020525,
+   "start": "2026-12-13T03:00:00Z",
+   "home": "LAK",
+   "away": "VAN",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 2.58,
+   "home_rate": 4.14,
+   "pick": "LAK",
+   "confidence": 72.4,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.369782+00:00",
+    "evidence": {
+     "away": "VAN",
+     "home": "LAK",
+     "teams": {
+      "LAK": {
+       "challenger": {
+        "rank": 14,
+        "score": 53.1
+       },
+       "frozen": {
+        "rank": 13,
+        "score": 53.8
+       },
+       "gp": 29,
+       "inputs": {
+        "expected_goal_share": 50.9392792115835,
+        "goal_margin": 55.0,
+        "recent_record": 70.0,
+        "season_record": 48.2759,
+        "shot_share": 40.521327014218016,
+        "special_teams": 45.89702333065162
+       }
+      },
+      "VAN": {
+       "challenger": {
+        "rank": 32,
+        "score": 20.8
+       },
+       "frozen": {
+        "rank": 32,
+        "score": 21.0
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 34.24520412559235,
+        "goal_margin": 11.666666666666664,
+        "recent_record": 15.0,
+        "season_record": 20.5882,
+        "shot_share": 40.66666666666667,
+        "special_teams": 10.30769230769232
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "LAK",
+    "leader": "LAK"
+   },
+   "result": [
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020526,
+   "start": "2026-12-13T03:00:00Z",
+   "home": "SEA",
+   "away": "NSH",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.32,
+   "home_rate": 3.07,
+   "pick": "NSH",
+   "confidence": 53.9,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.373923+00:00",
+    "evidence": {
+     "away": "NSH",
+     "home": "SEA",
+     "teams": {
+      "NSH": {
+       "challenger": {
+        "rank": 9,
+        "score": 58.7
+       },
+       "frozen": {
+        "rank": 9,
+        "score": 58.7
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 50.82625500497609,
+        "goal_margin": 60.0,
+        "recent_record": 60.0,
+        "season_record": 60.9375,
+        "shot_share": 45.73033707865169,
+        "special_teams": 78.25458052073287
+       }
+      },
+      "SEA": {
+       "challenger": {
+        "rank": 30,
+        "score": 39.1
+       },
+       "frozen": {
+        "rank": 30,
+        "score": 39.6
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 30.148876916269742,
+        "goal_margin": 40.0,
+        "recent_record": 50.0,
+        "season_record": 51.6667,
+        "shot_share": 28.149100257069406,
+        "special_teams": 30.333611342785645
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NSH",
+    "leader": "NSH"
+   },
+   "result": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020524,
+   "start": "2026-12-13T02:00:00Z",
+   "home": "COL",
+   "away": "WSH",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.04,
+   "home_rate": 4.25,
+   "pick": "COL",
+   "confidence": 67.0,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.365249+00:00",
+    "evidence": {
+     "away": "WSH",
+     "home": "COL",
+     "teams": {
+      "COL": {
+       "challenger": {
+        "rank": 3,
+        "score": 68.5
+       },
+       "frozen": {
+        "rank": 3,
+        "score": 69.2
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 72.13020473890042,
+        "goal_margin": 66.66666666666667,
+        "recent_record": 80.0,
+        "season_record": 69.35480000000001,
+        "shot_share": 60.92233009708739,
+        "special_teams": 55.95552791167782
+       }
+      },
+      "WSH": {
+       "challenger": {
+        "rank": 4,
+        "score": 64.7
+       },
+       "frozen": {
+        "rank": 4,
+        "score": 64.5
+       },
+       "gp": 29,
+       "inputs": {
+        "expected_goal_share": 72.7595005029317,
+        "goal_margin": 65.0,
+        "recent_record": 60.0,
+        "season_record": 55.172399999999996,
+        "shot_share": 70.60301507537689,
+        "special_teams": 63.51724137931035
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "COL",
+    "leader": "COL"
+   },
+   "result": [
+    0,
+    2,
+    0,
+    2
+   ]
+  },
+  {
+   "id": 2026020523,
+   "start": "2026-12-13T01:00:00Z",
+   "home": "DAL",
+   "away": "STL",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 2.59,
+   "home_rate": 2.99,
+   "pick": "DAL",
+   "confidence": 56.6,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.360843+00:00",
+    "evidence": {
+     "away": "STL",
+     "home": "DAL",
+     "teams": {
+      "DAL": {
+       "challenger": {
+        "rank": 5,
+        "score": 61.0
+       },
+       "frozen": {
+        "rank": 6,
+        "score": 61.3
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 47.70093606639972,
+        "goal_margin": 63.333333333333336,
+        "recent_record": 70.0,
+        "season_record": 66.6667,
+        "shot_share": 48.9795918367347,
+        "special_teams": 70.409604519774
+       }
+      },
+      "STL": {
+       "challenger": {
+        "rank": 13,
+        "score": 53.3
+       },
+       "frozen": {
+        "rank": 14,
+        "score": 53.5
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 36.15971436808374,
+        "goal_margin": 60.0,
+        "recent_record": 65.0,
+        "season_record": 57.8125,
+        "shot_share": 44.2159383033419,
+        "special_teams": 51.923076923076906
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "DAL",
+    "leader": "DAL"
+   },
+   "result": [
+    8,
+    4,
+    8,
+    4
+   ]
+  },
+  {
+   "id": 2026020518,
+   "start": "2026-12-13T00:00:00Z",
+   "home": "BUF",
+   "away": "ANA",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.45,
+   "home_rate": 3.74,
+   "pick": "BUF",
+   "confidence": 54.3,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.332284+00:00",
+    "evidence": {
+     "away": "ANA",
+     "home": "BUF",
+     "teams": {
+      "ANA": {
+       "challenger": {
+        "rank": 16,
+        "score": 51.2
+       },
+       "frozen": {
+        "rank": 16,
+        "score": 51.0
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 50.01000250062515,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 45.0,
+        "season_record": 48.4848,
+        "shot_share": 62.26415094339623,
+        "special_teams": 64.04958677685948
+       }
+      },
+      "BUF": {
+       "challenger": {
+        "rank": 18,
+        "score": 49.6
+       },
+       "frozen": {
+        "rank": 19,
+        "score": 49.4
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 45.29734337918481,
+        "goal_margin": 60.0,
+        "recent_record": 55.0,
+        "season_record": 50.0,
+        "shot_share": 40.02320185614849,
+        "special_teams": 28.02829354553495
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "ANA",
+    "leader": "ANA"
+   },
+   "result": [
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020519,
+   "start": "2026-12-13T00:00:00Z",
+   "home": "TOR",
+   "away": "VGK",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.25,
+   "home_rate": 2.91,
+   "pick": "VGK",
+   "confidence": 55.3,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.339914+00:00",
+    "evidence": {
+     "away": "VGK",
+     "home": "TOR",
+     "teams": {
+      "TOR": {
+       "challenger": {
+        "rank": 24,
+        "score": 45.6
+       },
+       "frozen": {
+        "rank": 24,
+        "score": 45.8
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 46.20306716023268,
+        "goal_margin": 41.666666666666664,
+        "recent_record": 45.0,
+        "season_record": 42.1875,
+        "shot_share": 46.74418604651163,
+        "special_teams": 61.09730848861284
+       }
+      },
+      "VGK": {
+       "challenger": {
+        "rank": 6,
+        "score": 60.8
+       },
+       "frozen": {
+        "rank": 5,
+        "score": 61.4
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 50.964113551151584,
+        "goal_margin": 58.333333333333336,
+        "recent_record": 70.0,
+        "season_record": 66.6667,
+        "shot_share": 54.88431876606684,
+        "special_teams": 71.13893858079905
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "VGK",
+    "leader": "VGK"
+   },
+   "result": [
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": 2026020520,
+   "start": "2026-12-13T00:00:00Z",
+   "home": "OTT",
+   "away": "EDM",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 2.94,
+   "home_rate": 3.06,
+   "pick": "OTT",
+   "confidence": 51.9,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.344870+00:00",
+    "evidence": {
+     "away": "EDM",
+     "home": "OTT",
+     "teams": {
+      "EDM": {
+       "challenger": {
+        "rank": 8,
+        "score": 59.3
+       },
+       "frozen": {
+        "rank": 8,
+        "score": 59.8
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 48.82190265486726,
+        "goal_margin": 55.0,
+        "recent_record": 65.0,
+        "season_record": 73.5294,
+        "shot_share": 50.0,
+        "special_teams": 73.04939155332852
+       }
+      },
+      "OTT": {
+       "challenger": {
+        "rank": 7,
+        "score": 59.9
+       },
+       "frozen": {
+        "rank": 7,
+        "score": 60.2
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 57.40815198271096,
+        "goal_margin": 65.0,
+        "recent_record": 70.0,
+        "season_record": 69.1176,
+        "shot_share": 47.59615384615384,
+        "special_teams": 33.32175925925927
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "OTT",
+    "leader": "EDM"
+   },
+   "result": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 2026020521,
+   "start": "2026-12-13T00:00:00Z",
+   "home": "DET",
+   "away": "FLA",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.01,
+   "home_rate": 2.4,
+   "pick": "FLA",
+   "confidence": 60.1,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.351044+00:00",
+    "evidence": {
+     "away": "FLA",
+     "home": "DET",
+     "teams": {
+      "DET": {
+       "challenger": {
+        "rank": 31,
+        "score": 36.6
+       },
+       "frozen": {
+        "rank": 31,
+        "score": 36.3
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 44.05505331740197,
+        "goal_margin": 30.0,
+        "recent_record": 25.0,
+        "season_record": 38.709700000000005,
+        "shot_share": 57.72833723653396,
+        "special_teams": 34.404040404040416
+       }
+      },
+      "FLA": {
+       "challenger": {
+        "rank": 10,
+        "score": 58.0
+       },
+       "frozen": {
+        "rank": 10,
+        "score": 58.4
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 42.012827579295504,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 70.0,
+        "season_record": 64.0625,
+        "shot_share": 53.03030303030303,
+        "special_teams": 57.02422511372049
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "FLA",
+    "leader": "FLA"
+   },
+   "result": [
+    4,
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "id": 2026020522,
+   "start": "2026-12-13T00:00:00Z",
+   "home": "CHI",
+   "away": "UTA",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.41,
+   "home_rate": 2.93,
+   "pick": "UTA",
+   "confidence": 57.5,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.355463+00:00",
+    "evidence": {
+     "away": "UTA",
+     "home": "CHI",
+     "teams": {
+      "CHI": {
+       "challenger": {
+        "rank": 26,
+        "score": 43.1
+       },
+       "frozen": {
+        "rank": 25,
+        "score": 43.6
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 41.69793621013133,
+        "goal_margin": 41.666666666666664,
+        "recent_record": 50.0,
+        "season_record": 39.393899999999995,
+        "shot_share": 34.029484029484024,
+        "special_teams": 54.826106940401445
+       }
+      },
+      "UTA": {
+       "challenger": {
+        "rank": 17,
+        "score": 50.4
+       },
+       "frozen": {
+        "rank": 15,
+        "score": 51.4
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 53.55127322780456,
+        "goal_margin": 40.0,
+        "recent_record": 60.0,
+        "season_record": 56.06060000000001,
+        "shot_share": 50.22883295194508,
+        "special_teams": 52.78745644599303
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "UTA",
+    "leader": "UTA"
+   },
+   "result": [
+    1,
+    7,
+    1,
+    7
+   ]
+  },
+  {
+   "id": 2026020516,
+   "start": "2026-12-12T20:30:00Z",
+   "home": "TBL",
+   "away": "PIT",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 2.67,
+   "home_rate": 3.52,
+   "pick": "TBL",
+   "confidence": 63.2,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.319633+00:00",
+    "evidence": {
+     "away": "PIT",
+     "home": "TBL",
+     "teams": {
+      "PIT": {
+       "challenger": {
+        "rank": 20,
+        "score": 49.1
+       },
+       "frozen": {
+        "rank": 20,
+        "score": 49.3
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 58.007332014857,
+        "goal_margin": 45.0,
+        "recent_record": 50.0,
+        "season_record": 40.625,
+        "shot_share": 57.38255033557047,
+        "special_teams": 46.53846153846155
+       }
+      },
+      "TBL": {
+       "challenger": {
+        "rank": 21,
+        "score": 48.7
+       },
+       "frozen": {
+        "rank": 21,
+        "score": 49.0
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 58.33291876026068,
+        "goal_margin": 38.333333333333336,
+        "recent_record": 45.0,
+        "season_record": 61.6667,
+        "shot_share": 57.22741433021807,
+        "special_teams": 38.108407079646014
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "TBL",
+    "leader": "TBL"
+   },
+   "result": [
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 2026020517,
+   "start": "2026-12-12T20:30:00Z",
+   "home": "MIN",
+   "away": "WPG",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 2.48,
+   "home_rate": 3.55,
+   "pick": "MIN",
+   "confidence": 66.5,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.324501+00:00",
+    "evidence": {
+     "away": "WPG",
+     "home": "MIN",
+     "teams": {
+      "MIN": {
+       "challenger": {
+        "rank": 11,
+        "score": 55.5
+       },
+       "frozen": {
+        "rank": 12,
+        "score": 55.6
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 63.43139755689711,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 50.0,
+        "season_record": 70.5882,
+        "shot_share": 57.769423558897245,
+        "special_teams": 44.903943377148636
+       }
+      },
+      "WPG": {
+       "challenger": {
+        "rank": 15,
+        "score": 51.3
+       },
+       "frozen": {
+        "rank": 17,
+        "score": 51.0
+       },
+       "gp": 34,
+       "inputs": {
+        "expected_goal_share": 42.069392812887244,
+        "goal_margin": 60.0,
+        "recent_record": 55.0,
+        "season_record": 54.4118,
+        "shot_share": 39.57871396895787,
+        "special_teams": 44.782608695652186
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "MIN",
+    "leader": "MIN"
+   },
+   "result": [
+    3,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "id": 2026020514,
+   "start": "2026-12-12T18:00:00Z",
+   "home": "BOS",
+   "away": "NJD",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 3.42,
+   "home_rate": 3.31,
+   "pick": "NJD",
+   "confidence": 51.7,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.307781+00:00",
+    "evidence": {
+     "away": "NJD",
+     "home": "BOS",
+     "teams": {
+      "BOS": {
+       "challenger": {
+        "rank": 19,
+        "score": 49.4
+       },
+       "frozen": {
+        "rank": 18,
+        "score": 49.5
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 41.74213391266139,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 50.0,
+        "season_record": 61.6667,
+        "shot_share": 48.01104972375691,
+        "special_teams": 49.67741935483872
+       }
+      },
+      "NJD": {
+       "challenger": {
+        "rank": 2,
+        "score": 69.7
+       },
+       "frozen": {
+        "rank": 2,
+        "score": 70.4
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 59.46441672780631,
+        "goal_margin": 76.66666666666667,
+        "recent_record": 90.0,
+        "season_record": 75.0,
+        "shot_share": 57.18954248366014,
+        "special_teams": 43.86945546339706
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NJD",
+    "leader": "NJD"
+   },
+   "result": [
+    3,
+    5,
+    3,
+    5
+   ]
+  },
+  {
+   "id": 2026020515,
+   "start": "2026-12-12T18:00:00Z",
+   "home": "CBJ",
+   "away": "MTL",
+   "neutral": 0,
+   "saved": "2026-12-12T05:07Z",
+   "away_rate": 2.57,
+   "home_rate": 2.66,
+   "pick": "CBJ",
+   "confidence": 51.5,
+   "trial": {
+    "captured": "2026-12-12T12:07:21.313132+00:00",
+    "evidence": {
+     "away": "MTL",
+     "home": "CBJ",
+     "teams": {
+      "CBJ": {
+       "challenger": {
+        "rank": 12,
+        "score": 55.0
+       },
+       "frozen": {
+        "rank": 11,
+        "score": 55.7
+       },
+       "gp": 29,
+       "inputs": {
+        "expected_goal_share": 44.192550820864966,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 75.0,
+        "season_record": 50.0,
+        "shot_share": 47.652582159624416,
+        "special_teams": 41.510611735330855
+       }
+      },
+      "MTL": {
+       "challenger": {
+        "rank": 27,
+        "score": 41.9
+       },
+       "frozen": {
+        "rank": 28,
+        "score": 41.4
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 59.4063009915903,
+        "goal_margin": 30.0,
+        "recent_record": 20.0,
+        "season_record": 54.545500000000004,
+        "shot_share": 64.0,
+        "special_teams": 33.981693363844386
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "CBJ",
+    "leader": "CBJ"
+   },
+   "result": [
+    2,
+    5,
+    2,
+    5
+   ]
+  },
+  {
+   "id": 2026020513,
+   "start": "2026-12-12T03:00:00Z",
+   "home": "SJS",
+   "away": "LAK",
+   "neutral": 0,
+   "saved": "2026-12-11T05:07Z",
+   "away_rate": 3.39,
+   "home_rate": 2.83,
+   "pick": "LAK",
+   "confidence": 58.6,
+   "trial": {
+    "captured": "2026-12-11T12:07:20.996059+00:00",
+    "evidence": {
+     "away": "LAK",
+     "home": "SJS",
+     "teams": {
+      "LAK": {
+       "challenger": {
+        "rank": 10,
+        "score": 58.1
+       },
+       "frozen": {
+        "rank": 9,
+        "score": 58.8
+       },
+       "gp": 28,
+       "inputs": {
+        "expected_goal_share": 52.4893780832074,
+        "goal_margin": 65.0,
+        "recent_record": 80.0,
+        "season_record": 50.0,
+        "shot_share": 40.0990099009901,
+        "special_teams": 45.845845845845844
+       }
+      },
+      "SJS": {
+       "challenger": {
+        "rank": 29,
+        "score": 40.9
+       },
+       "frozen": {
+        "rank": 29,
+        "score": 41.3
+       },
+       "gp": 35,
+       "inputs": {
+        "expected_goal_share": 58.0276476222527,
+        "goal_margin": 26.666666666666668,
+        "recent_record": 35.0,
+        "season_record": 44.2857,
+        "shot_share": 55.19187358916479,
+        "special_teams": 38.983214354620884
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "LAK",
+    "leader": "LAK"
+   },
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020510,
+   "start": "2026-12-12T00:00:00Z",
+   "home": "DET",
+   "away": "NYR",
+   "neutral": 0,
+   "saved": "2026-12-11T05:07Z",
+   "away_rate": 2.73,
+   "home_rate": 2.72,
+   "pick": "NYR",
+   "confidence": 50.3,
+   "trial": {
+    "captured": "2026-12-11T12:07:20.977749+00:00",
+    "evidence": {
+     "away": "NYR",
+     "home": "DET",
+     "teams": {
+      "DET": {
+       "challenger": {
+        "rank": 31,
+        "score": 38.0
+       },
+       "frozen": {
+        "rank": 31,
+        "score": 37.7
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 40.845552966972704,
+        "goal_margin": 35.0,
+        "recent_record": 30.0,
+        "season_record": 38.3333,
+        "shot_share": 55.092592592592595,
+        "special_teams": 35.567010309278345
+       }
+      },
+      "NYR": {
+       "challenger": {
+        "rank": 28,
+        "score": 41.5
+       },
+       "frozen": {
+        "rank": 27,
+        "score": 41.7
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 42.416141175342275,
+        "goal_margin": 31.666666666666664,
+        "recent_record": 35.0,
+        "season_record": 51.612899999999996,
+        "shot_share": 45.31017369727047,
+        "special_teams": 60.14628073451604
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NYR",
+    "leader": "NYR"
+   },
+   "result": [
+    4,
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "id": 2026020511,
+   "start": "2026-12-12T00:00:00Z",
+   "home": "PHI",
+   "away": "CGY",
+   "neutral": 0,
+   "saved": "2026-12-11T05:07Z",
+   "away_rate": 2.51,
+   "home_rate": 3.07,
+   "pick": "PHI",
+   "confidence": 59.1,
+   "trial": {
+    "captured": "2026-12-11T12:07:20.983753+00:00",
+    "evidence": {
+     "away": "CGY",
+     "home": "PHI",
+     "teams": {
+      "CGY": {
+       "challenger": {
+        "rank": 25,
+        "score": 43.7
+       },
+       "frozen": {
+        "rank": 25,
+        "score": 43.8
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 37.68048490096328,
+        "goal_margin": 43.33333333333333,
+        "recent_record": 45.0,
+        "season_record": 45.454499999999996,
+        "shot_share": 49.148936170212764,
+        "special_teams": 46.921619701633915
+       }
+      },
+      "PHI": {
+       "challenger": {
+        "rank": 23,
+        "score": 45.7
+       },
+       "frozen": {
+        "rank": 24,
+        "score": 45.4
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 52.31183312506009,
+        "goal_margin": 46.666666666666664,
+        "recent_record": 40.0,
+        "season_record": 39.393899999999995,
+        "shot_share": 47.474747474747474,
+        "special_teams": 45.82869855394881
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "PHI",
+    "leader": "PHI"
+   },
+   "result": [
+    4,
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "id": 2026020512,
+   "start": "2026-12-12T00:00:00Z",
+   "home": "CAR",
+   "away": "NYI",
+   "neutral": 0,
+   "saved": "2026-12-11T05:07Z",
+   "away_rate": 1.99,
+   "home_rate": 3.58,
+   "pick": "CAR",
+   "confidence": 74.6,
+   "trial": {
+    "captured": "2026-12-11T12:07:20.990136+00:00",
+    "evidence": {
+     "away": "NYI",
+     "home": "CAR",
+     "teams": {
+      "CAR": {
+       "challenger": {
+        "rank": 1,
+        "score": 76.6
+       },
+       "frozen": {
+        "rank": 1,
+        "score": 77.0
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 72.21214868540345,
+        "goal_margin": 78.33333333333334,
+        "recent_record": 85.0,
+        "season_record": 81.6667,
+        "shot_share": 65.7002457002457,
+        "special_teams": 71.29596185797874
+       }
+      },
+      "NYI": {
+       "challenger": {
+        "rank": 22,
+        "score": 46.0
+       },
+       "frozen": {
+        "rank": 22,
+        "score": 46.3
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 44.41365950353648,
+        "goal_margin": 40.0,
+        "recent_record": 45.0,
+        "season_record": 54.838699999999996,
+        "shot_share": 44.90022172949003,
+        "special_teams": 56.993887090974454
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "CAR",
+    "leader": "CAR"
+   },
+   "result": [
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": 2026020509,
+   "start": "2026-12-11T02:30:00Z",
+   "home": "SEA",
+   "away": "WSH",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 3.58,
+   "home_rate": 3.67,
+   "pick": "SEA",
+   "confidence": 51.4,
+   "trial": {
+    "captured": "2026-12-10T16:08:38.780826+00:00",
+    "evidence": {
+     "away": "WSH",
+     "home": "SEA",
+     "teams": {
+      "SEA": {
+       "challenger": {
+        "rank": 27,
+        "score": 41.9
+       },
+       "frozen": {
+        "rank": 27,
+        "score": 42.2
+       },
+       "gp": 29,
+       "inputs": {
+        "expected_goal_share": 36.21946773605541,
+        "goal_margin": 43.33333333333333,
+        "recent_record": 50.0,
+        "season_record": 53.4483,
+        "shot_share": 34.1025641025641,
+        "special_teams": 27.241259951540343
+       }
+      },
+      "WSH": {
+       "challenger": {
+        "rank": 8,
+        "score": 58.3
+       },
+       "frozen": {
+        "rank": 9,
+        "score": 58.0
+       },
+       "gp": 28,
+       "inputs": {
+        "expected_goal_share": 65.63320050539411,
+        "goal_margin": 55.0,
+        "recent_record": 50.0,
+        "season_record": 53.571400000000004,
+        "shot_share": 64.92537313432835,
+        "special_teams": 66.44105782160466
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "WSH",
+    "leader": "WSH"
+   },
+   "result": [
+    3,
+    6,
+    3,
+    6
+   ]
+  },
+  {
+   "id": 2026020507,
+   "start": "2026-12-11T02:00:00Z",
+   "home": "UTA",
+   "away": "STL",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 3.38,
+   "home_rate": 3.21,
+   "pick": "STL",
+   "confidence": 52.6,
+   "trial": {
+    "captured": "2026-12-10T16:08:37.649089+00:00",
+    "evidence": {
+     "away": "STL",
+     "home": "UTA",
+     "teams": {
+      "STL": {
+       "challenger": {
+        "rank": 10,
+        "score": 57.2
+       },
+       "frozen": {
+        "rank": 10,
+        "score": 57.5
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 35.182328491237115,
+        "goal_margin": 68.33333333333334,
+        "recent_record": 75.0,
+        "season_record": 59.677400000000006,
+        "shot_share": 42.29828850855745,
+        "special_teams": 51.980198019802
+       }
+      },
+      "UTA": {
+       "challenger": {
+        "rank": 14,
+        "score": 50.7
+       },
+       "frozen": {
+        "rank": 14,
+        "score": 51.6
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 53.677799422630116,
+        "goal_margin": 41.666666666666664,
+        "recent_record": 60.0,
+        "season_record": 54.6875,
+        "shot_share": 49.547511312217196,
+        "special_teams": 52.84552845528455
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "STL",
+    "leader": "STL"
+   },
+   "result": [
+    3,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "id": 2026020508,
+   "start": "2026-12-11T02:00:00Z",
+   "home": "VAN",
+   "away": "NSH",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 3.87,
+   "home_rate": 2.66,
+   "pick": "NSH",
+   "confidence": 67.8,
+   "trial": {
+    "captured": "2026-12-10T16:08:38.290513+00:00",
+    "evidence": {
+     "away": "NSH",
+     "home": "VAN",
+     "teams": {
+      "NSH": {
+       "challenger": {
+        "rank": 13,
+        "score": 53.2
+       },
+       "frozen": {
+        "rank": 13,
+        "score": 53.2
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 47.50580446426518,
+        "goal_margin": 50.0,
+        "recent_record": 50.0,
+        "season_record": 59.677400000000006,
+        "shot_share": 45.633187772925766,
+        "special_teams": 77.17821782178217
+       }
+      },
+      "VAN": {
+       "challenger": {
+        "rank": 32,
+        "score": 19.6
+       },
+       "frozen": {
+        "rank": 32,
+        "score": 19.7
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 30.802219337761827,
+        "goal_margin": 11.666666666666664,
+        "recent_record": 15.0,
+        "season_record": 21.2121,
+        "shot_share": 33.733333333333334,
+        "special_teams": 11.013424087729277
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NSH",
+    "leader": "NSH"
+   },
+   "result": [
+    1,
+    5,
+    1,
+    5
+   ]
+  },
+  {
+   "id": 2026020499,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "BUF",
+   "away": "EDM",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 3.43,
+   "home_rate": 3.02,
+   "pick": "EDM",
+   "confidence": 56.3,
+   "trial": {
+    "captured": "2026-12-10T16:08:36.844339+00:00",
+    "evidence": {
+     "away": "EDM",
+     "home": "BUF",
+     "teams": {
+      "BUF": {
+       "challenger": {
+        "rank": 16,
+        "score": 50.2
+       },
+       "frozen": {
+        "rank": 17,
+        "score": 49.9
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 43.486572598998634,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 55.0,
+        "season_record": 51.6667,
+        "shot_share": 38.787185354691076,
+        "special_teams": 31.234335839598998
+       }
+      },
+      "EDM": {
+       "challenger": {
+        "rank": 11,
+        "score": 55.4
+       },
+       "frozen": {
+        "rank": 11,
+        "score": 55.7
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 48.59245902521732,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 55.0,
+        "season_record": 72.7273,
+        "shot_share": 49.75476839237058,
+        "special_teams": 70.19285309132161
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "EDM",
+    "leader": "EDM"
+   },
+   "result": [
+    1,
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "id": 2026020500,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "MTL",
+   "away": "ANA",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 3.18,
+   "home_rate": 3.37,
+   "pick": "MTL",
+   "confidence": 52.8,
+   "trial": {
+    "captured": "2026-12-10T16:08:36.974923+00:00",
+    "evidence": {
+     "away": "ANA",
+     "home": "MTL",
+     "teams": {
+      "ANA": {
+       "challenger": {
+        "rank": 20,
+        "score": 47.5
+       },
+       "frozen": {
+        "rank": 20,
+        "score": 47.2
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 48.960147030373406,
+        "goal_margin": 41.666666666666664,
+        "recent_record": 35.0,
+        "season_record": 46.875,
+        "shot_share": 62.03703703703704,
+        "special_teams": 67.09334896749397
+       }
+      },
+      "MTL": {
+       "challenger": {
+        "rank": 26,
+        "score": 43.5
+       },
+       "frozen": {
+        "rank": 26,
+        "score": 43.1
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 60.6692951245312,
+        "goal_margin": 33.33333333333333,
+        "recent_record": 25.0,
+        "season_record": 54.6875,
+        "shot_share": 63.79310344827586,
+        "special_teams": 30.44515103338631
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "ANA",
+    "leader": "ANA"
+   },
+   "result": [
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2026020501,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "OTT",
+   "away": "VGK",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 2.86,
+   "home_rate": 3.05,
+   "pick": "OTT",
+   "confidence": 53.2,
+   "trial": {
+    "captured": "2026-12-10T16:08:36.988006+00:00",
+    "evidence": {
+     "away": "VGK",
+     "home": "OTT",
+     "teams": {
+      "OTT": {
+       "challenger": {
+        "rank": 6,
+        "score": 60.0
+       },
+       "frozen": {
+        "rank": 6,
+        "score": 60.3
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 60.05617977528088,
+        "goal_margin": 63.333333333333336,
+        "recent_record": 70.0,
+        "season_record": 68.18180000000001,
+        "shot_share": 50.0,
+        "special_teams": 32.45209798690274
+       }
+      },
+      "VGK": {
+       "challenger": {
+        "rank": 4,
+        "score": 63.4
+       },
+       "frozen": {
+        "rank": 4,
+        "score": 64.1
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 52.85837441741428,
+        "goal_margin": 61.666666666666664,
+        "recent_record": 75.0,
+        "season_record": 68.75,
+        "shot_share": 55.37084398976983,
+        "special_teams": 72.14901960784314
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "VGK",
+    "leader": "VGK"
+   },
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "id": 2026020502,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "TBL",
+   "away": "BOS",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 2.97,
+   "home_rate": 3.19,
+   "pick": "TBL",
+   "confidence": 53.5,
+   "trial": {
+    "captured": "2026-12-10T16:08:36.995204+00:00",
+    "evidence": {
+     "away": "BOS",
+     "home": "TBL",
+     "teams": {
+      "BOS": {
+       "challenger": {
+        "rank": 23,
+        "score": 45.8
+       },
+       "frozen": {
+        "rank": 23,
+        "score": 45.9
+       },
+       "gp": 29,
+       "inputs": {
+        "expected_goal_share": 47.01322502352767,
+        "goal_margin": 38.333333333333336,
+        "recent_record": 40.0,
+        "season_record": 60.3448,
+        "shot_share": 50.99009900990099,
+        "special_teams": 47.61573904775838
+       }
+      },
+      "TBL": {
+       "challenger": {
+        "rank": 17,
+        "score": 50.0
+       },
+       "frozen": {
+        "rank": 16,
+        "score": 50.3
+       },
+       "gp": 29,
+       "inputs": {
+        "expected_goal_share": 59.256311121219014,
+        "goal_margin": 40.0,
+        "recent_record": 45.0,
+        "season_record": 63.7931,
+        "shot_share": 58.36065573770492,
+        "special_teams": 40.174081237911
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "TBL",
+    "leader": "TBL"
+   },
+   "result": [
+    1,
+    5,
+    1,
+    5
+   ]
+  },
+  {
+   "id": 2026020503,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "FLA",
+   "away": "PIT",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 2.63,
+   "home_rate": 3.69,
+   "pick": "FLA",
+   "confidence": 66.1,
+   "trial": {
+    "captured": "2026-12-10T16:08:37.158426+00:00",
+    "evidence": {
+     "away": "PIT",
+     "home": "FLA",
+     "teams": {
+      "FLA": {
+       "challenger": {
+        "rank": 12,
+        "score": 55.2
+       },
+       "frozen": {
+        "rank": 12,
+        "score": 55.6
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 39.80670070359926,
+        "goal_margin": 56.66666666666667,
+        "recent_record": 65.0,
+        "season_record": 62.903200000000005,
+        "shot_share": 53.55329949238579,
+        "special_teams": 56.6129207974725
+       }
+      },
+      "PIT": {
+       "challenger": {
+        "rank": 18,
+        "score": 49.4
+       },
+       "frozen": {
+        "rank": 18,
+        "score": 49.5
+       },
+       "gp": 31,
+       "inputs": {
+        "expected_goal_share": 56.089127929312355,
+        "goal_margin": 46.666666666666664,
+        "recent_record": 50.0,
+        "season_record": 41.9355,
+        "shot_share": 56.40176600441501,
+        "special_teams": 47.21972197219719
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "FLA",
+    "leader": "FLA"
+   },
+   "result": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "id": 2026020504,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "NYI",
+   "away": "CGY",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 2.3,
+   "home_rate": 3.37,
+   "pick": "NYI",
+   "confidence": 67.0,
+   "trial": {
+    "captured": "2026-12-10T16:08:37.165615+00:00",
+    "evidence": {
+     "away": "CGY",
+     "home": "NYI",
+     "teams": {
+      "CGY": {
+       "challenger": {
+        "rank": 29,
+        "score": 41.2
+       },
+       "frozen": {
+        "rank": 30,
+        "score": 41.1
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 42.40638455182011,
+        "goal_margin": 36.666666666666664,
+        "recent_record": 35.0,
+        "season_record": 43.75,
+        "shot_share": 51.30434782608695,
+        "special_teams": 47.33333333333334
+       }
+      },
+      "NYI": {
+       "challenger": {
+        "rank": 21,
+        "score": 46.5
+       },
+       "frozen": {
+        "rank": 22,
+        "score": 47.0
+       },
+       "gp": 30,
+       "inputs": {
+        "expected_goal_share": 41.12967736201227,
+        "goal_margin": 40.0,
+        "recent_record": 50.0,
+        "season_record": 56.666700000000006,
+        "shot_share": 45.0,
+        "special_teams": 57.33333333333334
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "NYI",
+    "leader": "NYI"
+   },
+   "result": [
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2026020505,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "CBJ",
+   "away": "MIN",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 3.1,
+   "home_rate": 2.18,
+   "pick": "MIN",
+   "confidence": 65.3,
+   "trial": {
+    "captured": "2026-12-10T16:08:37.313198+00:00",
+    "evidence": {
+     "away": "MIN",
+     "home": "CBJ",
+     "teams": {
+      "CBJ": {
+       "challenger": {
+        "rank": 15,
+        "score": 50.5
+       },
+       "frozen": {
+        "rank": 15,
+        "score": 51.2
+       },
+       "gp": 28,
+       "inputs": {
+        "expected_goal_share": 46.760839407218185,
+        "goal_margin": 51.666666666666664,
+        "recent_record": 65.0,
+        "season_record": 48.2143,
+        "shot_share": 49.0909090909091,
+        "special_teams": 37.66018035121027
+       }
+      },
+      "MIN": {
+       "challenger": {
+        "rank": 7,
+        "score": 58.8
+       },
+       "frozen": {
+        "rank": 7,
+        "score": 58.9
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 56.45456423575246,
+        "goal_margin": 58.333333333333336,
+        "recent_record": 60.0,
+        "season_record": 72.7273,
+        "shot_share": 53.896103896103895,
+        "special_teams": 47.54464285714286
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "MIN",
+    "leader": "MIN"
+   },
+   "result": [
+    7,
+    4,
+    7,
+    4
+   ]
+  },
+  {
+   "id": 2026020506,
+   "start": "2026-12-11T00:00:00Z",
+   "home": "WPG",
+   "away": "CHI",
+   "neutral": 0,
+   "saved": "2026-12-10T16:07Z",
+   "away_rate": 2.49,
+   "home_rate": 3.66,
+   "pick": "WPG",
+   "confidence": 67.9,
+   "trial": {
+    "captured": "2026-12-10T16:08:37.469651+00:00",
+    "evidence": {
+     "away": "CHI",
+     "home": "WPG",
+     "teams": {
+      "CHI": {
+       "challenger": {
+        "rank": 22,
+        "score": 46.4
+       },
+       "frozen": {
+        "rank": 21,
+        "score": 47.0
+       },
+       "gp": 32,
+       "inputs": {
+        "expected_goal_share": 38.306402177377834,
+        "goal_margin": 48.333333333333336,
+        "recent_record": 60.0,
+        "season_record": 40.625,
+        "shot_share": 34.26395939086295,
+        "special_teams": 57.194018103109016
+       }
+      },
+      "WPG": {
+       "challenger": {
+        "rank": 19,
+        "score": 48.6
+       },
+       "frozen": {
+        "rank": 19,
+        "score": 48.3
+       },
+       "gp": 33,
+       "inputs": {
+        "expected_goal_share": 43.76476145488898,
+        "goal_margin": 55.0,
+        "recent_record": 50.0,
+        "season_record": 53.0303,
+        "shot_share": 36.10478359908883,
+        "special_teams": 42.57879211302594
+       }
+      }
+     },
+     "weights": {
+      "challenger": [
+       15,
+       15,
+       30,
+       10,
+       10,
+       20
+      ],
+      "frozen": [
+       15,
+       20,
+       25,
+       10,
+       10,
+       20
+      ]
+     }
+    },
+    "quality": "WPG",
+    "leader": "WPG"
+   },
+   "result": [
+    5,
+    2,
+    5,
+    2
+   ]
+  }
+ ]
+}
